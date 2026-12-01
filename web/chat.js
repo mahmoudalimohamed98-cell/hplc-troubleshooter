@@ -1,7 +1,12 @@
 /* HPLC chat panel. Loads after data/kb.js. Set window.HPLC_CHAT_URL to the Worker URL. */
 (function () {
   const KB = window.HPLC_KB;
+  if (!KB) return;
   const API = window.HPLC_CHAT_URL || "";
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
+  };
   const STOP = new Set("the a an and or of to in on is are was it my i we for with at by this that be as from have has do does not no why how what when".split(" "));
   const tok = s => (s.toLowerCase().match(/[a-z0-9<>%]+/g) || []).filter(w => w.length > 1 && !STOP.has(w));
   const flat = x => Array.isArray(x) ? x.map(flat).join(" ") : (x && typeof x === "object") ? Object.values(x).map(flat).join(" ") : String(x ?? "");
@@ -33,9 +38,8 @@
     en: { btn: "Ask AI", title: "HPLC assistant", sub: "answers only from this guide", ph: "e.g. retention times drifting earlier each run", send: "Send", hello: "Describe your HPLC problem (symptom, what changed, column/method). I answer only from this guide.", think: "Thinking…", src: "Sources: ", err: "Sorry, the assistant is unavailable", err2: ". You can still use the search box above.", lang: "العربية" },
     ar: { btn: "اسأل الذكاء الاصطناعي", title: "مساعد HPLC", sub: "يجيب من هذا الدليل فقط", ph: "مثال: أزمنة الاحتجاز تتغير في كل حقنة", send: "إرسال", hello: "صف مشكلتك في HPLC (الأعراض، ما الذي تغيّر، العمود والطريقة). أجيب من هذا الدليل فقط.", think: "جارٍ التفكير…", src: "المصادر: ", err: "عذرًا، المساعد غير متاح", err2: ". يمكنك استخدام مربع البحث في الأعلى.", lang: "English" }
   };
-  let L = localStorage.getItem("hc-lang") || (/^ar/i.test(navigator.language) ? "ar" : "en");
+  let L = store.get("hc-lang") || (/^ar/i.test(navigator.language) ? "ar" : "en");
   const hasAr = s => /[\u0600-\u06FF]/.test(s);
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "chat.css"; document.head.appendChild(css);
   const root = document.createElement("div"); root.id = "hc";
   root.innerHTML = '<button id="hc-btn"></button><section id="hc-panel" hidden><header><span><b id="hc-t"></b><small id="hc-s"></small></span><button type="button" id="hc-lang"></button></header><div id="hc-log" aria-live="polite"></div><form id="hc-form"><input id="hc-in" autocomplete="off"><button id="hc-send"></button></form></section>';
   document.body.appendChild(root);
@@ -48,7 +52,7 @@
     $("#hc-in").placeholder = t.ph; $("#hc-send").textContent = t.send; $("#hc-lang").textContent = t.lang;
     const h = log.querySelector(".hello"); if (h) h.textContent = t.hello;
   }
-  $("#hc-lang").onclick = () => { L = L === "ar" ? "en" : "ar"; localStorage.setItem("hc-lang", L); applyLang(); };
+  $("#hc-lang").onclick = () => { L = L === "ar" ? "en" : "ar"; store.set("hc-lang", L); applyLang(); };
 
   async function post(body) {
     if (!API) throw new Error("Chat server URL not set");
