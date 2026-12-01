@@ -61,6 +61,23 @@ img, svg { max-width: 100%; }
 .results a[aria-selected="true"], .results a:hover { background: var(--panel); }
 .results small { color: var(--muted); white-space: nowrap; }
 .results .none { padding: 12px 14px; color: var(--muted); }
+.share { position: relative; flex: none; margin-left: auto; }
+.share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.08); color: var(--field-ink); font-weight: 600; cursor: pointer; }
+.share-btn:hover, .share-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.2); border-color: #ffffff; }
+.share-btn svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.share-panel { position: absolute; z-index: 40; top: calc(100% + 10px); right: 0; width: min(380px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 16px 36px rgba(0, 20, 40, 0.28); padding: 18px; }
+.share-panel h2 { font-size: 20px; }
+.share-what { color: var(--muted); font-size: 15px; margin: 4px 0 14px; }
+.share-nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.net { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 8px; border: 1px solid var(--rule); border-bottom: 3px solid var(--net, var(--prussian)); border-radius: 8px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; }
+.net:hover { background: var(--panel); text-decoration: none; }
+.net-whatsapp { --net: #25d366; } .net-linkedin { --net: #0a66c2; } .net-facebook { --net: #1877f2; }
+.net-x { --net: var(--ink); } .net-telegram { --net: #229ed9; } .net-email { --net: var(--prussian); } .net-more { --net: var(--muted); }
+.share-copy { display: flex; gap: 8px; margin-top: 14px; }
+.share-copy input { flex: 1; width: 100%; min-height: 44px; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 15px; background: var(--panel); color: var(--ink); }
+.share-status { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: var(--prussian); font-weight: 600; }
+.actions .btn[data-share] { background: var(--prussian); color: var(--paper); }
+.actions .btn[data-share]:hover { background: color-mix(in srgb, var(--prussian) 85%, black); }
 .tabs { max-width: 1240px; margin: 0 auto; display: flex; gap: 4px; padding: 0 max(16px, 4vw); overflow-x: auto; scrollbar-width: none; }
 .tabs a { flex: none; color: var(--field-ink); text-decoration: none; padding: 10px 12px 11px; border-bottom: 3px solid transparent; opacity: 0.86; }
 .tabs a[aria-current="page"] { border-bottom-color: currentColor; opacity: 1; font-weight: 600; }
@@ -240,8 +257,12 @@ td:first-child { font-weight: 600; }
 @media (max-width: 600px) {
   html { scroll-padding-top: 16px; }
   .top { position: static; }
-  .top-in { padding-top: 10px; }
-  .brand { font-size: 19px; }
+  .top-in { padding-top: 10px; column-gap: 12px; }
+  .share { order: 2; }
+  .share-btn { padding: 0 12px; }
+  .search { order: 3; flex-basis: 100%; }
+  .share-panel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; border-radius: 16px 16px 0 0; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .brand { font-size: 18px; }
   .calc-body, .scale-grid { grid-template-columns: minmax(0, 1fr); }
   .cause-body { padding-left: 16px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
@@ -260,7 +281,7 @@ td:first-child { font-weight: 600; }
 /* ---------------------------------------------------------------- print */
 @media print {
   :root { color-scheme: light; --paper: #fff; --ink: #000; --muted: #333; --panel: #fff; --rule: #999; --prussian: #000; --carmine: #000; }
-  .top, .foot, .triage, .actions, .link, .skip, .cause-btn::after { display: none !important; }
+  .top, .foot, .triage, .actions, .link, .skip, .share, .cause-btn::after { display: none !important; }
   main { padding: 0; max-width: none; }
   .sym-grid, .proc-grid { grid-template-columns: minmax(0, 1fr); }
   .sym-side { position: static; }

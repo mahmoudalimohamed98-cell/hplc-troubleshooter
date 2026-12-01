@@ -48,12 +48,87 @@
       return false;
     }
   })();
-  const printButton = (label) =>
-    canPrint ? '<div class="actions"><button type="button" class="btn" id="print">' + esc(label) + "</button></div>" : "";
-  function wirePrint() {
+  const pageActions = (shareLabel, printLabel) =>
+    '<div class="actions"><button type="button" class="btn" data-share>' + esc(shareLabel) + "</button>" +
+    (canPrint ? '<button type="button" class="btn" id="print">' + esc(printLabel) + "</button>" : "") + "</div>";
+  function wireActions() {
     const button = document.getElementById("print");
     if (button) button.addEventListener("click", () => window.print());
+    main.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => openShare()));
   }
+
+  // ------------------------------------------------------------------ share
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const SHARE_BASE = (canonical ? canonical.href : location.href).split("#")[0];
+  const nativeShare = canPrint && typeof navigator.share === "function";
+  const enc = encodeURIComponent;
+  const NETWORKS = [
+    ["whatsapp", "WhatsApp", (s) => "https://wa.me/?text=" + enc(s.text + " " + s.url)],
+    ["linkedin", "LinkedIn", (s) => "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(s.url)],
+    ["facebook", "Facebook", (s) => "https://www.facebook.com/sharer/sharer.php?u=" + enc(s.url)],
+    ["x", "X", (s) => "https://twitter.com/intent/tweet?text=" + enc(s.text) + "&url=" + enc(s.url)],
+    ["telegram", "Telegram", (s) => "https://t.me/share/url?url=" + enc(s.url) + "&text=" + enc(s.text)],
+    ["email", "Email", (s) => "mailto:?subject=" + enc(s.title) + "&body=" + enc(s.text + "\n\n" + s.url)],
+  ];
+  const shareBtn = document.getElementById("share-btn");
+  const sharePanel = document.getElementById("share-panel");
+  const shareStatus = document.getElementById("share-status");
+  const shareUrl = document.getElementById("share-url");
+
+  function shareInfo() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const s = symptoms.get(id);
+    const p = procedures.get(id);
+    const known = s || p || categories.has(id) || /^(procedures|calculators|glossary|about)$/.test(id);
+    const url = SHARE_BASE + (known ? "#" + id : "");
+    if (s) return { url, title: s.title, text: s.title + ": likely causes, quick checks and fixes, from the free HPLC Troubleshooter." };
+    if (p) return { url, title: p.title, text: p.title + ": a step-by-step procedure from the free HPLC Troubleshooter." };
+    return { url, title: "HPLC Troubleshooter", text: "HPLC Troubleshooter: a free, open-source guide to diagnosing HPLC problems, with likely causes, checks, fixes and USP <621> calculators." };
+  }
+
+  function openShare() {
+    const s = shareInfo();
+    document.getElementById("share-what").textContent = s.title;
+    document.getElementById("share-nets").innerHTML = NETWORKS.map(([key, label, href]) =>
+      '<a class="net net-' + key + '" href="' + esc(href(s)) + '" target="_blank" rel="noopener">' + esc(label) + "</a>").join("") +
+      (nativeShare ? '<button type="button" class="net net-more" id="share-native">More…</button>' : "");
+    const more = document.getElementById("share-native");
+    if (more) more.addEventListener("click", () => navigator.share({ title: s.title, text: s.text, url: s.url }).catch(() => {}));
+    shareUrl.value = s.url;
+    shareStatus.textContent = "";
+    sharePanel.hidden = false;
+    shareBtn.setAttribute("aria-expanded", "true");
+    sharePanel.querySelector(".net").focus();
+  }
+  function closeShare(returnFocus) {
+    if (sharePanel.hidden) return;
+    sharePanel.hidden = true;
+    shareBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus) shareBtn.focus();
+  }
+  shareBtn.addEventListener("click", () => (sharePanel.hidden ? openShare() : closeShare(true)));
+  document.getElementById("share-copy").addEventListener("click", () => {
+    const done = () => { shareStatus.textContent = "Link copied."; };
+    const manual = () => {
+      shareUrl.focus();
+      shareUrl.select();
+      shareStatus.textContent = "Press Ctrl+C (Cmd+C on a Mac) to copy the selected link.";
+    };
+    try {
+      navigator.clipboard.writeText(shareUrl.value).then(done, manual);
+    } catch (e) {
+      manual();
+    }
+  });
+  document.getElementById("share-nets").addEventListener("click", (e) => {
+    if (e.target.closest("a.net")) setTimeout(() => closeShare(false), 300);
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".share, [data-share]")) closeShare(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeShare(true);
+  });
 
   // Checklists of numbered items; `attr` is the data attribute that holds each item's index.
   const checkItems = (items, attr, ticked) =>
@@ -244,7 +319,7 @@
         : "") +
       (related.length ? '<section aria-labelledby="rs"><h2 id="rs">Related symptoms</h2><ul class="mini-cards">' + related.map(cardHtml).join("") + "</ul></section>" : "") +
       '<section class="refs" aria-labelledby="rf"><h2 id="rf">References</h2><ul>' + refList(s.references) + "</ul></section>" +
-      printButton("Print checklist") +
+      pageActions("Share this symptom", "Print checklist") +
       "</div></div></article>";
 
     const countEl = document.getElementById("fc-count");
@@ -301,7 +376,7 @@
       clear.hidden = true;
       drawCauses();
     });
-    wirePrint();
+    wireActions();
     drawCauses();
   }
 
@@ -358,9 +433,9 @@
         related.map((id) => '<li><a href="#' + esc(id) + '">' + esc(symptoms.get(id).title) + "</a></li>").join("") + "</ul></section>" : "") +
       '<section class="side-box refs"><h2>References</h2><ul>' + refList(p.references) + "</ul></section>" +
       "</aside></div>" +
-      printButton("Print procedure") + "</article>";
+      pageActions("Share this procedure", "Print procedure") + "</article>";
     wireChecklist("data-step", "steps:" + p.id, done, "clear-steps");
-    wirePrint();
+    wireActions();
   }
 
   // ------------------------------------------------------------------ calculators
@@ -645,6 +720,7 @@
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
     closeResults();
+    closeShare(false);
     q.value = "";
     let tab = "symptoms";
     let title = "";
