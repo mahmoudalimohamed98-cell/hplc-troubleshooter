@@ -60,8 +60,18 @@
     const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
   }
 
+  // Minimal, safe Markdown for answers: "* item" bullets, **bold**, *italic*. Builds DOM nodes, never innerHTML.
+  const MD = /(\*\*[^*\n]+?\*\*|\*[^*\s](?:[^*\n]*[^*\s])?\*)/;
+  function rich(el, text) {
+    String(text).replace(/^(\s*)[*-]\s+/gm, "$1• ").split(MD).forEach(part => {
+      const bold = /^\*\*[^*\n]+?\*\*$/.test(part), ital = !bold && /^\*[^*\s](?:[^*\n]*[^*\s])?\*$/.test(part);
+      if (!bold && !ital) { if (part) el.append(part); return; }
+      const n = document.createElement(bold ? "b" : "i"); n.textContent = part.slice(bold ? 2 : 1, bold ? -2 : -1); el.append(n);
+    });
+  }
+
   function add(cls, text, sources) {
-    const m = document.createElement("div"); m.className = "m " + cls; m.textContent = text;
+    const m = document.createElement("div"); m.className = "m " + cls; rich(m, text);
     if (sources && sources.length) {
       const s = document.createElement("div"); s.className = "src"; s.append(T[L].src);
       sources.forEach(d => { if (d.kind === "glossary") return; const a = document.createElement("a"); a.href = "#" + d.id; a.textContent = d.title; s.append(a, " "); });
