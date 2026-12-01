@@ -1,0 +1,39 @@
+id: dwell-volume-measurement
+title: Measure gradient dwell volume
+purpose: >-
+  Measure the dwell (gradient delay) volume - the volume between the point where the
+  gradient is formed and the column inlet. Differences in dwell volume between
+  instruments shift gradient retention times and can change the resolution of early
+  peaks when a method is transferred.
+when_to_use:
+  - Before transferring a gradient method to another instrument, and when gradient results differ between instruments.
+  - After changing the mixer, sample loop or autosampler configuration.
+safety:
+  - Acetone is highly flammable; keep it away from ignition sources and work with good ventilation.
+  - In this test the restriction capillary replaces the column, upstream of the detector, so that the flow cell is not over-pressurized.
+materials:
+  - Zero-dead-volume union or restriction capillary
+  - HPLC-grade water
+  - HPLC-grade acetone
+  - Data system with a gradient method for the test
+steps:
+  - Remove the column and connect the tubing from the injector to the detector inlet with a zero-dead-volume union, or with a restriction capillary if the pump needs back-pressure for stable operation.
+  - Prepare solvent A as HPLC-grade water and solvent B as water containing about 0.1% (v/v) acetone, and purge both channels.
+  - Set the detector to about 265 nm and record the signal at a data rate fast enough to define the gradient curve.
+  - Program a linear gradient from 0% to 100% B over a known time tG (for example 20 minutes) at the method flow rate F, followed by a hold at 100% B until the signal is flat, and a return to 0% B.
+  - Start the run in the same way the method starts (normally with an injection of blank solvent, so that the autosampler is in the configuration the method uses).
+  - Find the baseline signal at 0% B and the plateau signal at 100% B, and read t50, the time at which the signal reaches half of the step height.
+  - Calculate the dwell volume as VD = (t50 − tG/2) × F; for example, t50 = 11.5 min, tG = 20 min and F = 1.0 mL/min give VD = 1.5 mL.
+  - Alternatively, program an instant step from 0% to 100% B at time zero and calculate VD = t50 × F.
+  - Check that the ramp is straight between about 10% and 90% of the step height; curves or steps in the ramp point to mixing or proportioning problems.
+  - Repeat the measurement (for example in duplicate) and record the dwell volume together with the system configuration (mixer, loop, tubing and autosampler mode).
+  - Reinstall the column, flush the acetone out of the system and re-equilibrate with the mobile phase.
+  - Compare the result with the dwell volume of the system used for method development or validation, and adjust only within the allowed adjustments of USP <621> or as the transfer protocol defines.
+acceptance:
+  - Typically, duplicate measurements agree closely and the gradient ramp is linear; record the value in the instrument configuration record.
+notes:
+  - Whether the autosampler (needle, loop or metering device) is in the gradient flow path depends on the injector design and its settings; measure in the configuration used for the method.
+  - Typical dwell volumes range from about 0.1 mL on some UHPLC systems to 1 mL or more on many conventional HPLC systems.
+  - A difference ΔVD between two systems moves the gradient by about ΔVD / F minutes; early peaks and closely eluting pairs are affected most.
+related_symptoms: [method-transfer-retention-change, retention-time-shift, selectivity-change, loss-of-resolution, gradient-baseline-drift]
+references: [snyder-kirkland-dolan-2010, dolan-lcgc, usp-621, usp-1224]

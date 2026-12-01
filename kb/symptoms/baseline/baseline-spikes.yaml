@@ -1,0 +1,111 @@
+id: baseline-spikes
+title: Spikes on the baseline
+category: baseline
+sketch: spikes
+summary: >-
+  Sharp, very narrow spikes appear on the baseline, often only one or two data points
+  wide, either at random or at regular intervals. Spikes can be integrated as false
+  peaks and disturb neighboring peaks; they are usually caused by bubbles, particles or
+  electrical events rather than by the chemistry.
+aliases:
+  - sharp spikes
+  - random spikes
+  - signal spikes
+  - noise spikes
+  - needle peaks
+first_checks:
+  - Zoom in on a spike; a spike only one or two data points wide is almost always a bubble, a particle or an electrical event, not a compound.
+  - Stop the flow; spikes that continue point to electrical causes or the lamp, while spikes that stop point to bubbles, particles or the pump.
+  - Check whether the spikes coincide with other equipment switching on, with the pump stroke or with jumps in the pressure trace.
+  - Confirm that the degasser is working and that the mobile phase was filtered.
+triage:
+  - question: Do the spikes continue when the flow is stopped?
+    answers:
+      - answer: They continue with no flow
+        points_to: [electrical-interference, lamp-aging]
+      - answer: They stop when the flow stops
+        points_to: [air-in-flow-cell, particles-in-flow-cell, pressure-spikes]
+  - question: Are the spikes regular in time?
+    answers:
+      - answer: They occur at a fixed interval or at the same time in every run
+        points_to: [pressure-spikes, electrical-interference]
+      - answer: They occur at random
+        points_to: [air-in-flow-cell, particles-in-flow-cell, lamp-aging]
+causes:
+  - id: air-in-flow-cell
+    cause: Gas bubbles passing through the flow cell
+    likelihood: high
+    explanation: >-
+      When the pressure drops after the column, dissolved gas can form tiny bubbles that
+      cross the light path, each one giving a sharp spike. This is common with poorly
+      degassed mobile phases, warm flow cells and detector outlets that are open to the
+      atmosphere with no back pressure.
+    checks:
+      - Confirm that the degasser works; spikes that disappear after better degassing point to bubbles.
+      - Check whether the spikes become less frequent after the flow cell is flushed with degassed methanol or isopropanol (after a water flush if the mobile phase contains buffer).
+    fixes:
+      - Degas the mobile phase; flush the flow cell with water if buffer was used, then with degassed methanol or isopropanol at a flow within the cell's pressure rating, and with water again before returning to the buffer.
+      - If the manufacturer recommends it, fit a back-pressure restrictor to the detector outlet; never block the outlet completely, as excess pressure can crack the cell windows.
+    procedures: [detector-performance-checks, mobile-phase-preparation]
+  - id: electrical-interference
+    cause: Electrical interference or loose connections
+    likelihood: medium
+    explanation: >-
+      Nearby equipment switching on and off, such as motors, compressors and heaters,
+      static discharge, loose signal or power connectors and poor earthing produce sharp
+      spikes. They continue with the flow stopped and may coincide with the other
+      equipment's operating cycle.
+    checks:
+      - Stop the flow and log the time of each spike against the operation of nearby equipment.
+      - With the instrument switched off, check that signal, communication and power cables are firmly connected.
+    fixes:
+      - Connect the instrument to a dedicated, properly grounded supply or a line conditioner, and route signal cables away from power cables.
+      - Leave electrical faults inside the instrument to a qualified service engineer.
+  - id: particles-in-flow-cell
+    cause: Particles passing through the flow cell
+    likelihood: medium
+    explanation: >-
+      Particles shed by worn pump or injector seals, fragments from column frits, or
+      precipitated buffer and sample can pass through the cell and cause random spikes,
+      often together with rising pressure. Spikes from particles stop when the flow stops,
+      which separates them from electrical causes.
+    checks:
+      - Check for recent seal wear, rising backpressure or conditions that can precipitate buffer, such as phosphate buffer with a high organic content.
+      - Inspect the solvent inlet filters and any in-line filter for debris.
+    fixes:
+      - Flush the system with water to dissolve precipitated salts, then replace the in-line filter and any worn seals.
+      - Filter mobile phases and samples as the method specifies.
+    procedures: [mobile-phase-preparation]
+  - id: lamp-aging
+    cause: Ageing or failing lamp
+    likelihood: medium
+    explanation: >-
+      An old deuterium lamp can flicker or arc unstably, producing random spikes and noise
+      even with the flow stopped, and the detector may report ignition or low-intensity
+      errors. Spikes from the lamp usually become more frequent as the lamp ages and appear
+      whatever the mobile phase.
+    checks:
+      - Compare the lamp hours with the expected lifetime and run the lamp intensity test.
+    fixes:
+      - Replace the lamp, allow the warm-up time, and repeat the intensity and wavelength accuracy checks before use.
+    procedures: [detector-performance-checks]
+  - id: pressure-spikes
+    cause: Pressure spikes from a pump or injection-valve event
+    likelihood: low
+    explanation: >-
+      A sticking check valve, air in a pump head or the switching of the injection valve
+      can cause a sudden pressure or flow change, and the detector responds with a spike,
+      especially at low UV wavelengths or with refractive-index detection. A spike at the
+      same time after every injection usually comes from the injection valve.
+    checks:
+      - Overlay the pressure trace on the chromatogram and check whether the spikes coincide with pressure jumps.
+      - Check whether a disturbance appears at the same time after every injection, including blanks.
+    fixes:
+      - Purge the pump and service the check valves.
+      - Treat a small, reproducible disturbance at the time of injection as normal, and handle it the same way in every run.
+    procedures: [pump-purge-and-prime, check-valve-service]
+gmp_notes:
+  - A spike integrated as a peak can create a false impurity result; review chromatograms visually and handle spikes as the integration SOP describes, documenting any manual intervention.
+  - Do not disregard a peak only because it looks like a spike; confirm it from the number of data points across it and from blank and replicate injections.
+related: [baseline-noise-irregular, ghost-peaks, pressure-fluctuation, lamp-energy-low]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, dolan-lcgc, fda-data-integrity]

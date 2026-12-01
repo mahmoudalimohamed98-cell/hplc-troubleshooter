@@ -1,0 +1,35 @@
+name: New symptom or case
+description: Suggest a problem that is missing, or share a case you solved.
+title: "New symptom: "
+labels: ["content", "new symptom"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Symptom
+      description: What you saw, in a few words (e.g., "Retention time jumps after every pump purge").
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What the chromatogram or instrument showed
+      description: Mode (isocratic or gradient), detector, column type, when it started, what changed. Screenshots are welcome if anonymized.
+    validations:
+      required: true
+  - type: textarea
+    id: causes
+    attributes:
+      label: Causes and checks
+      description: Possible or confirmed causes, how you confirmed them and what fixed the problem.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: I removed product names, method details, batch numbers and anything else my employer treats as confidential.
+          required: true

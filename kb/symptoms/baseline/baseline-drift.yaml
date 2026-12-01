@@ -1,0 +1,166 @@
+id: baseline-drift
+title: Baseline drift in isocratic runs
+category: baseline
+sketch: drift
+summary: >-
+  During an isocratic run the baseline moves steadily up or down instead of staying
+  flat. Drift distorts the integration of broad and late peaks and can hide small
+  impurities; it usually means the system is not yet stable or the mobile phase is
+  changing.
+aliases:
+  - drifting baseline
+  - rising baseline
+  - falling baseline
+  - wandering baseline
+  - unstable baseline
+  - baseline not stable
+first_checks:
+  - Note when the drift happens (only after start-up, throughout the day, or only after certain samples), because each pattern points to a different cause.
+  - Check how long the column and detector were equilibrated before the first injection and compare this with the method or SOP.
+  - Compare the column-oven setpoint with its readout and note any change in room temperature or air flow around the instrument.
+  - Check the preparation date of the mobile phase and whether the reservoir was kept covered.
+triage:
+  - question: When does the drift occur?
+    answers:
+      - answer: Mainly in the first hour after the instrument is switched on
+        points_to: [lamp-warm-up, inadequate-equilibration, temperature-fluctuation]
+      - answer: Throughout the day, following the room or oven temperature
+        points_to: [temperature-fluctuation]
+      - answer: Gradually over hours as the mobile phase ages
+        points_to: [mobile-phase-evaporation, contaminated-mobile-phase]
+      - answer: After certain samples, together with broad humps
+        points_to: [column-contamination]
+  - question: Which detector and settings are used?
+    answers:
+      - answer: Refractive index (RI) detector
+        points_to: [ri-detector-stability]
+      - answer: DAD with a reference wavelength switched on
+        points_to: [dad-reference-wavelength]
+      - answer: UV or DAD without a reference wavelength
+        points_to: [temperature-fluctuation, inadequate-equilibration, lamp-warm-up]
+causes:
+  - id: temperature-fluctuation
+    cause: Changes in column, mobile-phase or flow-cell temperature
+    likelihood: high
+    explanation: >-
+      Temperature affects the refractive index of the liquid in the flow cell, the
+      absorbance of some mobile-phase components and the amount of mobile-phase additive
+      held on the column. A column without an oven, an oven that is still settling, or an
+      instrument standing in the air stream of a vent gives slow drift that follows the
+      temperature. Refractive-index and low-UV detection are affected most.
+    checks:
+      - Compare the drift with the oven readout and the room temperature over the same period.
+      - Check that the column is actually inside the oven and that no vent, window or heat source affects the instrument.
+    fixes:
+      - Thermostat the column at the method temperature and allow the system to stabilize before injecting.
+      - Shield the instrument from drafts and insulate the tubing between the column and the detector.
+    prevention:
+      - Place instruments away from air-conditioning vents, windows and heat sources.
+  - id: inadequate-equilibration
+    cause: Column not fully equilibrated with the mobile phase
+    likelihood: high
+    explanation: >-
+      After a change of mobile phase, or after storage in another solvent, the stationary
+      phase slowly takes up buffer ions, additives or ion-pair reagents. Until equilibrium
+      is reached, the baseline drifts and retention times move. Ion-pair, HILIC and
+      normal-phase methods need much longer equilibration than plain reversed-phase
+      methods.
+    checks:
+      - Inject a standard repeatedly and watch whether the baseline and the retention times settle with time.
+      - Compare the equilibration time used with the method or SOP.
+    fixes:
+      - Equilibrate for longer before starting the sequence; typically 10–20 column volumes for reversed phase, and considerably more for ion-pair and HILIC methods.
+    prevention:
+      - Dedicate columns to ion-pair methods and define the equilibration time in the SOP or sequence.
+  - id: lamp-warm-up
+    cause: Detector lamp and optics not yet stable after switch-on
+    likelihood: medium
+    explanation: >-
+      After the lamp is switched on, its output and the temperature of the optical bench
+      change for some time, and the baseline drifts until both are stable. A new lamp may
+      need a longer burn-in period. Drift from warm-up decreases steadily with time, which
+      distinguishes it from temperature cycling.
+    checks:
+      - Check how long the lamp had been on before the first injection.
+      - Record the baseline with the flow on and see whether the drift decreases with time.
+    fixes:
+      - Allow the warm-up time recommended by the manufacturer or SOP before starting; for UV detectors this is typically 30 minutes or more, and longer for RI detectors.
+  - id: mobile-phase-evaporation
+    cause: Mobile phase composition changing through evaporation
+    likelihood: medium
+    explanation: >-
+      Volatile components such as acetonitrile, methanol, ammonia, formic acid or TFA
+      evaporate selectively from an open or vigorously sparged reservoir, so the
+      composition and the background absorbance change slowly during the day. The effect
+      is larger for small volumes, warm laboratories and long sequences.
+    checks:
+      - Check whether the reservoir is covered and how long the mobile phase has been in use or sparged.
+      - Compare the drift with that of a freshly prepared mobile phase.
+    fixes:
+      - Prepare fresh mobile phase and keep reservoirs covered with vented caps.
+      - Limit helium sparging, if it is used at all, to a short initial degassing, because it strips volatile components.
+    procedures: [mobile-phase-preparation]
+  - id: contaminated-mobile-phase
+    cause: UV-absorbing impurities or degradation products in the mobile phase
+    likelihood: medium
+    explanation: >-
+      Impurities in solvents or water, degraded additives, peroxides in unstabilized
+      tetrahydrofuran or microbial growth in aqueous buffers raise and change the
+      background absorbance over time, which appears as drift and sometimes as extra
+      noise.
+    checks:
+      - Compare the baseline with a mobile phase freshly prepared from new reagent lots and freshly purified water.
+      - Check the age of the buffer and inspect the reservoir for cloudiness or growth.
+    fixes:
+      - Replace the mobile phase with a fresh batch made from HPLC-grade reagents, and clean the reservoir.
+    prevention:
+      - Prepare aqueous buffers in amounts that will be used within their assigned expiry, and do not top up old mobile phase.
+    procedures: [mobile-phase-preparation]
+  - id: column-contamination
+    cause: Strongly retained material bleeding from the column
+    likelihood: medium
+    explanation: >-
+      Sample components such as excipients, oils or polymers that the isocratic mobile
+      phase elutes only slowly leave the column over many runs. The baseline rises or
+      wanders, and broad humps appear that change from run to run.
+    checks:
+      - Replace the column with a zero-dead-volume union; if the drift disappears, the column is the source.
+      - Inject blanks before and after a strong-solvent wash and compare the baselines.
+    fixes:
+      - Wash the column with a strong solvent following the manufacturer's instructions, and replace it if the baseline does not recover.
+      - Add a column wash at the end of sample sequences and use a guard column.
+    procedures: [column-cleaning-and-storage]
+  - id: ri-detector-stability
+    cause: Refractive index detector not thermally stable or reference cell not purged
+    likelihood: medium
+    explanation: >-
+      Refractive-index detectors respond to very small changes in temperature and
+      composition. The reference cell must contain the same mobile phase as the sample
+      cell, and the optical unit must be at a stable temperature; otherwise the baseline
+      drifts for a long time.
+    checks:
+      - Check that the reference cell was purged with the current mobile phase and that the detector temperature control is on and stable.
+    fixes:
+      - Purge the reference cell with fresh mobile phase, set the detector temperature control as the method specifies, and allow a long stabilization time.
+      - Insulate the tubing from the column to the detector and keep the room temperature stable.
+  - id: dad-reference-wavelength
+    cause: DAD reference wavelength where the mobile phase absorbs, or different from the method
+    likelihood: low
+    explanation: >-
+      A reference wavelength compensates for lamp fluctuations and refractive-index
+      changes only if nothing absorbs within the reference band. If the background
+      absorbance at the reference wavelength changes, for example as the mobile phase
+      ages, the corrected signal drifts. Switching the reference on or off also changes the
+      baseline compared with the validated method.
+    checks:
+      - Compare the reference wavelength and bandwidth with the method, using the audit trail if needed.
+    fixes:
+      - Use exactly the reference setting the method was validated with, including no reference if that was validated.
+    gmp_note: >-
+      The reference wavelength is part of the detection conditions; changing it alters
+      peak areas and needs justification and change control.
+gmp_notes:
+  - Start system suitability injections only when the baseline and retention times are stable, and define the equilibration time in the SOP so it is applied consistently.
+  - Do not change integration events selectively for individual injections to compensate for drift; any change must be justified, applied consistently and documented.
+related: [gradient-baseline-drift, retention-time-drift, late-eluting-peaks, baseline-noise-irregular, lamp-energy-low]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, meyer-2010, dolan-lcgc]

@@ -1,0 +1,147 @@
+id: broad-peaks
+title: Broad peaks or low efficiency
+category: peak-shape
+sketch: broad
+summary: >-
+  Peaks are wider than usual and the plate count is lower, so neighboring peaks overlap,
+  peak heights fall and sensitivity suffers. Whether all peaks or only some are broad, and
+  whether early or late peaks suffer most, points to the cause.
+aliases:
+  - wide peaks
+  - fat peaks
+  - low plate count
+  - low efficiency
+  - loss of efficiency
+  - band broadening
+first_checks:
+  - Compare the plate count and peak widths with the column log or the last good run under the same conditions.
+  - Check whether all peaks are broad or only some, and whether early or late peaks are worst.
+  - Confirm that flow rate, column temperature, column dimensions, injection volume and detector settings match the method.
+  - Ask what changed recently, such as tubing, fittings, column, flow cell or injection volume.
+triage:
+  - question: Which peaks are broad?
+    answers:
+      - answer: Mainly early, narrow peaks
+        points_to: [extra-column-volume, sample-solvent-too-strong, volume-overload, detector-settings]
+      - answer: All peaks, early and late
+        points_to: [column-degradation, flow-rate-off-optimum, low-temperature]
+      - answer: One unusually broad peak, sometimes at a different time in each run
+        points_to: [late-eluter]
+  - question: Did the broadening appear suddenly or gradually?
+    answers:
+      - answer: Suddenly, after a change of tubing, fittings, column, detector settings or injection volume
+        points_to: [extra-column-volume, detector-settings, volume-overload, sample-solvent-too-strong]
+      - answer: Gradually, over weeks or many injections
+        points_to: [column-degradation]
+      - answer: It varies from run to run
+        points_to: [late-eluter, low-temperature]
+causes:
+  - id: extra-column-volume
+    cause: Extra-column volume from tubing, fittings or flow cell
+    likelihood: high
+    explanation: >-
+      Every microliter between the injector and the detector outside the column adds to
+      peak width. A gap in a badly made fitting, replacement tubing that is longer or wider
+      than before, or a larger flow cell broadens early, narrow peaks most. Short, narrow
+      and sub-2 µm columns are far more sensitive than 4.6 mm columns.
+    checks:
+      - Inspect every fitting between injector, column and detector, especially any changed recently.
+      - Compare the plate count of early and late peaks; a much larger loss for early peaks points to extra-column volume.
+      - Check that tubing length and internal diameter, and the flow cell, match the configuration used during validation.
+    fixes:
+      - Re-make fittings so the tubing bottoms out in each port, using the correct ferrule for each port type.
+      - Use the shortest practical tubing with an internal diameter suited to the column, and the flow cell specified for the method.
+    procedures: [fittings-and-tubing]
+  - id: column-degradation
+    cause: Column has lost efficiency through use
+    likelihood: high
+    explanation: >-
+      With use the packed bed settles, contaminants build up and the bonded phase wears
+      away, especially outside the recommended pH and temperature range. All peaks broaden,
+      often with increasing tailing and a change in backpressure, and the loss develops
+      gradually over many injections.
+    checks:
+      - Review the plate-count and pressure trend in the column log.
+      - Run the system suitability solution on a new column of the same type; if efficiency recovers, the old column has degraded.
+    fixes:
+      - Clean the column following the manufacturer's procedure, and replace it if efficiency does not recover.
+    prevention:
+      - Use a guard column, filter samples and keep within the column's pH, temperature and pressure limits.
+    procedures: [column-cleaning-and-storage]
+  - id: flow-rate-off-optimum
+    cause: Flow rate far from the column's optimum, or not what was set
+    likelihood: medium
+    explanation: >-
+      Column efficiency depends on flow rate. Very high flow rates broaden peaks because
+      analytes cannot move in and out of the particles fast enough, and very low flow rates
+      broaden them by diffusion along the column. A wrong setpoint, a leak or a worn pump
+      can make the real flow rate differ from the method.
+    checks:
+      - Confirm the flow rate in the method and in the instrument settings.
+      - Measure the actual flow rate and look for leaks; a real flow error also shifts all retention times in proportion.
+    fixes:
+      - Set the flow rate specified in the method, and repair any leak or pump fault before re-running.
+    procedures: [flow-rate-verification]
+  - id: volume-overload
+    cause: Injection volume too large for the column
+    likelihood: medium
+    explanation: >-
+      A large injection volume starts the band wide, especially when the diluent is close
+      in strength to the mobile phase so the analyte is not focused at the column inlet.
+      Early peaks become broad and flat-topped, and small columns are most affected.
+    checks:
+      - Compare the injection volume with the method, then inject half the volume and compare peak widths.
+    fixes:
+      - Use the injection volume in the method; if a reduction is needed, keep it within the allowed adjustments and confirm system suitability.
+  - id: sample-solvent-too-strong
+    cause: Sample solvent stronger than the mobile phase
+    likelihood: medium
+    explanation: >-
+      A strong diluent prevents the analyte from focusing in a narrow band at the column
+      inlet, so early peaks broaden or distort. Later peaks, which are retained more
+      strongly, are much less affected.
+    checks:
+      - Compare the diluent with the mobile phase at the start of the run, and inject the sample diluted in mobile phase.
+    fixes:
+      - Prepare samples in the diluent specified in the method; where the method allows, use the mobile phase or a weaker solvent.
+  - id: detector-settings
+    cause: Detector response time too slow or data rate too low
+    likelihood: medium
+    explanation: >-
+      A long detector time constant or response time, or a low data acquisition rate,
+      smears narrow peaks and lowers the measured plate count. Fast, early and UHPLC peaks
+      suffer most; the change usually follows a new method, a copied instrument method or
+      a firmware or software update.
+    checks:
+      - Compare response time and data rate with the method, and count the data points across the narrowest peak (aim for at least 20).
+    fixes:
+      - Set the response time and data rate specified in the method; if none are specified, choose settings that give enough points across the narrowest peak.
+  - id: late-eluter
+    cause: Late-eluting compound from an earlier injection
+    likelihood: medium
+    explanation: >-
+      A strongly retained compound from a previous injection can elute during a later run
+      as a single very broad peak or hump, at a position that changes with the run sequence.
+      It is not a broadened analyte peak and can interfere with integration.
+    checks:
+      - Inject a blank with a run time two to three times longer than usual and look for broad peaks eluting late.
+      - Check whether the broad peak appears only in runs that follow a sample injection.
+    fixes:
+      - Add or lengthen a strong-solvent wash at the end of each run, or extend the run time, as the method and SOP allow.
+  - id: low-temperature
+    cause: Column temperature lower than specified
+    likelihood: low
+    explanation: >-
+      At lower temperatures the mobile phase is more viscous and analytes diffuse more
+      slowly, so peaks broaden, retention times increase and backpressure rises. Causes
+      include a column compartment that is switched off or faulty, an open door, or a
+      column mounted outside the compartment.
+    checks:
+      - Check the column temperature setpoint and actual value, and whether retention times and pressure are higher than usual.
+    fixes:
+      - Set the column temperature specified in the method and keep the column inside the compartment; have a faulty heater serviced.
+gmp_notes:
+  - A falling plate count can fail system suitability before the change is obvious to the eye; trend plate count in the column log so degradation is seen in advance.
+  - Detector response time and data rate are method conditions; keep them consistent with the validated settings and document any change.
+related: [peak-tailing, peak-fronting, split-peaks, loss-of-resolution, late-eluting-peaks, low-response, sst-plate-count-failure]
+references: [usp-621, snyder-kirkland-dolan-2010, dolan-lcgc, neue-1997, meyer-2010]

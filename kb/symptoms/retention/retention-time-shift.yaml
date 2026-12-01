@@ -1,0 +1,185 @@
+id: retention-time-shift
+title: Sudden shift in retention times (all peaks)
+category: retention
+sketch: rt-shift
+summary: >-
+  All peaks elute clearly earlier or later than usual, starting from the first injection
+  of a run or from a specific point in a sequence, rather than drifting slowly. A step
+  change almost always has a single cause, such as a different mobile phase batch,
+  column, flow rate, temperature or solvent line, so finding out what changed is the
+  fastest route to the answer.
+aliases:
+  - retention time shift
+  - peaks eluting earlier
+  - peaks eluting later
+  - retention times changed
+  - retention time step change
+  - all peaks shifted
+first_checks:
+  - Find out what changed since the last good run, such as the mobile phase batch, column, instrument, method version, solvent bottles or recent maintenance.
+  - Compare the void time (an unretained marker or the first baseline disturbance) with the last good run.
+  - Compare the method parameters stored with the raw data (flow rate, temperature, composition or gradient table, column) with the approved method.
+  - Check that each solvent inlet line is in the correct, labeled bottle and that no reservoir is running empty.
+  - Check for leaks and compare the pump pressure with its usual value.
+triage:
+  - question: How has the void time (t0) changed compared with the last good run?
+    answers:
+      - answer: Isocratic method - the void time and all retention times changed by the same factor
+        points_to: [flow-rate-error, leak, wrong-column]
+      - answer: Gradient method - the void time changed in proportion to the flow, but gradient peaks moved less
+        points_to: [flow-rate-error, leak]
+      - answer: The void time is unchanged, only the retention factors changed
+        points_to: [mobile-phase-preparation-error, method-parameter-error, column-temperature-error, swapped-solvent-lines, wrong-column]
+      - answer: The void time changed and the retention factors changed as well
+        points_to: [pump-channel-failure, leak, wrong-column]
+  - question: What changed most recently?
+    answers:
+      - answer: A new batch of mobile phase
+        points_to: [mobile-phase-preparation-error]
+      - answer: A different or newly installed column
+        points_to: [wrong-column]
+      - answer: Maintenance, a new method version or a different instrument
+        points_to: [method-parameter-error, flow-rate-error, swapped-solvent-lines, column-temperature-error]
+      - answer: Nothing obvious
+        points_to: [leak, pump-channel-failure, swapped-solvent-lines, column-temperature-error]
+causes:
+  - id: mobile-phase-preparation-error
+    cause: New mobile phase batch prepared incorrectly
+    likelihood: high
+    explanation: >-
+      A step change that starts with a new batch of mobile phase is most often a
+      preparation error, such as the wrong ratio of organic solvent to buffer, the wrong
+      buffer salt or concentration, a pH adjusted after the organic solvent was added, or
+      a missing additive. In reversed-phase, a change of 1% (absolute) in the organic
+      solvent typically changes retention factors by about 10% for small molecules. The
+      void time does not change.
+    checks:
+      - Review the preparation record against the method, including weights, volumes, pH reading, reagent grades and expiry dates.
+      - Prepare a fresh batch, ideally by a second analyst, and re-inject the system suitability solution; if retention returns, the previous batch was wrong.
+    fixes:
+      - Discard the suspect batch and prepare fresh mobile phase exactly as written, measuring the organic and aqueous volumes separately before mixing.
+    prevention:
+      - Use a preparation worksheet that records every weight, volume and pH reading, and label each reservoir with its contents and expiry.
+    procedures: [mobile-phase-preparation]
+    gmp_note: >-
+      A mobile phase preparation error found during an investigation is an assignable
+      laboratory error; document it and handle affected results according to the
+      laboratory investigation SOP.
+  - id: wrong-column
+    cause: Different, wrong or replaced column installed
+    likelihood: high
+    explanation: >-
+      A column of a different brand, chemistry, particle size or dimensions, or the right
+      type that is much older or newer than usual, changes retention. Different column
+      dimensions change the void time in proportion to the column volume, which looks
+      like a flow change, while a different chemistry changes the retention factors and
+      often the selectivity.
+    checks:
+      - Compare the column part number, dimensions and serial number in the run record with the method and the column log.
+      - Estimate the expected void time from the column dimensions and flow rate and compare it with the observed value.
+    fixes:
+      - Install the column specified in the method and equilibrate it before re-testing.
+    gmp_note: >-
+      Use only columns that meet the method specification, and record the column serial
+      number for every run so the column history can be traced.
+  - id: flow-rate-error
+    cause: Flow rate not as specified (wrong setting or not delivered)
+    likelihood: medium
+    explanation: >-
+      If the flow rate in the instrument method was changed, an old method version was
+      used, or the pump does not deliver the set flow, the void time changes in proportion.
+      In isocratic runs every peak shifts by the same factor; in gradient runs the
+      gradient-eluted peaks move less than the void time. A higher flow gives earlier peaks and higher pressure, a lower
+      flow later peaks and lower pressure.
+    checks:
+      - Compare the ratio of the new to the old void time with the ratio of the new to the old retention times; in an isocratic method, equal ratios point to flow.
+      - Check the flow rate stored with the raw data and the audit trail for method edits.
+      - Measure the delivered flow volumetrically or gravimetrically.
+    fixes:
+      - Correct the instrument method through the data system's controlled process and repeat the run.
+      - If the pump does not deliver the set flow, purge it, service the check valves or seals, and verify the flow before use.
+    procedures: [flow-rate-verification]
+  - id: method-parameter-error
+    cause: Wrong composition or gradient program in the instrument method
+    likelihood: medium
+    explanation: >-
+      A wrong percentage of organic solvent typed into the method, a wrong gradient
+      table, swapped channel assignments in the software or an outdated method version
+      changes the composition reaching the column. Unlike a flow error, the void time
+      stays the same while the retention factors change.
+    checks:
+      - Compare the instrument method stored with the raw data line by line with the approved method.
+      - Review the audit trail for changes to the method since the last good run.
+    fixes:
+      - Repeat the run with the correct, approved method version.
+    gmp_note: >-
+      Instrument method edits must be controlled and visible in the audit trail; results
+      acquired with unapproved parameters are invalid and need a documented deviation or
+      investigation.
+  - id: swapped-solvent-lines
+    cause: Solvent lines in the wrong bottles, or a reservoir running empty
+    likelihood: medium
+    explanation: >-
+      After refilling or maintenance an inlet line can end up in the wrong bottle, with
+      channels A and B swapped, in an old bottle, or above the liquid level of an almost
+      empty reservoir. The pump then delivers a different composition from the one
+      programmed, and retention changes abruptly, often from one particular injection
+      onwards.
+    checks:
+      - Trace each inlet line from its bottle to the pump channel and compare with the channel assignment in the method and the bottle labels.
+      - Check the reservoir levels and the point in the sequence at which the shift started.
+    fixes:
+      - Place each line in the correct, labeled bottle, purge every channel and re-equilibrate before re-injecting.
+    prevention:
+      - Label both the inlet lines and the bottles with the channel letter, and check reservoir volumes before starting long sequences.
+    procedures: [pump-purge-and-prime]
+  - id: pump-channel-failure
+    cause: One pump channel not delivering its share
+    likelihood: medium
+    explanation: >-
+      In a gradient or online-mixing system, a channel that stops delivering because of
+      air in its pump head or inlet line, a blocked solvent inlet filter, a stuck check
+      valve or a failed proportioning valve changes the composition. In a binary
+      high-pressure mixing pump it also reduces the total flow. In reversed-phase, peaks
+      usually elute much later when the organic channel fails.
+    checks:
+      - Check the pressure trace and any per-channel pump diagnostics for the affected channel.
+      - Deliver each channel alone at the method flow rate and confirm a stable pressure and flow at the column outlet.
+    fixes:
+      - Purge the affected channel, replace a blocked solvent inlet filter and clean or replace sticking check valves.
+    procedures: [pump-purge-and-prime, check-valve-service]
+  - id: leak
+    cause: Leak between the pump and the column
+    likelihood: medium
+    explanation: >-
+      A leak at a fitting, the purge valve, the injection valve or a pump head diverts
+      part of the flow, so the void time and the peaks elute later and the pressure is
+      lower than usual. In an online-mixing system a leak on one channel can also change
+      the composition.
+    checks:
+      - Compare the operating pressure with the usual value, and check leak sensors and drip trays.
+      - Inspect every connection between the pump and the column inlet for wetness or salt crystals.
+    fixes:
+      - Re-make or replace the leaking fitting or seal, then verify the flow rate.
+    procedures: [fittings-and-tubing, flow-rate-verification]
+  - id: column-temperature-error
+    cause: Column oven off, failed, set wrongly or not at the setpoint
+    likelihood: low
+    explanation: >-
+      If the oven was switched off, failed, was set to the wrong temperature, or the
+      column was installed outside the heated compartment or without its pre-heater,
+      retention differs from usual. In reversed-phase, a higher temperature normally
+      shortens retention and a lower temperature lengthens it.
+    checks:
+      - Compare the actual temperature logged with the raw data against the method setpoint.
+      - Confirm that the column sits inside the oven with the door closed and is connected through the pre-heater if the method uses one.
+    fixes:
+      - Set the method temperature, allow the column to stabilize and re-test.
+      - If the oven cannot reach or hold its setpoint, take the instrument out of use and report it for service.
+    prevention:
+      - Verify column oven temperature accuracy with a calibrated probe as part of instrument qualification.
+gmp_notes:
+  - A sudden retention shift that fails system suitability or identification criteria invalidates the run; find and document the root cause before re-testing.
+  - Do not move integration or identification windows to follow shifted peaks without a documented, scientifically justified reason.
+related: [retention-time-drift, retention-time-variable, selectivity-change, new-column-different-separation, low-pressure]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, dolan-lcgc, fda-data-integrity]

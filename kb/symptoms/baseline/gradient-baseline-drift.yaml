@@ -1,0 +1,147 @@
+id: gradient-baseline-drift
+title: Baseline rise, drift or humps during gradient runs
+category: baseline
+sketch: gradient-drift
+summary: >-
+  In gradient runs the baseline rises, falls or shows broad humps as the mobile-phase
+  composition changes. Some drift is expected when solvents A and B absorb differently,
+  but excessive drift or humps can hide impurities and make late peaks hard to
+  integrate.
+aliases:
+  - gradient drift
+  - rising gradient baseline
+  - baseline hump
+  - gradient hump
+  - sloping baseline
+  - blank gradient profile
+first_checks:
+  - Run a blank gradient and compare it with a blank from the last good run; this shows what comes from the system and mobile phase rather than from the sample.
+  - Check the absorbance of solvents A and B at the detection wavelength, including additives such as TFA, formic acid, acetate or buffer salts.
+  - Hold the column at the starting composition for longer before a blank gradient; humps that grow with the hold time come from contaminants accumulating on the column.
+  - Confirm that both mobile phases were freshly prepared from HPLC-grade solvents, water and additives at the specified concentrations.
+triage:
+  - question: What does the blank gradient show?
+    answers:
+      - answer: A smooth rise or fall that follows the gradient profile
+        points_to: [absorbance-mismatch, dad-reference-wavelength, refractive-index-effects]
+      - answer: Broad humps or peaks that grow with a longer hold at the starting composition
+        points_to: [contaminated-mobile-phase]
+      - answer: Humps that depend on which samples were injected before
+        points_to: [column-contamination]
+      - answer: Steps, waves or an uneven slope
+        points_to: [proportioning-valve, incomplete-mixing]
+  - question: Does the drift stay the same when the column is replaced by a union?
+    answers:
+      - answer: Yes, the same drift appears without the column
+        points_to: [absorbance-mismatch, refractive-index-effects, proportioning-valve, dad-reference-wavelength]
+      - answer: No, the drift or humps disappear without the column
+        points_to: [contaminated-mobile-phase, column-contamination]
+causes:
+  - id: absorbance-mismatch
+    cause: Solvents A and B absorb differently at the detection wavelength
+    likelihood: high
+    explanation: >-
+      As the proportion of B changes, the background absorbance changes with it.
+      Methanol, TFA, formic acid, acetate and many other buffers absorb strongly at low UV
+      wavelengths, and the absorbance of an additive such as TFA also depends on the
+      organic content, so equal concentrations in A and B do not guarantee a flat
+      baseline at 210–220 nm.
+    checks:
+      - Run a blank gradient with the column replaced by a union; a smooth drift that follows the gradient profile points to the solvents.
+      - Compare the detection wavelength with the UV cutoff of each solvent and additive used.
+    fixes:
+      - Prepare A and B exactly as written with fresh, high-purity reagents; errors in additive concentration are a common cause of new drift.
+      - If the drift is inherent to the method and similar to what was seen during validation, handle it with the integration approach defined in the method rather than changing the chemistry.
+    prevention:
+      - During method development, choose a higher wavelength where possible, prefer acetonitrile at low UV, or balance the absorbance of A and B, for example with a slightly lower TFA concentration in B.
+    procedures: [mobile-phase-preparation]
+    gmp_note: >-
+      Changing additive concentrations, solvents or the detection wavelength of a
+      validated method is a method change and needs change control.
+  - id: contaminated-mobile-phase
+    cause: Impurities in the mobile phase concentrated on the column at low %B
+    likelihood: high
+    explanation: >-
+      While the column equilibrates at the starting composition, trace impurities in
+      solvent A, most often from the water, buffer salts or additives, are retained and
+      concentrated at the head of the column. When %B rises they elute as humps or ghost
+      peaks whose size grows with the equilibration time.
+    checks:
+      - Vary the hold time at the starting composition before a blank gradient; humps that grow in proportion point to contaminants in solvent A or in the flow path before the column.
+      - Repeat with freshly purified water and new lots of salts and additives.
+    fixes:
+      - Prepare solvent A from freshly purified HPLC-grade water and high-purity salts and additives, and clean or replace the reservoir and inlet filter.
+    prevention:
+      - Do not store purified water for long periods, and maintain the water purification system on schedule.
+    procedures: [mobile-phase-preparation]
+  - id: column-contamination
+    cause: Material from earlier samples eluting during the gradient
+    likelihood: medium
+    explanation: >-
+      Strongly retained sample components that the gradient does not fully remove elute
+      in later runs as broad humps or drifting regions. Unlike mobile-phase
+      contamination, they depend on which samples were injected before, not on the
+      equilibration time.
+    checks:
+      - Compare a blank injected after a series of samples with a blank injected after a strong-solvent column wash.
+    fixes:
+      - Extend the final high-organic wash of the gradient where the method allows it, or wash the column between sequences.
+      - Clean or replace a heavily contaminated column.
+    procedures: [column-cleaning-and-storage]
+  - id: proportioning-valve
+    cause: Inaccurate or unstable solvent proportioning
+    likelihood: medium
+    explanation: >-
+      A sticking proportioning valve, a faulty check valve on one channel or air in one
+      solvent line makes the delivered composition differ from the programmed gradient.
+      The baseline shows steps, waves or an uneven slope, and retention times shift at the
+      same time.
+    checks:
+      - Run a step-gradient test with a UV-absorbing tracer in B and compare the measured steps with the set compositions.
+      - Purge each channel and repeat; an improvement points to air in a solvent line.
+    fixes:
+      - Purge all channels and service the check valves.
+      - Clean or replace the proportioning valve following the manufacturer's procedure.
+    procedures: [pump-purge-and-prime, check-valve-service, dwell-volume-measurement]
+  - id: dad-reference-wavelength
+    cause: DAD reference wavelength affected by the gradient
+    likelihood: medium
+    explanation: >-
+      With a reference wavelength, the detector subtracts the signal measured in the
+      reference band. If the mobile phase absorbs in that band, or refractive-index
+      changes affect the two wavelengths differently, the subtraction adds a drift that
+      can even push the baseline below zero.
+    checks:
+      - Compare the reference wavelength and bandwidth with the method, using the audit trail if needed.
+    fixes:
+      - Use exactly the reference setting the method was validated with.
+  - id: refractive-index-effects
+    cause: Refractive-index changes in the flow cell during the gradient
+    likelihood: low
+    explanation: >-
+      Mixing water with acetonitrile or methanol changes the refractive index of the
+      liquid. In a UV flow cell this changes how light passes through the cell and can give
+      a smooth drift or small steps even when neither solvent absorbs. Some flow-cell
+      designs are much less sensitive to this effect than others.
+    checks:
+      - Check whether the disturbance also appears at a longer wavelength where neither solvent absorbs; if it does, refractive-index effects are likely.
+    fixes:
+      - Keep the column and detector at stable temperatures and insulate the tubing to the detector.
+      - A flow cell designed for gradient work reduces the effect, but it is a hardware change to assess under change control.
+  - id: incomplete-mixing
+    cause: Incomplete mixing of A and B
+    likelihood: low
+    explanation: >-
+      With UV-absorbing additives, small packets of unmixed solvent reach the detector
+      and produce a periodic ripple on top of the gradient drift. It is most visible with
+      small mixers and steep gradients, and its period matches the pump stroke or the
+      proportioning cycle.
+    checks:
+      - Check whether the ripple period matches the pump stroke or the proportioning cycle.
+    fixes:
+      - A larger mixer reduces the ripple but increases the dwell volume; assess the effect on the method before using it.
+gmp_notes:
+  - Blank subtraction, baseline correction or changes to integration events used to handle gradient drift must be part of the validated method, or be scientifically justified, documented and applied equally to standards and samples.
+  - Inject a blank gradient in each sequence so that system-related humps can be told apart from sample impurities, and disregard blank peaks only in the way the procedure allows.
+related: [baseline-drift, ghost-peaks, late-eluting-peaks, negative-peaks, method-transfer-retention-change]
+references: [snyder-kirkland-dolan-2010, dolan-lcgc, dong-2019, fda-data-integrity]

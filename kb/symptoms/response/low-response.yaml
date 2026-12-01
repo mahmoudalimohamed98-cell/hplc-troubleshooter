@@ -1,0 +1,181 @@
+id: low-response
+title: Peak areas or heights lower than expected
+category: response
+sketch: small-peaks
+summary: >-
+  Peaks appear at the right retention time but are smaller than usual, for standards,
+  samples or both. Low response can bias assay results, push impurities below the
+  reporting threshold or fail sensitivity requirements, so first decide whether the
+  injection, the solution, the detector or the integration is responsible.
+aliases:
+  - low response
+  - small peaks
+  - decreased peak area
+  - low sensitivity
+  - low recovery
+  - peak area too low
+  - loss of sensitivity
+first_checks:
+  - Decide whether standards, samples or both are low by comparing each with previous runs of the same method.
+  - Compare the peak areas and heights of the standard with the last good run, using the response per unit concentration.
+  - Check the injection volume, vial fill level and needle height in the method and sequence.
+  - Check the detector lamp hours, the result of the last intensity test, and the wavelength and bandwidth settings.
+  - Review the integration of the low peaks for split peaks, wrong baselines or missed peak parts.
+triage:
+  - question: Which injections are low?
+    answers:
+      - answer: Both standards and samples
+        points_to: [short-injection, flow-rate-error, detector-settings, lamp-aging, flow-cell-contamination, integration-parameters]
+      - answer: Only the samples; the standards are normal
+        points_to: [sample-preparation-error, analyte-loss]
+      - answer: Only the standards, compared with previous runs
+        points_to: [standard-error, analyte-loss]
+  - question: Did the response fall suddenly or gradually?
+    answers:
+      - answer: Gradually, over weeks or months
+        points_to: [lamp-aging, flow-cell-contamination]
+      - answer: Suddenly, from one run or one solution onwards
+        points_to: [short-injection, sample-preparation-error, standard-error, detector-settings]
+      - answer: During a sequence, with later injections lower
+        points_to: [analyte-loss]
+causes:
+  - id: short-injection
+    cause: Less sample injected than set (partial or short injection)
+    likelihood: high
+    explanation: >-
+      Air in the metering syringe or sample line, a partly blocked needle, a needle that
+      does not reach the liquid in a low-volume vial or insert, a leaking rotor seal or
+      needle seat, or a draw speed too fast for a viscous sample all reduce the volume that
+      actually reaches the column. Areas fall for every affected injection, often with
+      poor precision.
+    checks:
+      - Inject the same standard six times; low and variable areas point to the injector.
+      - Inspect the metering syringe and sample lines for air bubbles, and the injection valve and needle seat for leaks.
+      - Check the vial fill level and the needle height setting for the vial type used.
+    fixes:
+      - Purge the metering device, replace a worn needle seat or rotor seal, and reduce the draw speed for viscous samples.
+      - Fill vials to a suitable level and set the needle height correctly for inserts.
+    procedures: [injector-precision-and-carryover-test]
+  - id: sample-preparation-error
+    cause: Weighing, dilution or dissolution error in the sample preparation
+    likelihood: high
+    explanation: >-
+      A wrong weighing, an extra dilution, the wrong pipette or volumetric flask,
+      incomplete dissolution or extraction from the dosage form, or precipitation when the
+      solution is cooled (for example in a cooled autosampler) lowers the amount of
+      analyte in the injected solution.
+    checks:
+      - Review the preparation record, balance printouts and calculations against the method.
+      - Inspect the solution for undissolved particles, haze or crystals.
+      - Check that the shaking, sonication and dilution steps were performed as written.
+    fixes:
+      - Prepare the solution again exactly as written, once the laboratory investigation allows a re-preparation.
+    gmp_note: >-
+      If low response gives an out-of-specification or atypical result, do not re-prepare
+      or re-inject before the laboratory investigation plan allows it.
+  - id: analyte-loss
+    cause: Analyte degraded or adsorbed before injection
+    likelihood: medium
+    explanation: >-
+      Light-, heat- or pH-sensitive analytes degrade in solution. Some compounds adsorb to
+      glass vials, plastics or syringe-filter membranes, especially at low
+      concentrations, so impurity standards and quantitation-limit solutions are most
+      vulnerable.
+    checks:
+      - Compare a freshly prepared solution with the aged solution, and check for new degradation peaks.
+      - Compare a filtered portion with a centrifuged portion of the same solution to detect adsorption on the filter.
+      - Check the age and storage of the solution against the solution-stability data from validation.
+    fixes:
+      - Use the filter type and discard volume specified in the method, and protect solutions from light or heat as required.
+      - Prepare solutions fresh and use them within the validated stability period.
+    prevention:
+      - Evaluate filter adsorption and solution stability during method validation.
+  - id: standard-error
+    cause: Standard solution weaker than intended (potency, expiry, weighing or dilution)
+    likelihood: medium
+    explanation: >-
+      A standard solution that is too dilute, made from a degraded or expired reference
+      standard, or prepared without the correct potency, water-content or salt-form
+      correction gives low standard responses. Because sample results are calculated
+      against the standard, low standard responses make sample results too high.
+    checks:
+      - Compare the standard response per unit concentration with previous runs.
+      - Prepare a second, independent standard solution and compare the two responses.
+      - Check the certificate of the reference standard for potency, expiry, storage and drying requirements.
+    fixes:
+      - Prepare a fresh standard from a valid reference standard lot, applying the correct potency factors.
+  - id: lamp-aging
+    cause: Ageing UV lamp
+    likelihood: medium
+    explanation: >-
+      An ageing deuterium lamp emits less light, especially at low wavelengths. Because
+      absorbance is a ratio, peak areas often change little at first, but noise rises,
+      the signal-to-noise ratio of small peaks falls and stray light reduces the response
+      of concentrated peaks. Very low energy eventually triggers detector errors.
+    checks:
+      - Compare the lamp hours with the rated lifetime and check the result of the intensity test.
+      - Compare the baseline noise with earlier runs of the same method.
+    fixes:
+      - Replace the lamp, then perform the checks your SOP requires after lamp replacement, such as wavelength accuracy and intensity.
+    procedures: [detector-performance-checks]
+  - id: detector-settings
+    cause: Wrong wavelength, bandwidth, reference wavelength or response time
+    likelihood: medium
+    explanation: >-
+      Detecting away from the absorbance maximum, a wide bandwidth on a narrow absorption
+      band, a diode-array reference wavelength where the analyte absorbs, or a slower
+      response time changes peak height and, for some settings, area. Settings can change
+      when an old method version or another instrument's defaults are used.
+    checks:
+      - Compare the detector settings stored with the raw data with the approved method.
+      - With a diode-array detector, check the analyte spectrum to see where it absorbs.
+    fixes:
+      - Repeat the run with the detector settings of the approved method.
+    gmp_note: >-
+      Reportable results must use the approved detection settings; reprocessing at another
+      wavelength is a diagnostic step only.
+  - id: integration-parameters
+    cause: Integration missing part of the peak
+    likelihood: medium
+    explanation: >-
+      A threshold or peak-width setting that is too high, a baseline drawn through the
+      peak, an incorrect tangent skim, or a peak split into two by the integrator gives
+      areas lower than the true value. Small and tailing peaks are affected most.
+    checks:
+      - Zoom in on the baseline and peak start and end points and compare them with previous, correctly integrated runs.
+    fixes:
+      - Apply the integration parameters defined in the method or SOP consistently to standards and samples.
+    gmp_note: >-
+      Integration changes must be scientifically justified, applied consistently and
+      documented; manual integration needs review and must be visible in the audit trail.
+  - id: flow-rate-error
+    cause: Flow rate higher than specified
+    likelihood: medium
+    explanation: >-
+      With a concentration-sensitive detector such as UV, the peak area is inversely
+      proportional to the flow rate, because the analyte spends less time in the flow
+      cell. A higher flow - from a wrong method setting, a leak or a pump fault - changes
+      the areas of standards and samples alike, together with a shift in retention times.
+    checks:
+      - Check whether retention times and the void time are earlier than usual and the pressure higher than usual.
+      - Confirm the flow rate in the instrument method and measure the delivered flow.
+    fixes:
+      - Correct the flow setting or repair the pump, and verify the delivered flow before repeating the run.
+    procedures: [flow-rate-verification]
+  - id: flow-cell-contamination
+    cause: Dirty flow-cell windows
+    likelihood: low
+    explanation: >-
+      Films of precipitated buffer, adsorbed sample components or microbial growth on the
+      flow-cell windows absorb or scatter light. Less energy reaches the detector, noise
+      increases and, at high absorbance, the response of concentrated peaks falls.
+    checks:
+      - Run the intensity test; low energy with a lamp that is not old points to the flow cell.
+    fixes:
+      - Flush the flow cell with water and then an organic solvent, and clean it following the manufacturer's procedure if the energy does not recover.
+    procedures: [detector-performance-checks]
+gmp_notes:
+  - If low response leads to an out-of-specification or atypical result, inform the supervisor and follow the laboratory investigation procedure before re-injecting or re-preparing anything.
+  - Trend the standard response per unit concentration across runs; a downward trend is an early warning of detector or injector problems.
+related: [no-peaks, poor-area-precision, high-response, lamp-energy-low, response-drift-in-sequence, sst-sn-failure]
+references: [fda-oos, fda-data-integrity, dolan-snyder-1989, snyder-kirkland-dolan-2010]

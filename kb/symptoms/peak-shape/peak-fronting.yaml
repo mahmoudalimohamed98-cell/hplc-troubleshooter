@@ -1,0 +1,148 @@
+id: peak-fronting
+title: Peak fronting
+category: peak-shape
+sketch: fronting
+summary: >-
+  The front of the peak rises slowly and the back drops steeply, so the peak leans
+  forward. Fronting gives a symmetry (tailing) factor below 1, can merge a peak with an
+  earlier neighbor and may fail the lower limit of a system suitability requirement.
+aliases:
+  - fronting peaks
+  - leading peaks
+  - leading edge
+  - shark-fin peak
+  - low tailing factor
+  - symmetry factor below 1
+first_checks:
+  - Compare the sample diluent with the mobile phase at the start of the run; a diluent containing more organic solvent than the mobile phase is the most common cause.
+  - Inject half the usual volume, then the sample diluted ten-fold in mobile phase, and compare the peak shapes.
+  - Check whether all peaks front or only one, and compare with the last good chromatogram on the same column.
+  - Review the column log for pressure shocks or a sudden fall in plate count.
+triage:
+  - question: Do all peaks front, or only some?
+    answers:
+      - answer: All peaks, early and late
+        points_to: [column-void, temperature-mismatch]
+      - answer: Mainly early-eluting peaks
+        points_to: [sample-solvent-too-strong, volume-overload]
+      - answer: Only the main, high-concentration peak
+        points_to: [mass-overload, poor-solubility]
+      - answer: One peak, with a shoulder or step on its front
+        points_to: [coeluting-compound]
+  - question: What happens when you inject less?
+    answers:
+      - answer: A smaller volume of the same solution improves the shape
+        points_to: [sample-solvent-too-strong, volume-overload, mass-overload]
+      - answer: Only diluting the sample in mobile phase improves the shape
+        points_to: [sample-solvent-too-strong, mass-overload, poor-solubility]
+      - answer: Neither makes a difference
+        points_to: [column-void, coeluting-compound, temperature-mismatch]
+causes:
+  - id: sample-solvent-too-strong
+    cause: Sample dissolved in a solvent stronger than the mobile phase
+    likelihood: high
+    explanation: >-
+      When the sample diluent has a higher elution strength than the mobile phase (for
+      example more acetonitrile or methanol in reversed phase), analyte molecules travel
+      quickly through the column inlet until the injection plug mixes with the mobile
+      phase. Part of the band runs ahead of the rest, so the peak fronts or even splits.
+      Early peaks and larger injection volumes are affected most.
+    checks:
+      - Compare the diluent composition in the method or preparation record with the mobile phase composition at the time of injection.
+      - Inject a smaller volume, or the sample diluted in mobile phase; a clear improvement confirms a solvent-strength effect.
+    fixes:
+      - Prepare the sample in the diluent the method specifies; if the method allows, use the mobile phase or a weaker solvent.
+      - Reduce the injection volume within the allowed adjustments of USP <621>, provided system suitability and sensitivity are still met.
+    prevention:
+      - During method development, match the diluent to the initial mobile phase or keep injection volumes small when a strong diluent is unavoidable.
+    gmp_note: >-
+      Changing the sample diluent changes the procedure; it needs change control unless the
+      method already permits it.
+  - id: volume-overload
+    cause: Injection volume too large for the column
+    likelihood: high
+    explanation: >-
+      A large injection volume occupies a significant part of the column volume, so the
+      band starts wide. With a diluent close in strength to the mobile phase the peak becomes
+      broad and flat-fronted; the effect is strongest for early peaks and for small columns
+      such as 2.1 mm internal diameter or short UHPLC columns.
+    checks:
+      - Compare the injection volume with the method and with the column dimensions used during validation.
+      - Inject half the volume; if the peak becomes narrower and more symmetrical, the column was volume-overloaded.
+    fixes:
+      - Use the injection volume specified in the method; if a reduction is needed, keep it within the allowed adjustments and confirm system suitability.
+  - id: mass-overload
+    cause: Too much analyte for the column (concentration overload)
+    likelihood: medium
+    explanation: >-
+      Most compounds tail when they overload a reversed-phase column, but some show the
+      opposite behavior and front, because analyte molecules already held by the stationary
+      phase make it easier for more to be retained. The fronting grows with the amount
+      injected and retention time often increases slightly with load.
+    checks:
+      - Inject the sample diluted two-fold and ten-fold at the same volume; fronting that shrinks with dilution confirms overload.
+      - Check the sample concentration against the method and the preparation record.
+    fixes:
+      - Prepare the sample at the concentration in the method; correct any dilution error.
+      - If the overload is inherent to the method, raise it with the method owner; a lower concentration is a method change.
+  - id: column-void
+    cause: Void or channeling in the column bed
+    likelihood: medium
+    explanation: >-
+      A gap at the column inlet or a channel through the packed bed lets part of the sample
+      band travel faster than the rest. All peaks are distorted in a similar way, often with
+      fronting, shoulders or splitting, and the onset is usually sudden after a pressure
+      shock, a dropped column or use outside the column's pH or temperature limits.
+    checks:
+      - Look for a sudden onset after a pressure surge, column handling or operation outside the column's limits.
+      - Install a new column of the same type; if the peak shape recovers, the old column is damaged.
+    fixes:
+      - Replace the column; reversing or repacking a voided column rarely gives a lasting repair.
+    prevention:
+      - Ramp the flow rate up and down gradually and stay within the column's pressure, pH and temperature limits.
+  - id: coeluting-compound
+    cause: Another compound eluting on the front of the peak
+    likelihood: medium
+    explanation: >-
+      A small impurity, degradation product or excipient eluting just before the main
+      compound can look like fronting or a shoulder on the leading edge. Unlike true
+      fronting, only that peak is affected, the shape may differ between standard and
+      sample, and the UV spectrum changes across the peak.
+    checks:
+      - Inject a single-component reference standard and a placebo or blank; if only the sample peak fronts, suspect co-elution.
+      - Compare UV spectra across the peak with a diode-array detector (peak purity) or check with mass spectrometry if available.
+    fixes:
+      - Identify the co-eluting compound before reporting; a separation that cannot resolve it needs investigation through the method owner.
+    gmp_note: >-
+      A new shoulder in a sample may be a degradation product; investigate it according to
+      the site SOP instead of integrating it as part of the main peak.
+  - id: poor-solubility
+    cause: Analyte poorly soluble in the mobile phase
+    likelihood: low
+    explanation: >-
+      If the analyte is much less soluble in the mobile phase than in the sample diluent,
+      for example a hydrophobic compound injected at high concentration into a largely
+      aqueous mobile phase, it can come out of solution at the column inlet and redissolve
+      slowly. The peak fronts or broadens, and pressure and carryover may increase.
+    checks:
+      - Check whether the shape improves when the sample is diluted, and whether the solution stays clear when mixed with mobile phase in a test tube.
+    fixes:
+      - Prepare the sample at the concentration and in the diluent specified; make sure the analyte is fully dissolved before injection.
+  - id: temperature-mismatch
+    cause: Mobile phase entering the column much colder than the column
+    likelihood: low
+    explanation: >-
+      At elevated column temperatures, mobile phase that has not been preheated warms
+      unevenly as it passes through the column, so the center and the wall of the column run
+      at different temperatures. Analytes then move at different speeds across the column
+      and peaks broaden, front or split, more so at higher flow rates and with wider columns.
+    checks:
+      - Confirm that the eluent preheater or heat exchanger is installed and that the column sits fully inside the column compartment.
+      - Compare peak shapes at the method temperature with and without the preheater, or at a slightly lower temperature within the allowed adjustments.
+    fixes:
+      - Connect the column through the preheater or heat exchanger provided for the column compartment, as configured during method validation.
+gmp_notes:
+  - A symmetry factor below the method's lower limit fails system suitability just as tailing does; record the column serial number and history when investigating.
+  - Do not integrate a shoulder into the main peak, or split it off, without a documented scientific justification that is visible in the audit trail.
+related: [peak-tailing, split-peaks, broad-peaks, sst-tailing-failure]
+references: [usp-621, snyder-kirkland-dolan-2010, dolan-lcgc, dolan-snyder-1989]

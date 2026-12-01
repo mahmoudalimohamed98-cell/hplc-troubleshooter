@@ -1,0 +1,126 @@
+id: carryover
+title: Carryover
+category: contamination
+sketch: carryover
+summary: >-
+  A peak at the analyte's retention time appears in a blank injected after a concentrated
+  sample or standard, and usually gets smaller with each following blank. Carryover inflates
+  low-level results, such as impurities, cleaning-verification samples and the low end of a
+  calibration, and can cause false out-of-specification results.
+aliases:
+  - sample carryover
+  - carry-over
+  - memory effect
+  - analyte in blank
+  - cross-contamination between injections
+  - peak in blank after standard
+first_checks:
+  - Inject the highest standard followed by two or three blanks, and express each blank peak as a percentage of the standard peak.
+  - Check that the needle-wash solvent is present, fresh and able to dissolve the analyte, and that the wash is enabled in the method.
+  - Inject a blank from a new vial before any standard to confirm that the blank itself is clean.
+  - Note whether the carryover developed gradually, suggesting wear, or appeared suddenly after a method or wash-solvent change.
+triage:
+  - question: How does the blank peak change over successive blanks?
+    answers:
+      - answer: It gets smaller with each blank
+        points_to: [autosampler-wash, adsorptive-analyte, injector-rotor-seal, needle-or-seat-problem]
+      - answer: It stays about the same in every blank
+        points_to: [contaminated-blank]
+      - answer: It appears mainly after a long series of concentrated injections and reappears in gradient blanks
+        points_to: [column-carryover]
+  - question: Does a stronger or better-matched needle-wash solvent reduce the carryover?
+    answers:
+      - answer: Yes, the carryover falls with a stronger wash
+        points_to: [autosampler-wash, adsorptive-analyte]
+      - answer: No, it stays about the same
+        points_to: [injector-rotor-seal, needle-or-seat-problem, column-carryover, contaminated-blank]
+causes:
+  - id: autosampler-wash
+    cause: Inadequate needle wash
+    likelihood: high
+    explanation: >-
+      Sample left on the outside or inside of the needle is carried into the next injection
+      if the wash solvent cannot dissolve the analyte, the wash is too short, the wash
+      reservoir is empty or the wash function is switched off. Poorly soluble or sticky
+      analytes need a wash solvent at least as strong as the sample diluent.
+    checks:
+      - Check the wash reservoir level and the wash settings in the method (solvent, volume or time, inside and outside wash).
+      - Repeat the high-standard and blank sequence with a stronger or better-matched wash solvent and compare the carryover.
+    fixes:
+      - Refill or replace the wash solvent and enable the wash; increase the wash volume or time within what the method allows.
+      - Use a wash solvent that dissolves the analyte well, adjusting its organic content or pH as appropriate.
+    gmp_note: >-
+      If the needle wash is specified in the method, changing it is a method change;
+      demonstrate acceptable carryover after the change and document it.
+    procedures: [injector-precision-and-carryover-test]
+  - id: adsorptive-analyte
+    cause: Analyte adsorbing to the needle, seat, rotor seal, loop or tubing
+    likelihood: medium
+    explanation: >-
+      Some compounds, such as basic drugs, peptides and proteins, very hydrophobic molecules
+      and metal-chelating compounds, bind to metal or polymer surfaces in the injection path
+      and are released slowly over the following injections.
+    checks:
+      - Compare the carryover of the problem analyte with that of a less adsorptive compound in the same solution.
+      - Test wash solvents of different pH or strength to see which removes the residue best.
+    fixes:
+      - Use a wash solvent that disrupts the interaction, for example an acidified or higher-organic wash for basic or hydrophobic compounds, and a multi-solvent wash if the autosampler allows it.
+      - Replace parts made of a material the analyte binds to with alternatives recommended by the manufacturer, under change control for validated methods.
+    procedures: [injector-precision-and-carryover-test]
+  - id: injector-rotor-seal
+    cause: Scratched rotor seal or stator in the injection valve
+    likelihood: medium
+    explanation: >-
+      Scratches or grooves in the rotor seal trap sample and release it in later injections,
+      and can also cause small internal leaks. Carryover from a worn valve usually grows
+      gradually with the number of injections.
+    checks:
+      - Check the injection count against the service interval; carryover that persists after the wash has been optimized points to worn parts.
+    fixes:
+      - Replace the rotor seal, and the stator if it is scored, then repeat the carryover test.
+    prevention:
+      - Include rotor-seal replacement in the preventive maintenance schedule.
+    procedures: [injector-precision-and-carryover-test]
+  - id: needle-or-seat-problem
+    cause: Worn or dirty needle, needle seat or sample loop
+    likelihood: medium
+    explanation: >-
+      A damaged needle tip, a worn or contaminated needle seat, or deposits in the sample
+      loop hold sample between injections. Residues trapped in crevices are not removed by
+      the normal wash or by the mobile phase flowing through these parts.
+    checks:
+      - Inspect the needle for bends or burrs, clean the seat, and repeat the carryover test.
+    fixes:
+      - Clean or replace the needle seat, needle or loop following the manufacturer's procedure.
+    procedures: [injector-precision-and-carryover-test]
+  - id: contaminated-blank
+    cause: Contaminated blank, diluent or reused vial
+    likelihood: medium
+    explanation: >-
+      A blank prepared in glassware that held standard, a diluent contaminated with analyte,
+      or a reused vial can mimic carryover. In that case the peak does not decrease from one
+      blank to the next.
+    checks:
+      - Inject a blank prepared in a new vial from a fresh bottle of diluent and compare it with the original blank.
+    fixes:
+      - Prepare blanks in clean, dedicated glassware, never reuse vials, and use fresh diluent.
+  - id: column-carryover
+    cause: Strongly retained analyte released from the column in later runs
+    likelihood: low
+    explanation: >-
+      When the run does not fully elute a hydrophobic analyte, or a large load is injected,
+      part of it stays on the column. In gradient methods the residue elutes in the next run
+      at the usual retention time, so it looks like injector carryover.
+    checks:
+      - After the high standard, run a blank with an extended strong-solvent wash; if the following blank is clean, part of the analyte was being retained on the column.
+    fixes:
+      - Add or lengthen a strong-solvent wash at the end of the gradient, or flush the column between sample sets.
+    gmp_note: >-
+      Adding or lengthening a wash step changes the gradient program; make the change only
+      within the allowed adjustments of USP <621> or through change control.
+    procedures: [column-cleaning-and-storage]
+gmp_notes:
+  - Set a carryover acceptance criterion that suits the purpose of the method, for example relative to the reporting threshold or quantitation limit for impurities and cleaning samples, and include a blank after the highest standard where carryover is a known risk.
+  - If carryover may have contributed to a reported result, such as an impurity or cleaning sample run after a high standard, evaluate it through the laboratory investigation procedure rather than by simply re-injecting.
+related: [ghost-peaks, late-eluting-peaks, high-response, poor-area-precision]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc, fda-oos]

@@ -1,0 +1,142 @@
+id: pump-not-priming
+title: Pump will not prime or deliver solvent
+category: pressure
+sketch: pressure-low
+summary: >-
+  After a bottle change, maintenance or a period of standstill, the pump runs but no
+  solvent reaches the purge outlet or the column, and the pressure stays close to zero.
+  Usually air is trapped in the pump or degasser, or solvent cannot reach the pump inlet.
+aliases:
+  - pump not priming
+  - no flow
+  - air lock
+  - pump lost prime
+  - no solvent delivery
+  - pump running dry
+first_checks:
+  - Check that each reservoir contains enough solvent and that its inlet filter is fully immersed.
+  - Make sure the correct solvent channel is selected and that the purge valve is open while priming.
+  - Follow each solvent line from the bottle to the pump and look for kinks, pinches and loose connections that could draw in air.
+  - Purge at high flow and watch the purge outlet; bubbles followed by a steady stream mean priming is working.
+triage:
+  - question: What comes out of the purge outlet while the channel is purged?
+    answers:
+      - answer: Nothing at all
+        points_to: [empty-reservoir, wrong-channel, kinked-line, blocked-solvent-inlet-filter, check-valve-failure]
+      - answer: Spurts of air and solvent, but never a steady stream
+        points_to: [air-in-pump, air-in-degasser, blocked-solvent-inlet-filter]
+      - answer: Nothing, and the pressure rises as if the outlet were closed
+        points_to: [purge-valve-closed]
+      - answer: A steady stream, but the pressure does not build once the valve is closed
+        points_to: [check-valve-failure, air-in-pump]
+causes:
+  - id: air-in-pump
+    cause: Air trapped in the pump head (air lock)
+    likelihood: high
+    explanation: >-
+      When a large air bubble sits in the pump chamber, the piston only compresses and
+      expands the air and cannot open the check valves, so no liquid is drawn in. This
+      happens after a bottle runs dry, after maintenance, or when the pump is started with
+      empty lines.
+    checks:
+      - Purge at the highest flow the manufacturer allows; bubbles that never clear indicate an air lock.
+    fixes:
+      - With the purge valve open, draw solvent through the pump with a syringe connected to the purge outlet or priming port until it flows free of bubbles, then purge again.
+      - If the air still will not clear, flush out any buffer with water and prime with a solvent that wets easily, such as isopropanol, before returning to the mobile phase.
+    prevention:
+      - Do not let reservoirs run dry, and never run the pump dry for long, because it damages the piston seals.
+    procedures: [pump-purge-and-prime]
+  - id: empty-reservoir
+    cause: Empty reservoir or inlet tube out of the solvent
+    likelihood: high
+    explanation: >-
+      If a bottle runs dry or the inlet filter rises above the liquid surface, for example
+      when a bottle is swapped, the pump draws air into the whole line and loses its prime.
+    checks:
+      - Check the solvent level in each reservoir and the position of each inlet filter, and check any solvent-level monitoring settings.
+    fixes:
+      - Refill the reservoir, place the inlet filter at the bottom of the bottle and prime the channel.
+    prevention:
+      - Prepare enough mobile phase for the whole sequence, including equilibration and purging.
+    procedures: [pump-purge-and-prime]
+  - id: blocked-solvent-inlet-filter
+    cause: Blocked solvent inlet filter
+    likelihood: medium
+    explanation: >-
+      A clogged inlet filter (sinker), whether from microbial growth, particles or
+      precipitated buffer, restricts suction. The pump cannot fill on the intake stroke and
+      pulls dissolved gas out of the solvent instead.
+    checks:
+      - Remove the inlet filter temporarily and see whether the channel now primes.
+      - Inspect the filter for discoloration, deposits or growth.
+    fixes:
+      - Clean the inlet filter (for example by sonication in a suitable solvent) or replace it.
+    procedures: [mobile-phase-preparation]
+  - id: air-in-degasser
+    cause: Air in the degasser channel or a failed degasser
+    likelihood: medium
+    explanation: >-
+      Online degasser channels hold a significant volume of solvent. A channel left dry
+      fills with air, and priming must continue until the whole channel volume has been
+      replaced. A failed vacuum or a leaking membrane can keep releasing gas into the line.
+    checks:
+      - Check the degasser vacuum status and error messages.
+      - Look for liquid in the vacuum tubing or chamber, a sign of a leaking membrane.
+    fixes:
+      - Purge each channel long enough to replace the full degasser volume.
+      - Have the degasser repaired or replaced if the vacuum fails or a membrane leaks; degas solvents offline in the meantime.
+  - id: check-valve-failure
+    cause: Inlet check valve stuck closed or open
+    likelihood: medium
+    explanation: >-
+      An inlet check valve stuck closed by dried buffer or deposits stops solvent entering
+      the pump chamber; a valve stuck open stops the pump building pressure. Pumps that have
+      stood with buffer inside are the most affected.
+    checks:
+      - Fill the inlet line with liquid using a syringe; if the pump still does not deliver, remove and inspect the inlet check valve.
+    fixes:
+      - Flush with water to dissolve buffer deposits, then clean the check valve (for example by sonication in a suitable solvent) or replace the cartridge, following the manufacturer's procedure; for active inlet valves follow the manufacturer's instructions.
+    prevention:
+      - Flush buffers out of the pump with water before the instrument is left standing.
+    procedures: [check-valve-service]
+  - id: purge-valve-closed
+    cause: Purge valve closed during priming
+    likelihood: medium
+    explanation: >-
+      Priming relies on an open purge valve so that air and solvent can leave the pump with
+      almost no back pressure. With the valve closed, the air is compressed against the
+      column restriction instead of being expelled, and the pump cannot prime.
+    checks:
+      - Confirm that the manual purge valve is open, or that the automated purge is active, while priming.
+    fixes:
+      - Open the purge valve, purge until the stream is free of bubbles, then close the valve before starting the flow to the column.
+    procedures: [pump-purge-and-prime]
+  - id: kinked-line
+    cause: Kinked, pinched or loosely connected solvent inlet line
+    likelihood: low
+    explanation: >-
+      A suction line pinched by a bottle cap, kinked in the solvent tray or loosely connected
+      to the degasser or pump either restricts the flow or draws in air, so the pump cannot
+      fill.
+    checks:
+      - Trace each line from the bottle to the pump and check that the low-pressure connections are tight.
+    fixes:
+      - Re-route or replace kinked tubing and tighten or replace loose low-pressure fittings.
+  - id: wrong-channel
+    cause: Wrong solvent channel selected or connected
+    likelihood: low
+    explanation: >-
+      The method or the purge program uses a channel whose line sits in an empty bottle, is
+      connected to a different solvent, or is not connected at all.
+    checks:
+      - Compare the bottle labels, the line labels and the channel assignments in the method.
+    fixes:
+      - Correct the channel assignment or the connections, and label bottles and lines by channel.
+    gmp_note: >-
+      A swapped solvent line also gives a wrong mobile phase composition; check whether any
+      runs were made with the wrong solvent and assess them according to the site SOP.
+gmp_notes:
+  - After priming, let the system equilibrate and confirm a stable pressure before the first injection.
+  - Record mobile phase batches and bottle changes so that every run can be traced to the solvents actually used.
+related: [low-pressure, pressure-fluctuation, no-peaks, retention-time-shift]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc]

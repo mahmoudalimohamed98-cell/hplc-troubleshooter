@@ -1,0 +1,168 @@
+id: baseline-noise-regular
+title: Regular (periodic) baseline noise
+category: baseline
+sketch: noise-regular
+summary: >-
+  The baseline shows a repeating, wave-like pattern with a fixed period instead of a flat
+  line. Periodic noise raises detection and quantitation limits, can cause a
+  signal-to-noise failure and usually points to the pump, solvent mixing or temperature
+  control rather than to the column.
+aliases:
+  - periodic noise
+  - cyclic baseline noise
+  - wavy baseline
+  - sinusoidal baseline
+  - baseline ripple
+  - pump pulsation noise
+first_checks:
+  - Measure the period of the noise and compare it with the pressure trace; noise that rises and falls with the pressure ripple points to the pump.
+  - Stop the flow for a few minutes with the detector on; if the pattern disappears, the cause is in the flow path (pump, mixing, temperature), not in the detector electronics.
+  - Check whether the noise appears only with online-mixed mobile phases or with UV-absorbing additives such as TFA at low wavelengths.
+  - Compare the column-oven readout and the room temperature with the noise period; slow cycles of several minutes often follow an air-conditioning unit.
+triage:
+  - question: How does the noise relate to the pump and the flow?
+    answers:
+      - answer: It follows the pressure ripple or the pump stroke
+        points_to: [air-in-pump, check-valve-failure, pump-seal-wear]
+      - answer: It appears only when solvents are mixed online, worst with TFA or other UV-absorbing additives
+        points_to: [incomplete-mixing, proportioning-valve]
+      - answer: It has a long period of minutes that matches oven or room temperature cycles
+        points_to: [temperature-fluctuation]
+      - answer: It continues with the flow stopped
+        points_to: [electrical-interference, detector-settings]
+causes:
+  - id: air-in-pump
+    cause: Air bubble trapped in a pump head
+    likelihood: high
+    explanation: >-
+      A bubble in a pump chamber compresses on each stroke, so that stroke delivers less
+      solvent. Pressure and flow pulse with the pump cycle, and any absorbance or
+      refractive-index difference in the mobile phase turns the pulsation into a regular
+      baseline wave. Air usually enters when a reservoir runs low, an inlet filter is
+      blocked or the degasser fails.
+    checks:
+      - Compare the pressure ripple with the normal value recorded for the instrument; a much larger ripple in step with the noise points to the pump.
+      - Look for bubbles in the solvent inlet lines and check that every inlet filter is fully immersed and the degasser shows no error.
+    fixes:
+      - Purge the affected channel with degassed solvent at a high flow rate through the purge valve.
+      - If the air does not clear, prime the channel with a syringe at the purge outlet, then purge again.
+    prevention:
+      - Degas mobile phases, keep inlet filters clean and submerged, and never let a reservoir run dry during a sequence.
+    procedures: [pump-purge-and-prime]
+  - id: check-valve-failure
+    cause: Sticking or leaking check valve
+    likelihood: high
+    explanation: >-
+      Check valves that close late or leak back, because of buffer crystals, particles or
+      a worn ball and seat, make one stroke of the pump deliver less than the others. The
+      pressure trace shows a regular dip at the same point of every pump cycle, and the
+      baseline follows it. The problem often appears after buffers were left standing in
+      the pump.
+    checks:
+      - Watch the pressure trace; a regular dip on every cycle that remains after purging points to a check valve rather than to air.
+      - Check the instrument logbook for when the check valves were last cleaned or replaced, and whether buffer was left in the pump.
+    fixes:
+      - Flush the pump with water to dissolve buffer salts, then with isopropanol or methanol, and re-test the pressure ripple.
+      - Clean or replace the check valve or its cartridge following the manufacturer's procedure, observing the flow-direction mark.
+    prevention:
+      - Flush buffers out of the pump with water before shutdown and storage.
+    procedures: [check-valve-service]
+  - id: incomplete-mixing
+    cause: Incomplete mixing of online-blended solvents
+    likelihood: high
+    explanation: >-
+      When the pump blends solvents online, each proportioning cycle or pump stroke
+      delivers small packets of each solvent. If the mixer cannot smooth them out, the
+      packets reach the detector as a regular ripple. The effect is strongest with
+      UV-absorbing additives at low wavelengths, for example TFA at 210–220 nm, where a
+      tiny change in composition gives a large change in absorbance.
+    checks:
+      - Run the same composition from a single premixed bottle through one channel; if the ripple disappears, mixing is the cause.
+      - Check whether the noise period matches the proportioning cycle or the pump stroke.
+    fixes:
+      - For isocratic methods, prepare the mobile phase premixed as written in the method instead of blending it online.
+      - For gradient methods, a larger mixer smooths the ripple but adds dwell volume; assess the effect on the method before using it.
+    gmp_note: >-
+      Changing the mixer or the way the mobile phase is blended can alter gradient
+      retention times and must be assessed and documented before validated gradient
+      methods are run.
+  - id: pump-seal-wear
+    cause: Worn pump piston seal
+    likelihood: medium
+    explanation: >-
+      A worn piston seal lets solvent escape past the piston during the delivery stroke,
+      so flow and pressure pulse with the pump cycle. Leaking solvent, salt crystals
+      behind the pump head or an increasing seal-wash volume are typical signs. Seals wear
+      faster with buffers, abrasive particles and high pressures.
+    checks:
+      - Inspect the back of each pump head and the seal-wash outlet for liquid or salt crystals.
+      - Compare the age of the seals or the volume pumped with the preventive maintenance schedule.
+    fixes:
+      - Replace the piston seals and inspect the pistons for scratches, replacing any that are damaged.
+      - If the manufacturer specifies a wear-in procedure for new seals, run it before returning the pump to use.
+    prevention:
+      - Use the seal-wash function when running buffers, and flush buffers out before shutdown.
+  - id: proportioning-valve
+    cause: Faulty or dirty proportioning valve (low-pressure mixing pumps)
+    likelihood: medium
+    explanation: >-
+      In pumps that mix solvents at low pressure, a proportioning valve that sticks or
+      leaks delivers inaccurate solvent packets. The composition ripples with the
+      proportioning cycle, giving periodic noise that is worse for some channel
+      combinations, often together with retention-time variability.
+    checks:
+      - Compare the noise using different channel combinations, or with a premixed solvent through one channel; noise linked to one channel points to its valve.
+      - Run a step-gradient composition test with a UV-absorbing tracer and compare the measured steps with the set values.
+    fixes:
+      - Purge all channels and flush them with water, then with organic solvent, to remove deposits.
+      - Clean or replace the proportioning valve following the manufacturer's procedure, or call a service engineer.
+    procedures: [pump-purge-and-prime, dwell-volume-measurement]
+  - id: temperature-fluctuation
+    cause: Cycling column or flow-cell temperature
+    likelihood: medium
+    explanation: >-
+      Air-conditioning units, drafts and poorly controlled column ovens produce slow
+      temperature cycles. Temperature changes the refractive index of the liquid in the
+      flow cell and the equilibrium of mobile-phase components on the column, so the
+      baseline rises and falls with a period of minutes. Refractive-index detection and
+      low-UV detection are the most sensitive.
+    checks:
+      - Compare the noise period with the oven readout and a room temperature log, and look for air vents or sunlight on the instrument.
+      - Check that the column is inside a working oven and that the tubing from the column to the detector is not exposed to drafts.
+    fixes:
+      - Thermostat the column at the method temperature and allow the system to stabilize before injecting.
+      - Shield the instrument from air vents and insulate the tubing between the column and the detector.
+  - id: electrical-interference
+    cause: Electrical interference or poor grounding
+    likelihood: low
+    explanation: >-
+      Equipment that switches on and off on the same power supply, such as compressors,
+      heaters or refrigerators, or a poor earth connection can couple a regular signal
+      into the detector or its signal cables. This noise continues when the flow is
+      stopped and often matches the switching cycle of the other equipment.
+    checks:
+      - Stop the flow; if the pattern continues, note whether it coincides with other equipment switching on and off.
+      - With the instrument switched off, check that signal and power cables are secure and that the instrument is connected to a properly grounded outlet.
+    fixes:
+      - Connect the instrument to a dedicated, grounded supply or a line conditioner, and route signal cables away from power cables.
+      - Leave electrical fault-finding inside the instrument to a qualified service engineer.
+  - id: detector-settings
+    cause: Detector response time shorter than the method requires
+    likelihood: low
+    explanation: >-
+      The detector response time (time constant or filter) and the data rate control how
+      much short-term fluctuation reaches the data system. A response time much shorter
+      than the method specifies lets pump pulsation and electronic noise through, so a
+      small periodic disturbance becomes clearly visible.
+    checks:
+      - Compare the response time, data rate and bandwidth with the method and with the last good run, using the audit trail if needed.
+    fixes:
+      - Restore the detector settings specified in the method.
+    gmp_note: >-
+      Detector settings are part of the analytical procedure; changing them to suppress
+      noise needs justification and, for validated methods, change control.
+gmp_notes:
+  - Periodic noise can cause a signal-to-noise system suitability failure; correct the cause rather than adding smoothing or changing integration settings.
+  - Record pump maintenance such as seal, check-valve and mixer changes in the instrument logbook.
+related: [pressure-fluctuation, baseline-noise-irregular, gradient-baseline-drift, retention-time-variable, sst-sn-failure]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, dolan-lcgc, usp-621]

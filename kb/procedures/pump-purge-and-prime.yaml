@@ -1,0 +1,42 @@
+id: pump-purge-and-prime
+title: Purge and prime the pump
+purpose: >-
+  Remove air from the solvent lines and pump heads so that the pump delivers a
+  steady, accurate flow. Air in the pump causes pressure cycling, retention-time
+  scatter, noisy baselines and, in the worst case, no flow at all.
+when_to_use:
+  - After changing solvent bottles or mobile phase, after the system has been idle, or after a reservoir has run empty.
+  - When the pressure cycles with the pump strokes, the pump will not build pressure, or bubbles are visible in the inlet lines.
+safety:
+  - Direct the purge outlet to a closed waste container and wear eye protection; purge streams can splash.
+  - Isopropanol, methanol and acetonitrile are flammable; keep ignition sources away and work with good ventilation.
+  - Do not exceed the pump pressure limit when pumping viscous solvents such as isopropanol.
+materials:
+  - Fresh, filtered and degassed mobile phase
+  - HPLC-grade water and isopropanol
+  - Spare solvent inlet filters
+  - Priming syringe (typically 10–20 mL) with an adapter that fits the purge outlet or inlet line
+  - Waste container
+steps:
+  - Check that every reservoir in use holds enough mobile phase and that each inlet line and its filter sit at the bottom of the bottle, fully immersed.
+  - Inspect the solvent inlet filters and replace any that are discolored or clogged.
+  - Check that the solvent lines are not kinked or pinched and that the online degasser, if fitted, is switched on and has reached its operating vacuum.
+  - Open the purge valve so that the pump flow goes to waste instead of through the column.
+  - Purge each solvent channel in turn at a high flow rate within the pump's purge specification (typically several mL/min) for a few minutes, until the purge stream is free of bubbles and the solvent in the inlet line moves steadily.
+  - If a channel will not draw solvent (air lock), connect the syringe at the point the manufacturer describes, draw solvent through the line until liquid reaches the pump, then purge again.
+  - If air stays trapped in the pump heads, flush any buffer out with water first, then prime with isopropanol, which wets the pump chambers and seals and displaces bubbles more easily than water; flush with water again before returning to a buffered mobile phase.
+  - After an isopropanol prime, flush with HPLC-grade water or another solvent miscible with both, before switching back to a buffered mobile phase, so that buffer salts do not precipitate.
+  - Close the purge valve, start the flow at the method rate and watch the pressure trace until it is stable.
+  - If the pressure still cycles, purge the affected channel again; if that does not help, service the check valves.
+  - Never run the pump dry; stop it immediately if a reservoir empties and purge again before restarting.
+  - Before a shutdown of more than a few hours, flush buffer salts out of the pump, autosampler and column with buffer-free, water-rich solvent, then change to the storage solvent.
+  - Record the purge and any parts replaced in the instrument logbook.
+acceptance:
+  - Typically, no bubbles are visible in the purge stream or inlet lines after purging.
+  - Typically, the pressure trace is stable, with a ripple no larger than the pump specification or the value recorded when the pump was working well.
+notes:
+  - Bubbles that reappear after a good purge usually point to a degasser fault, a loose inlet fitting drawing air, a blocked inlet filter or a faulty inlet check valve.
+  - Mobile phases degassed by sonication or helium sparging re-absorb air over time; an online degasser keeps them gas-free during long sequences.
+  - If the pump has a seal-wash system, keep it filled and running whenever buffers are used.
+related_symptoms: [pump-not-priming, pressure-fluctuation, low-pressure, retention-time-variable, baseline-noise-regular]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dong-2019]

@@ -1,0 +1,160 @@
+id: sst-resolution-failure
+title: "SST failure: resolution"
+category: sst
+sketch: resolution-loss
+summary: >-
+  Resolution between the critical pair in the system suitability solution is below the
+  limit in the monograph or validated method, so the run cannot be used for reporting.
+  Resolution falls when peaks broaden, when their relative retention changes, or when
+  the data system measures it differently from the method.
+aliases:
+  - resolution failure
+  - critical pair not resolved
+  - Rs below limit
+  - peaks co-eluting in system suitability
+first_checks:
+  - Stop the sequence, do not report results for samples in the run, and record the failure as the site SOP requires.
+  - Confirm that the system suitability solution shows both peaks of the critical pair, that the peaks are correctly identified and that integration follows the method.
+  - Check that the data system calculates resolution as the method prescribes, normally from widths at half height, and uses the correct pair of peaks.
+  - Overlay with the last passing run and decide whether the peaks moved closer together (selectivity) or became broader (efficiency).
+  - Check that mobile phase composition, pH, column temperature, flow rate and column type match the method.
+triage:
+  - question: Compared with a passing run, did the peaks move closer together or become broader?
+    answers:
+      - answer: Peaks moved closer together, but their widths are unchanged
+        points_to: [mobile-phase-preparation-error, column-temperature, column-lot-difference, column-degradation, dwell-volume-difference]
+      - answer: Peaks are broader, but their spacing is unchanged
+        points_to: [column-degradation, extra-column-volume]
+      - answer: The chromatogram looks like a passing run and only the value differs
+        points_to: [calculation-method, sst-solution-error]
+  - question: Is one of the critical-pair peaks missing, smaller or larger than usual?
+    answers:
+      - answer: Yes, one peak is missing or clearly smaller or larger
+        points_to: [sst-solution-error]
+      - answer: No, both peaks look normal in size
+        points_to: [mobile-phase-preparation-error, column-degradation, column-temperature, calculation-method]
+causes:
+  - id: column-degradation
+    cause: Column aging with loss of efficiency or bonded phase
+    likelihood: high
+    explanation: >-
+      Worn columns give broader peaks and, as the bonded phase is lost, can also retain
+      compounds differently. Either change lowers the resolution of a critical pair. The
+      decline is usually gradual and visible in the column log, and it is faster when the
+      column is used near its pH or temperature limits.
+    checks:
+      - Plot resolution and plate number for this column from the column log.
+      - Run the system suitability solution on a new or known-good column of the specified type.
+    fixes:
+      - Clean the column following the manufacturer's procedure and repeat the test; replace it if resolution does not recover.
+    procedures: [column-cleaning-and-storage, systematic-approach]
+  - id: mobile-phase-preparation-error
+    cause: Mobile phase composition, pH or additive prepared incorrectly
+    likelihood: high
+    explanation: >-
+      The organic proportion, buffer pH and concentration, and additives such as
+      ion-pair reagents control selectivity. A preparation error, a component taken from
+      the wrong bottle, or evaporation of the organic part of a premixed mobile phase
+      can move a critical pair together without making the peaks broader.
+    checks:
+      - Check whether the failure started with a new mobile phase batch and review its preparation record.
+      - Re-measure the pH of the aqueous component and confirm the reagents, grades and proportions used.
+    fixes:
+      - Prepare a fresh mobile phase exactly as written, equilibrate the column and repeat the test.
+      - If needed, make an adjustment within the allowed adjustments of USP <621> or the validated method, and document it.
+    procedures: [mobile-phase-preparation]
+  - id: column-lot-difference
+    cause: New column lot or brand with different selectivity
+    likelihood: medium
+    explanation: >-
+      Columns of the same USP L-category, and even different lots of the same brand, can
+      differ in surface chemistry. A critical pair that depends on subtle selectivity
+      may merge on a new column although plate number and symmetry look normal. The
+      failure typically appears when a column is replaced.
+    checks:
+      - Check whether the failure started with a new column, and compare its brand, lot and serial number with the column used in validation.
+      - Run the system suitability solution on the previous column, if it is still usable, to separate a column effect from other causes.
+    fixes:
+      - Use the column brand and type specified in the method, or an alternative column listed in the validated procedure.
+      - Report a lot-to-lot difference to the column manufacturer with supporting chromatograms.
+    gmp_note: >-
+      For an in-house method, a different column brand needs change control unless
+      validation or robustness data cover it; for a compendial method, a column that meets
+      the monograph description may be used once system suitability is verified and
+      documented. A change of column chemistry is never an allowed adjustment.
+  - id: column-temperature
+    cause: Column temperature different from the method or not controlled
+    likelihood: medium
+    explanation: >-
+      Temperature changes retention and, for ionizable or closely related compounds,
+      selectivity. A wrong set point, a column oven that was switched off, or a column
+      installed outside the oven can move a critical pair together. Room-temperature
+      changes also matter when the method specifies ambient conditions.
+    checks:
+      - Confirm the oven set point and actual temperature, and that the column is installed inside the oven.
+    fixes:
+      - Set the specified column temperature, allow the column to equilibrate and repeat the test.
+  - id: sst-solution-error
+    cause: System suitability solution prepared, stored or chosen incorrectly
+    likelihood: medium
+    explanation: >-
+      The resolution test relies on both peaks of the critical pair being present at
+      suitable sizes. A wrong reference substance, a dilution error, or a solution kept
+      beyond its validated stability can leave one peak missing or too small, or let a
+      new degradation peak overlap the pair, so the measured resolution falls.
+    checks:
+      - Check that both critical-pair peaks are present with responses similar to earlier passing runs.
+      - Review the preparation record, the reference standards used and the age of the solution against its validated stability.
+    fixes:
+      - Prepare a fresh system suitability solution from the specified reference standards and repeat the test.
+  - id: calculation-method
+    cause: Data system measures resolution differently from the method
+    likelihood: medium
+    explanation: >-
+      USP <621> and Ph. Eur. 2.2.46 calculate resolution from the retention times and
+      the peak widths at half height. A tangent (baseline width) calculation, the wrong
+      pair of peaks, or peak names swapped after a retention shift give a different
+      value for the same chromatogram.
+    checks:
+      - Confirm in the processing method which two peaks are used and which resolution equation is applied.
+      - Recalculate resolution from the retention times and half-height widths with the calculators and compare with the reported value.
+    fixes:
+      - Correct the processing method through change control, then reprocess the run with the reason documented.
+    gmp_note: >-
+      Reprocessing to correct a demonstrably wrong calculation must be justified,
+      documented, reviewed and visible in the audit trail; reprocessing only to obtain a
+      passing value is not acceptable.
+    procedures: [lab-investigation-checklist]
+  - id: dwell-volume-difference
+    cause: Different gradient delay (dwell) volume in a gradient method
+    likelihood: low
+    explanation: >-
+      In gradient methods, the volume between the point where the gradient is formed and
+      the column inlet delays the gradient. Running the method on an instrument with a
+      different dwell volume, or after a mixer or pump change, shifts early peaks and can
+      change the spacing of a critical pair.
+    checks:
+      - Check whether the run used a different instrument, or whether the mixer, pump or autosampler was recently changed.
+      - Compare the measured dwell volume of the instrument with that of the instrument used in validation.
+    fixes:
+      - Run the method on a qualified instrument with a dwell volume close to the validated one, or apply an adjustment that the method or USP <621> allows.
+    procedures: [dwell-volume-measurement]
+  - id: extra-column-volume
+    cause: Extra-column volume after maintenance
+    likelihood: low
+    explanation: >-
+      Longer or wider connection tubing, or a badly made fitting, adds volume outside
+      the column and broadens every peak. Narrow, early peaks are affected most, so a
+      critical pair that elutes early can lose resolution after maintenance. Short and
+      small-bore columns are the most sensitive.
+    checks:
+      - Check the instrument log for recent work on tubing, fittings or the detector, and inspect those connections.
+    fixes:
+      - Re-make the fittings and restore the specified tubing length and internal diameter.
+    procedures: [fittings-and-tubing]
+gmp_notes:
+  - Results from a run that fails system suitability are not reported; document the failure and the investigation as the site SOP requires.
+  - Changing mobile phase composition, pH, temperature or flow rate to restore resolution is acceptable only within the allowed adjustments of USP <621> or the validated method; anything beyond is a method change requiring change control.
+  - The resolution limit comes from the monograph or validated method; the resolution equation is in the project calculators.
+related: [loss-of-resolution, selectivity-change, new-column-different-separation, broad-peaks, method-transfer-retention-change, sst-plate-count-failure]
+references: [usp-621, ph-eur-2-2-46, fda-data-integrity, snyder-kirkland-dolan-2010]

@@ -1,0 +1,90 @@
+# Sources cited by symptoms and procedures.
+# type: regulatory | book | article | web
+# Cite by id in a symptom's or procedure's `references:` list.
+
+- id: usp-621
+  type: regulatory
+  citation: "United States Pharmacopeia. General Chapter <621> Chromatography. USP–NF. Harmonized text (Pharmacopoeial Discussion Group) official 1 December 2022; S/N noise window revised 2023; internal-diameter wording clarified 1 December 2024; System Sensitivity and Peak Symmetry subsections postponed to 1 June 2026 with a revised text proposed in PF 51(2)."
+  url: "https://www.usp.org/sites/default/files/usp/document/harmonization/gen-chapter/harmonization-november-2021-m99380.pdf"
+  note: "System suitability definitions (N, symmetry/tailing factor, resolution, S/N, repeatability) and allowed adjustments of chromatographic conditions. The link is the harmonized Stage 4 text; always check the current official USP–NF."
+
+- id: ph-eur-2-2-46
+  type: regulatory
+  citation: "European Pharmacopoeia. 2.2.46 Chromatographic separation techniques. EDQM, Council of Europe. Harmonized version implemented 1 January 2023 (Ph. Eur. 11.0); S/N noise window revised in Supplement 11.3."
+  note: "Harmonized counterpart of USP <621>; source of the maximum permitted %RSD equation for system repeatability."
+
+- id: ich-q2-r2
+  type: regulatory
+  citation: "ICH Q2(R2) Validation of Analytical Procedures. International Council for Harmonisation, Step 4, 1 November 2023 (FDA final guidance March 2024; EMA effective 14 June 2024)."
+  url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q2r2-validation-analytical-procedures"
+
+- id: ich-q14
+  type: regulatory
+  citation: "ICH Q14 Analytical Procedure Development. International Council for Harmonisation, Step 4, 1 November 2023."
+
+- id: fda-oos
+  type: regulatory
+  citation: "U.S. FDA. Guidance for Industry: Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production. Revision 1, May 2022."
+  url: "https://www.fda.gov/media/158416/download"
+  note: "Phase I (laboratory) investigation responsibilities of the analyst and supervisor."
+
+- id: fda-data-integrity
+  type: regulatory
+  citation: "U.S. FDA. Data Integrity and Compliance With Drug CGMP: Questions and Answers. Guidance for Industry, December 2018."
+  url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers"
+
+- id: usp-1058
+  type: regulatory
+  citation: "United States Pharmacopeia. General Chapter <1058> Analytical Instrument Qualification. USP–NF."
+  note: "A revision retitled Analytical Instrument and System Qualification was proposed in PF 51(2); check the current official text."
+
+- id: usp-857
+  type: regulatory
+  citation: "United States Pharmacopeia. General Chapter <857> Ultraviolet-Visible Spectroscopy. USP–NF."
+  note: "Wavelength accuracy and other instrument performance checks for UV-Vis measurements."
+
+- id: ph-eur-2-2-25
+  type: regulatory
+  citation: "European Pharmacopoeia. 2.2.25 Absorption spectrophotometry, ultraviolet and visible. EDQM, Council of Europe."
+
+- id: usp-1224
+  type: regulatory
+  citation: "United States Pharmacopeia. General Chapter <1224> Transfer of Analytical Procedures. USP–NF."
+
+- id: mhra-data-integrity
+  type: regulatory
+  citation: "MHRA. Guidance on GxP data integrity. Medicines and Healthcare products Regulatory Agency, March 2018."
+  url: "https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity"
+
+- id: pics-pi-041
+  type: regulatory
+  citation: "PIC/S PI 041-1. Good Practices for Data Management and Integrity in Regulated GMP/GDP Environments, July 2021."
+
+- id: snyder-kirkland-dolan-2010
+  type: book
+  citation: "Snyder L.R., Kirkland J.J., Dolan J.W. Introduction to Modern Liquid Chromatography, 3rd ed. Wiley, 2010."
+
+- id: dolan-snyder-1989
+  type: book
+  citation: "Dolan J.W., Snyder L.R. Troubleshooting LC Systems: A Comprehensive Approach to Troubleshooting LC Equipment and Separations. Humana Press, 1989."
+
+- id: dolan-lcgc
+  type: article
+  citation: "Dolan J.W.; later Stoll D.R. \"LC Troubleshooting\" column series. LCGC North America / LCGC International."
+
+- id: meyer-2010
+  type: book
+  citation: "Meyer V.R. Practical High-Performance Liquid Chromatography, 5th ed. Wiley, 2010."
+
+- id: neue-1997
+  type: book
+  citation: "Neue U.D. HPLC Columns: Theory, Technology, and Practice. Wiley-VCH, 1997."
+
+- id: dong-2019
+  type: book
+  citation: "Dong M.W. HPLC and UHPLC for Practicing Scientists, 2nd ed. Wiley, 2019."
+
+
+- id: mccalley-2010
+  type: article
+  citation: "McCalley D.V. The challenges of the analysis of basic compounds by high performance liquid chromatography: some possible approaches for improved separations. J. Chromatogr. A 1217 (2010) 858–880."

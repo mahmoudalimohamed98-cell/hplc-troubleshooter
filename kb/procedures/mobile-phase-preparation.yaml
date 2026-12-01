@@ -1,0 +1,46 @@
+id: mobile-phase-preparation
+title: Prepare mobile phases and buffers
+purpose: >-
+  Prepare mobile phases that are correct, clean and stable. Small errors in
+  composition or pH shift retention and selectivity, contaminated reagents cause ghost
+  peaks and drifting baselines, and old aqueous buffers grow microorganisms that block
+  filters and frits.
+when_to_use:
+  - Every time a mobile phase or buffer is prepared for a method.
+  - When retention times, selectivity or baselines change after a new mobile phase batch.
+safety:
+  - Prepare mobile phases containing volatile or toxic solvents, acids or ion-pair reagents in a fume hood, wearing gloves, eye protection and a lab coat.
+  - Add concentrated acid to water, never water to concentrated acid.
+  - Mixing changes temperature (methanol–water mixtures warm up, acetonitrile–water mixtures cool down); let the mixture return to room temperature before use.
+  - Use vacuum filtration glassware rated for vacuum and check it for cracks; damaged flasks can implode.
+materials:
+  - HPLC-grade solvents and reagents within expiry, and HPLC-grade water
+  - Calibrated analytical balance and calibrated pH meter with standard buffers that bracket the target pH
+  - Clean volumetric glassware or graduated cylinders
+  - Membrane filters compatible with the solution (check the filter manufacturer's compatibility chart) and filtration apparatus
+  - Degassing equipment (online degasser, vacuum and sonication, or helium sparging)
+  - Clean, labeled solvent reservoirs
+steps:
+  - Read the method and gather HPLC-grade solvents and reagents within expiry, and freshly produced HPLC-grade water.
+  - Use clean glassware rinsed with HPLC-grade water; detergent residues can cause UV-absorbing ghost peaks.
+  - Weigh the buffer salts on a calibrated balance, record the weights, and dissolve them completely in the specified volume of water.
+  - Calibrate the pH meter with standard buffers that bracket the target pH, then measure and adjust the pH of the aqueous buffer before adding any organic solvent, unless the method says otherwise; record the pH and the acid or base used.
+  - Filter the aqueous buffer through a compatible membrane (typically 0.45 µm, or 0.2 µm for sub-2 µm columns).
+  - Measure the aqueous and organic portions separately, then combine them; mixing organic solvents with water changes the total volume, so do not make a mixture up to a mark unless the method says so.
+  - Check that the buffer stays dissolved after the organic portion is added; phosphate buffers in particular can precipitate at high organic content, especially in acetonitrile.
+  - Degas the mobile phase as the method or SOP specifies; vacuum degassing and sparging of premixed mobile phases can evaporate part of the organic component, so keep these steps short and consistent.
+  - Label the reservoir with the composition, preparation date, expiry date, the preparer and a reference to the preparation record.
+  - Use the mobile phase within the expiry set in the SOP; aqueous buffers without organic solvent support microbial growth and usually have a short expiry.
+  - Never top up old mobile phase with a new batch; use a clean reservoir and fresh mobile phase.
+  - Place the inlet filter in the reservoir, cover the reservoir to limit evaporation and contamination, and purge the pump line with the new mobile phase before use.
+  - Record the preparation in the laboratory notebook or mobile phase log.
+acceptance:
+  - Typically, the measured pH is within the preparation tolerance stated in the method or SOP (often ±0.05 units of the target).
+  - Typically, the mobile phase is clear, with no visible particles, cloudiness or precipitate after mixing and filtration.
+notes:
+  - The pH of a buffer changes when organic solvent is added; methods normally specify the pH of the aqueous part, measured before mixing.
+  - In reversed-phase separations, a change of 1% in organic content can change retention by roughly 10%, so measure volumes carefully.
+  - Do not replace a premixed mobile phase with online mixing by the pump, or the reverse, without verifying that the method gives equivalent results.
+  - USP <621> allows adjustment of the aqueous pH by ±0.2 units and of the buffer salt concentration by ±10% when the procedure permits; these are adjustments, not preparation tolerances.
+related_symptoms: [retention-time-shift, retention-time-drift, selectivity-change, peak-tailing, ghost-peaks, gradient-baseline-drift, pressure-rising-over-time, baseline-noise-irregular]
+references: [snyder-kirkland-dolan-2010, dong-2019, meyer-2010, usp-621]

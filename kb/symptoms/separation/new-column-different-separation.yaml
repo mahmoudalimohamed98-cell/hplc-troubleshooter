@@ -1,0 +1,131 @@
+id: new-column-different-separation
+title: New column of the same type separates differently
+category: separation
+sketch: selectivity-change
+summary: >-
+  A newly installed column described the same way as the old one gives different
+  retention, peak spacing or resolution, sometimes enough to fail system suitability.
+  Stationary phases vary between lots, and much more between brands that share a USP
+  L-category, and a new column also differs from one that has aged in use.
+aliases:
+  - column-to-column variability
+  - lot-to-lot variability
+  - new column different selectivity
+  - column replacement problem
+  - column equivalence
+  - same L1 different result
+first_checks:
+  - Compare the new column's brand, product name, dimensions, particle size and pore size with the method and with the column that worked.
+  - Equilibrate the new column fully, longer for ion-pair or additive-containing mobile phases, and inject the system suitability solution twice to confirm the result is stable.
+  - If the old column is still usable, run both under identical conditions to separate a column difference from a system or mobile phase difference.
+  - Check the validation or robustness report for the columns, lots or brands shown to work.
+triage:
+  - question: How does the new column differ from the old one?
+    answers:
+      - answer: Same brand and product, different lot
+        points_to: [lot-to-lot-variability, inadequate-equilibration, aged-reference-column]
+      - answer: Different brand within the same USP L-category
+        points_to: [different-brand]
+      - answer: Different dimensions, particle size or particle type
+        points_to: [different-dimensions-or-particle]
+  - question: Does the separation keep changing over the first injections on the new column?
+    answers:
+      - answer: Yes, retention or spacing is still moving
+        points_to: [inadequate-equilibration, storage-solvent]
+      - answer: No, it is stable but different
+        points_to: [lot-to-lot-variability, different-brand, different-dimensions-or-particle, aged-reference-column]
+causes:
+  - id: lot-to-lot-variability
+    cause: Normal lot-to-lot variability of the stationary phase
+    likelihood: high
+    explanation: >-
+      Each lot of silica and bonded phase differs slightly in surface area, bonding
+      density, end-capping, residual silanol activity and metal content. Manufacturers test
+      lots with their own test mixtures, which may not reflect your critical pair, so bases,
+      chelating compounds and closely related impurities can separate differently on a new
+      lot.
+    checks:
+      - Compare lot and serial numbers on the column certificates of the old and new columns.
+      - Review robustness data from validation for the lots tested, and ask the manufacturer about the lot if the difference is large.
+    fixes:
+      - Use a lot shown to work; some manufacturers can supply columns from a specific or reserved lot.
+      - If needed, apply only the allowed adjustments of USP <621> to meet system suitability, and document them.
+    prevention:
+      - Test more than one column lot during method development or validation, and keep a qualified spare column for critical methods.
+  - id: different-brand
+    cause: A different brand within the same USP L-category
+    likelihood: high
+    explanation: >-
+      USP L-categories describe the type of packing in broad terms; one category contains
+      many columns with very different purity, carbon load, end-capping and silanol
+      activity. Two columns with the same L-number are not necessarily equivalent, and
+      selectivity for ionizable and polar compounds can differ markedly.
+    checks:
+      - Compare the column brand and product with the column named in the method or used during validation.
+      - Use a column-comparison database based on the hydrophobic-subtraction model to judge how similar the two columns are.
+    fixes:
+      - Return to the column brand and product named in the method or proven during validation.
+      - If a substitute is unavoidable, choose a demonstrated close equivalent and qualify it through change control.
+    gmp_note: >-
+      For an in-house validated method, a different column brand is a method change unless
+      validation or robustness data cover it; for a compendial method, verify and document
+      that the column meets system suitability.
+  - id: inadequate-equilibration
+    cause: New column not yet fully equilibrated
+    likelihood: medium
+    explanation: >-
+      A new column arrives in a storage solvent and its surface needs time to equilibrate
+      with the mobile phase. Ion-pair reagents, amine additives, some buffers and HILIC
+      phases need many column volumes, so retention and spacing drift over the first
+      injections.
+    checks:
+      - Plot retention and relative retention over the first injections; a steady trend shows equilibration is still in progress.
+    fixes:
+      - Flush out the storage solvent, then equilibrate with mobile phase until consecutive system suitability injections agree.
+    procedures: [column-cleaning-and-storage]
+  - id: different-dimensions-or-particle
+    cause: Different column dimensions, particle size, pore size or particle type
+    likelihood: medium
+    explanation: >-
+      Length, internal diameter, particle size, pore size and particle type (fully or
+      superficially porous) change efficiency, retention and pressure. In gradient elution
+      a different column volume also changes the gradient relative to the column, so peak
+      spacing changes unless flow rate and gradient times are scaled accordingly.
+    checks:
+      - Compare the column label with the method for each dimension, particle size, pore size and particle type.
+    fixes:
+      - Use the dimensions specified, or keep the change within the allowed adjustments of USP <621> and scale flow rate, injection volume and gradient times with the equations in that chapter.
+    gmp_note: >-
+      Column changes beyond the allowed adjustments are method changes and need change
+      control.
+  - id: aged-reference-column
+    cause: The old column had changed with use
+    likelihood: medium
+    explanation: >-
+      A column that has been used for months loses bonded phase and changes selectivity
+      slowly, and reference chromatograms and expectations tend to drift with it. The new
+      column may actually be closer to the separation seen during validation than the old
+      one was.
+    checks:
+      - Compare the new column's chromatogram with the validation report or the original reference chromatogram, not only with the last run.
+    fixes:
+      - If the new column matches the validated separation, update the working reference chromatogram and review the old column's trend data.
+  - id: storage-solvent
+    cause: Storage solvent not compatible with the mobile phase
+    likelihood: low
+    explanation: >-
+      Columns are shipped in a storage solvent that is often high in organic solvent.
+      Pumping a buffered mobile phase straight into it can precipitate buffer salts at the
+      column inlet, and a storage solvent that does not mix with the mobile phase leaves
+      parts of the bed poorly wetted.
+    checks:
+      - Read the shipping solvent on the column certificate or label and compare it with the mobile phase.
+      - Check for higher-than-expected backpressure after installation.
+    fixes:
+      - Flush with a buffer-free solvent miscible with both the storage solvent and the mobile phase, then introduce the mobile phase.
+    procedures: [column-cleaning-and-storage]
+gmp_notes:
+  - Record the column brand, part number, serial number and lot in the analytical record so that column differences can be traced.
+  - Columns or lots shown to work in validation or robustness studies can be used as documented; any other change of column is handled through change control.
+related: [selectivity-change, loss-of-resolution, short-column-lifetime, retention-time-shift, sst-resolution-failure]
+references: [usp-621, neue-1997, snyder-kirkland-dolan-2010, dolan-lcgc, ich-q14]

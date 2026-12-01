@@ -1,0 +1,186 @@
+id: retention-time-drift
+title: Retention times drifting gradually
+category: retention
+sketch: rt-shift
+summary: >-
+  Retention times move steadily in one direction over a sequence, a day or several
+  days instead of staying constant. Drift can push peaks out of their identification
+  windows, change resolution between critical pairs and cause relative retention or
+  resolution failures in system suitability.
+aliases:
+  - retention time drift
+  - RT drift
+  - retention times creeping
+  - retention increasing during the sequence
+  - retention decreasing over time
+  - unstable retention times
+first_checks:
+  - Plot the retention time of one peak against injection number or clock time, and note the direction of the drift and whether it levels off.
+  - Check whether the void time (unretained marker or first baseline disturbance) drifts too; a drifting void time points to the flow rate, a stable one to composition, temperature or the column.
+  - Confirm that the column oven is switched on, set to the method temperature and showing a stable actual temperature.
+  - Check how the mobile phase is mixed (premixed bottle or online), how old it is and whether the reservoirs are capped.
+  - Review the column log for age, number of injections and any recent change in backpressure.
+triage:
+  - question: Does the void time (t0) drift together with the peaks?
+    answers:
+      - answer: Yes, the void time drifts too (in isocratic runs all peaks by the same proportion)
+        points_to: [leak, pump-seal-wear]
+      - answer: No, the void time is stable but the peaks move
+        points_to: [temperature-fluctuation, mobile-phase-evaporation, mobile-phase-ph, inadequate-equilibration, column-degradation]
+  - question: When does the drift happen?
+    answers:
+      - answer: Mainly during the first injections after start-up, then it levels off
+        points_to: [inadequate-equilibration, temperature-fluctuation]
+      - answer: Continuously through the sequence, always in the same direction
+        points_to: [mobile-phase-evaporation, mobile-phase-ph, leak, pump-seal-wear]
+      - answer: It follows the time of day or the room temperature
+        points_to: [temperature-fluctuation]
+      - answer: Slowly over weeks with the same column
+        points_to: [column-degradation, column-contamination]
+causes:
+  - id: temperature-fluctuation
+    cause: Column temperature not controlled, or following the room temperature
+    likelihood: high
+    explanation: >-
+      Retention in reversed-phase LC typically decreases by roughly 1–2% for every 1 °C
+      rise in column temperature. Without a column oven, or with an oven that is off or
+      not closed, retention follows the laboratory temperature, which changes with air
+      conditioning cycles, sunlight and day and night. Ionizable compounds can also
+      change selectivity with temperature, so critical pairs may move relative to each
+      other.
+    checks:
+      - Compare the retention trend with the laboratory temperature record for the same period.
+      - Confirm that the oven is on, the door is closed, the column is inside the oven and the actual temperature matches the setpoint.
+    fixes:
+      - Run the column in an oven at the method temperature and let it stabilize before the first injection.
+      - If the method specifies ambient temperature, shield the column from drafts and record the laboratory temperature during the run.
+    prevention:
+      - Place the instrument away from air-conditioning outlets, windows, ovens and other heat sources.
+    gmp_note: >-
+      Changing the column temperature beyond the allowed adjustments of USP <621> is a
+      method change and needs change control.
+  - id: mobile-phase-evaporation
+    cause: Mobile phase composition changing by evaporation of the organic solvent or volatile additives
+    likelihood: high
+    explanation: >-
+      In a premixed mobile phase the more volatile component, usually the organic solvent,
+      slowly evaporates from open or vented reservoirs, faster in a warm laboratory or with
+      continuous helium sparging. The mobile phase becomes weaker and, in reversed-phase,
+      retention increases steadily. Volatile additives such as trifluoroacetic acid,
+      formic acid, ammonia or triethylamine can also be lost, which changes pH and
+      selectivity.
+    checks:
+      - Check whether the reservoirs are capped and how long the current mobile phase has been in use.
+      - Prepare fresh mobile phase and re-inject the system suitability solution; if retention returns to normal, the old batch had changed.
+    fixes:
+      - Replace the mobile phase with a freshly prepared batch and re-equilibrate the column.
+      - Use reservoir caps that only allow a small vent opening, and avoid vigorous continuous helium sparging.
+    prevention:
+      - Define a use-by period for each mobile phase in the SOP and never top up an old batch with new mobile phase.
+      - Prepare only the volume needed for the sequence.
+    procedures: [mobile-phase-preparation]
+  - id: inadequate-equilibration
+    cause: Column not fully equilibrated with the mobile phase
+    likelihood: high
+    explanation: >-
+      After installation, storage in another solvent or a change of mobile phase, the
+      column needs time to reach equilibrium. Typical reversed-phase columns equilibrate
+      within about 10–20 column volumes, but ion-pair reagents, low-concentration amine
+      additives, HILIC phases and normal-phase systems can need much more. Retention then
+      drifts during the first part of the sequence and levels off once equilibrium is
+      reached.
+    checks:
+      - Check whether the drift slows down and stops after a number of injections.
+      - Compare the equilibration time used with the column volume and with the time defined in the method or SOP.
+      - Check what solvent the column was stored in before this run.
+    fixes:
+      - Equilibrate longer before the system suitability injections, until consecutive injections give constant retention times.
+      - Dedicate columns to ion-pair methods so they do not need to re-equilibrate with the reagent each time.
+    prevention:
+      - Establish the required equilibration time during method development and write it into the method.
+    gmp_note: >-
+      Conditioning injections before system suitability must be defined in the method or
+      SOP and recorded; they must not be used to choose a passing result.
+  - id: mobile-phase-ph
+    cause: Mobile phase pH changing over time
+    likelihood: medium
+    explanation: >-
+      Weakly buffered or unbuffered mobile phases absorb carbon dioxide from the air,
+      which lowers the pH, and volatile acids or bases evaporate. A buffer used near the
+      edge of its buffering range drifts more easily. For ionizable analytes with a pKa
+      close to the mobile phase pH, small pH changes give large retention changes, while
+      neutral compounds stay where they are.
+    checks:
+      - Check whether only ionizable analytes drift while neutral compounds keep their retention times.
+      - Measure the pH of the aqueous component of the reservoir and compare it with a freshly prepared batch.
+    fixes:
+      - Prepare a fresh buffer, keep the reservoir closed and re-equilibrate.
+      - Where the method permits, use the pH adjustment allowed by USP <621> (±0.2 units) to move away from an analyte pKa.
+    prevention:
+      - Choose a buffer whose pKa is within about one unit of the target pH, at the concentration specified in the method.
+    procedures: [mobile-phase-preparation]
+  - id: leak
+    cause: Slow leak between the pump and the column
+    likelihood: medium
+    explanation: >-
+      A fitting that weeps, a leaking purge valve or a worn injection valve seal diverts
+      part of the flow before it reaches the column. As the leak grows, the delivered flow
+      falls, so the void time and all retention times increase in proportion and the
+      pressure is lower than usual.
+    checks:
+      - Compare the current pressure with the value recorded for this method and column.
+      - Inspect every connection from the pump to the column inlet for wetness or salt crystals, using a lint-free tissue.
+    fixes:
+      - Re-make or replace the leaking fitting or seal, then verify the flow rate.
+    procedures: [fittings-and-tubing, flow-rate-verification]
+  - id: column-degradation
+    cause: Ageing column (gradual loss or change of the stationary phase)
+    likelihood: medium
+    explanation: >-
+      Over many injections the bonded phase is slowly hydrolyzed at low pH, the silica
+      dissolves at high pH, and both processes speed up at high temperature. Retention of
+      most compounds slowly decreases, selectivity for some pairs changes and basic
+      compounds often tail more.
+    checks:
+      - Compare the trend in the column log (retention, plate count, tailing) over weeks.
+      - Run the system suitability solution on a new column of the same type; if retention returns to the expected values, the old column has aged.
+    fixes:
+      - Replace the column with a new one of the type specified in the method.
+    prevention:
+      - Stay within the column's pH, temperature and pressure limits, and use a guard column.
+  - id: pump-seal-wear
+    cause: Worn pump seals reducing the delivered flow
+    likelihood: low
+    explanation: >-
+      Worn piston seals let some solvent slip back past the piston on each stroke, so the
+      pump delivers less than the set flow. The loss usually grows slowly, often together
+      with a larger pressure ripple and solvent or buffer crystals at the seal-wash outlet
+      or behind the pump head.
+    checks:
+      - Measure the flow rate volumetrically or gravimetrically at the method flow.
+      - Check the pressure ripple and look for liquid at the seal-wash outlet or under the pump head.
+    fixes:
+      - Replace the piston seals, inspect the pistons for scratches, and verify the flow rate afterwards.
+    prevention:
+      - Use seal wash with buffered mobile phases and replace seals on a preventive maintenance schedule.
+    procedures: [flow-rate-verification]
+  - id: column-contamination
+    cause: Strongly retained sample components accumulating on the column
+    likelihood: low
+    explanation: >-
+      Matrix components or excipients that are not eluted by the method collect at the
+      head of the column and occupy part of the stationary phase. Retention changes
+      gradually, often together with rising pressure, peak tailing and ghost peaks.
+    checks:
+      - Clean the column with a strong-solvent sequence and re-test; recovery of the normal retention confirms contamination.
+    fixes:
+      - Clean the column following the manufacturer's procedure, and replace it if performance does not recover.
+    prevention:
+      - Use a guard column, suitable sample clean-up and a strong-solvent wash step in gradient methods.
+    procedures: [column-cleaning-and-storage]
+gmp_notes:
+  - Peaks must still fall within the identification windows of the method; widening windows or reprocessing to follow drifting peaks needs a documented scientific justification visible in the audit trail.
+  - If drift causes a resolution or relative-retention system suitability failure, sample results from that run are not reported; investigate according to the site SOP.
+  - Record the mobile phase batch, its preparation date and the column serial number in the run documentation so that drift can be traced.
+related: [retention-time-variable, retention-time-shift, loss-of-resolution, sst-resolution-failure, short-column-lifetime]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, dolan-lcgc, usp-621]

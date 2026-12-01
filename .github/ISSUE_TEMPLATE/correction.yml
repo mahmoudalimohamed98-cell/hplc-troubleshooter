@@ -1,0 +1,47 @@
+name: Correction
+description: Report a technical error, safety issue or outdated statement in the knowledge base.
+title: "Correction: "
+labels: ["content", "correction"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Id or link of the symptom or procedure (e.g., peak-tailing).
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of problem
+      options:
+        - Safety
+        - Regulatory or GMP statement
+        - Technically wrong or misleading
+        - Missing important cause or check
+        - Unclear wording or typo
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the text and explain the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or evidence
+      description: Pharmacopoeia, guidance, book, article or your own experience.
+  - type: checkboxes
+    id: confidential
+    attributes:
+      label: Confidentiality
+      options:
+        - label: My report contains no confidential product, method, batch or company information.
+          required: true

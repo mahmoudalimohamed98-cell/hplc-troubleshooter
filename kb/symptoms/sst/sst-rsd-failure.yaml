@@ -1,0 +1,163 @@
+id: sst-rsd-failure
+title: "SST failure: replicate-injection %RSD"
+category: sst
+sketch: precision-scatter
+summary: >-
+  The relative standard deviation of replicate injections of the reference solution is
+  above the limit set by the monograph or validated method, so the run cannot be used
+  for reporting. The cause is usually the autosampler, inconsistent integration, a
+  system that was not yet equilibrated, or a solution changing in the vial, rather than
+  the column.
+aliases:
+  - repeatability failure
+  - system precision failure
+  - high RSD of standard injections
+  - replicate injections not reproducible
+  - area RSD failure
+first_checks:
+  - Stop the sequence, do not report results for samples in the run, and record the failure as the site SOP requires.
+  - Look at the individual values and decide whether one injection is an outlier, the values trend up or down, or they scatter randomly.
+  - Confirm that every replicate peak is integrated the same way with the method's processing parameters, and that the %RSD uses the response and number of injections the method specifies.
+  - Check the retention times of the replicates; if they scatter too, suspect the pump or mobile phase rather than the injector.
+  - Inspect the vial fill volume, septum and cap, and the autosampler for leaks, air in the syringe line and the wash solvent level.
+triage:
+  - question: What pattern do the replicate values show?
+    answers:
+      - answer: One injection is clearly different from the others
+        points_to: [autosampler-air, needle-or-seat-problem, integration-parameters]
+      - answer: The first one or two injections differ, then the values settle
+        points_to: [inadequate-equilibration]
+      - answer: Values trend steadily up or down
+        points_to: [solution-instability, inadequate-equilibration]
+      - answer: Values scatter randomly
+        points_to: [injector-rotor-seal, autosampler-air, air-in-pump, low-signal-to-noise]
+  - question: Do retention times scatter as well as areas?
+    answers:
+      - answer: Yes, retention times also vary
+        points_to: [air-in-pump]
+      - answer: No, retention times are stable
+        points_to: [autosampler-air, needle-or-seat-problem, injector-rotor-seal, integration-parameters, solution-instability]
+causes:
+  - id: autosampler-air
+    cause: Air in the syringe, sample loop or needle line
+    likelihood: high
+    explanation: >-
+      A bubble in the metering syringe or sample path means part of the drawn volume is
+      air, so less sample reaches the column. Common reasons are an undegassed wash or
+      flush solvent, too little solution in the vial, a draw speed too fast for a viscous
+      or volatile solution, and a needle set too high in the vial.
+    checks:
+      - Check the fill volume of the vial against the needle depth and the volume drawn per injection.
+      - Look for bubbles in the syringe and sample lines, and check the wash and flush solvent levels.
+    fixes:
+      - Purge the autosampler syringe and lines with degassed solvent as the manufacturer describes.
+      - Fill vials to the volume the method or instrument requires, and reduce the draw speed for viscous solutions where the method allows.
+    procedures: [injector-precision-and-carryover-test]
+  - id: needle-or-seat-problem
+    cause: Partly blocked needle or worn, leaking needle seat
+    likelihood: medium
+    explanation: >-
+      Particles or septum fragments can partly block the needle, and a worn needle seat
+      leaks a variable part of each injection. Results scatter, often with occasional
+      low values, and carryover may increase at the same time. The problem often
+      follows injections of samples containing particles or the use of unsuitable septa.
+    checks:
+      - Inspect the needle tip and the needle seat for damage, deposits and septum particles.
+      - Inject the same solution several times from one vial and look for random low values.
+    fixes:
+      - Clean or replace the needle and needle seat following the manufacturer's instructions.
+      - Use septa suited to the needle type and avoid overtightened caps that cause septum coring.
+    procedures: [injector-precision-and-carryover-test]
+  - id: injector-rotor-seal
+    cause: Worn or scratched injection valve rotor seal
+    likelihood: medium
+    explanation: >-
+      Scratches in the rotor seal let a variable amount of sample leak between ports when
+      the valve switches. Injection precision gets worse over time, and small leaks or
+      carryover may appear at the valve. Wear is faster with buffers that crystallize in
+      the valve and with abrasive particles in samples.
+    checks:
+      - Check the injection valve for wetness or salt deposits and look for increasing carryover in blanks.
+      - Review the number of valve switches or injections against the manufacturer's maintenance interval.
+    fixes:
+      - Replace the rotor seal, and the stator if it is scratched, then repeat the precision test.
+    procedures: [injector-precision-and-carryover-test]
+  - id: integration-parameters
+    cause: Inconsistent integration of the replicate peaks
+    likelihood: medium
+    explanation: >-
+      If the peak sits on a noisy or drifting baseline, has a shoulder, or is small
+      compared with the noise, integration events can place the baseline or the peak end
+      differently from one injection to the next. The area varies although the injected
+      amount does not.
+    checks:
+      - Overlay the replicate injections with their baselines and check that start and end points are placed the same way.
+      - Compare the %RSD of peak height with that of peak area; much better height precision points to inconsistent integration of the tail or baseline.
+    fixes:
+      - If integration is inconsistent, correct the processing parameters under change control and reprocess with the reason documented.
+    gmp_note: >-
+      Integration changes must be scientifically justified, applied consistently to all
+      injections and visible in the audit trail; manual integration must follow the site
+      SOP.
+    procedures: [lab-investigation-checklist]
+  - id: inadequate-equilibration
+    cause: System not equilibrated before the replicate injections
+    likelihood: medium
+    explanation: >-
+      The first injections after start-up, a mobile phase change or a long idle period
+      can give different responses while the column, detector and temperatures settle,
+      or while active sites in the flow path adsorb part of the analyte. The values trend
+      at first and then stabilize.
+    checks:
+      - Check whether the first one or two injections differ from the rest and whether the baseline and pressure were stable before the sequence started.
+    fixes:
+      - Equilibrate until baseline and pressure are stable, and use conditioning injections where the method or SOP provides for them, before injecting the replicates.
+    gmp_note: >-
+      Conditioning injections must be defined in the method or SOP in advance; they
+      cannot be added afterwards to exclude failing results.
+    procedures: [systematic-approach]
+  - id: solution-instability
+    cause: Reference solution changing in the vial (evaporation or degradation)
+    likelihood: medium
+    explanation: >-
+      Evaporation of a volatile diluent through a pierced septum raises the
+      concentration, while degradation, adsorption to the vial or precipitation lowers
+      it. Either gives a steady trend across the replicates, which is worse with warm
+      autosamplers and long sequences. Light-sensitive compounds may also degrade in
+      clear vials.
+    checks:
+      - Look for a steady upward or downward trend in the replicate areas.
+      - Check the vial caps, the autosampler temperature and the validated stability period of the solution.
+    fixes:
+      - Prepare a fresh solution, use suitable vials and caps, and set the autosampler temperature specified in the method.
+  - id: air-in-pump
+    cause: Unstable pump flow from air in the pump or a sticking check valve
+    likelihood: medium
+    explanation: >-
+      With concentration-sensitive detectors such as UV, peak area depends on flow rate,
+      so an unstable flow gives scattered areas. Retention times then scatter as well,
+      and the pressure trace often shows more ripple than usual. The usual sources are
+      poor degassing, an empty or blocked solvent line, or a dirty check valve.
+    checks:
+      - Check whether retention times also scatter and whether the pressure ripple is larger than usual.
+    fixes:
+      - Purge the pump, check the solvent supply and degasser, and clean or replace any sticking check valve.
+    procedures: [pump-purge-and-prime, check-valve-service]
+  - id: low-signal-to-noise
+    cause: Peak too small compared with the baseline noise
+    likelihood: low
+    explanation: >-
+      When the system suitability peak is small, for example in a low-level solution,
+      baseline noise becomes a large part of the measured area and precision worsens.
+      Higher noise from the lamp, flow cell or mobile phase has the same effect.
+    checks:
+      - Compare the signal-to-noise ratio of the peak with earlier passing runs.
+    fixes:
+      - Find and remove the source of the extra noise, then repeat the test.
+    procedures: [detector-performance-checks]
+gmp_notes:
+  - Results from a run that fails system suitability are not reported; document the failure and the investigation as the site SOP requires.
+  - Do not discard or add injections to bring the %RSD within the limit. Exclude an injection only for a documented assignable cause found independently of its value (for example an injection error logged by the instrument), as the SOP defines; all injections stay in the record.
+  - The permitted %RSD and number of injections come from the monograph or validated method; Ph. Eur. 2.2.46 gives an equation for the maximum permitted %RSD in assays of active substances, available in the project calculators.
+related: [poor-area-precision, response-drift-in-sequence, retention-time-variable, carryover, sst-sn-failure]
+references: [usp-621, ph-eur-2-2-46, fda-data-integrity, mhra-data-integrity]

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mahmoudalimohamed98-cell/hplc-troubleshooter/schema/procedure.schema.json",
+  "title": "HPLC troubleshooting procedure",
+  "description": "A step-by-step check or maintenance task referenced by symptom causes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "purpose", "steps", "references"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60,
+      "description": "Unique kebab-case id. Must equal the file name without .yaml."
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 90 },
+    "purpose": { "type": "string", "minLength": 30, "maxLength": 600 },
+    "when_to_use": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "safety": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "materials": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2, "maxLength": 200 }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 25,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "description": "Typical expected results. Your SOP or instrument specification takes precedence."
+    },
+    "notes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "related_symptoms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 8, "maxLength": 500 }
+  }
+}

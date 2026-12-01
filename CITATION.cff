@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this knowledge base or software, please cite it as below."
+title: "HPLC Troubleshooter: an open knowledge base and toolkit for HPLC troubleshooting"
+type: software
+authors:
+  - family-names: Khazbak
+    given-names: Mahmoud
+version: 0.1.0
+date-released: "2026-12-01"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/mahmoudalimohamed98-cell/hplc-troubleshooter"
+abstract: >-
+  An open, offline knowledge base for diagnosing HPLC and UHPLC problems, with
+  symptoms, likely causes, checks, fixes, procedures, GMP notes and system
+  suitability calculators (USP <621> / Ph. Eur. 2.2.46), delivered as a web
+  app, a Python command-line tool and an AI-agent skill.
+keywords:
+  - HPLC
+  - UHPLC
+  - liquid chromatography
+  - troubleshooting
+  - system suitability
+  - pharmaceutical quality control

@@ -1,0 +1,143 @@
+id: short-column-lifetime
+title: Column performance degrades quickly
+category: separation
+sketch: broad
+summary: >-
+  Columns lose plate count, develop tailing or split peaks, lose retention or build up
+  pressure far sooner than expected for the method. Premature failure raises costs and
+  causes repeated system suitability failures; the cause is usually in the mobile phase,
+  the samples or the way the column is handled and stored.
+aliases:
+  - short column life
+  - column dies quickly
+  - premature column failure
+  - column deterioration
+  - columns not lasting
+first_checks:
+  - Review the column log for the number of injections, the pressure trend, plate count and tailing over time, and how the column was stored.
+  - Compare the mobile phase pH and the column temperature with the column manufacturer's operating limits.
+  - Check how samples are prepared (filtration, matrix, solubility) and whether a guard column or in-line filter is used.
+  - Note how the failure shows itself, such as rising pressure, loss of efficiency, split peaks or loss of retention.
+triage:
+  - question: How does the column fail?
+    answers:
+      - answer: Pressure rises until the column cannot be used
+        points_to: [column-contamination, buffer-precipitation]
+      - answer: Peaks broaden, tail or split while pressure stays normal
+        points_to: [high-ph-silica-dissolution, phosphate-at-high-temperature, pressure-shocks]
+      - answer: Retention falls and peaks of basic compounds tail more
+        points_to: [low-ph-bonded-phase-loss]
+      - answer: Performance is poor right after storage or after a change of solvents
+        points_to: [storage-in-buffer, incompatible-solvents]
+causes:
+  - id: high-ph-silica-dissolution
+    cause: Silica dissolving in an alkaline mobile phase
+    likelihood: high
+    explanation: >-
+      Silica slowly dissolves in alkaline solutions, and many conventional silica-based
+      columns are rated only up to about pH 8 (typical; check the manufacturer's range).
+      Dissolution creates voids at the inlet, so peaks broaden, tail or split. It is faster
+      at higher temperature and higher buffer concentration, and phosphate and carbonate
+      buffers are particularly aggressive.
+    checks:
+      - Compare the pH of the aqueous component and the column temperature with the column's specified operating range.
+    fixes:
+      - Operate within the column's pH and temperature limits; lower the temperature only within the allowed adjustments.
+      - Where a high pH is essential, the method needs a column designed for it, such as hybrid or polymer-based particles, introduced through change control.
+    prevention:
+      - During method development, choose columns rated for the method's pH and temperature, and flush buffers out after use.
+  - id: column-contamination
+    cause: Contamination from samples without enough clean-up or a guard column
+    likelihood: high
+    explanation: >-
+      Particles and strongly retained matrix components such as excipients, polymers,
+      lipids and proteins accumulate at the column inlet. Pressure rises, peaks tail or
+      split and ghost peaks appear, especially when samples are not filtered or centrifuged,
+      no guard column is used, or gradients lack a strong-solvent wash.
+    checks:
+      - Review the pressure trend and the sample preparation, and check whether a guard column or in-line filter is fitted and how often it is changed.
+    fixes:
+      - Filter or centrifuge samples, fit a guard column or in-line filter, and clean the column regularly following the manufacturer's procedure.
+    prevention:
+      - Add a strong-solvent wash at the end of gradient runs where the method allows, and replace guard cartridges on a fixed schedule.
+    procedures: [column-cleaning-and-storage, isolate-blockage]
+  - id: low-ph-bonded-phase-loss
+    cause: Bonded phase hydrolyzed at low pH
+    likelihood: medium
+    explanation: >-
+      At low pH, typically below about pH 2, the bond between the silica and the bonded
+      ligand hydrolyzes, faster at elevated temperature and for phases without steric
+      protection. Retention falls, more silanols are exposed so bases tail more, and bleed
+      increases with mass-spectrometric detection.
+    checks:
+      - Compare the mobile phase pH and column temperature with the column's limits.
+      - Look for a steady fall in retention and a rise in tailing for basic compounds in the column log.
+    fixes:
+      - Operate within the column's pH and temperature limits; a column designed for low pH, introduced through change control, may be needed.
+  - id: phosphate-at-high-temperature
+    cause: Phosphate buffer used at elevated temperature or near-neutral to high pH
+    likelihood: medium
+    explanation: >-
+      Phosphate buffers dissolve silica faster than many organic buffers, and the effect
+      increases with temperature and pH. Methods that combine phosphate with a warm column
+      compartment can therefore shorten column life even within the rated pH range.
+    checks:
+      - Review the buffer type, pH and column temperature in the method, and whether the column is left at temperature when idle.
+    fixes:
+      - Lower the column temperature when the system is idle and flush the buffer out at the end of each sequence.
+      - If column life remains unacceptable, raise it with the method owner; a different buffer or column is a method change.
+    procedures: [column-cleaning-and-storage]
+  - id: pressure-shocks
+    cause: Pressure shocks and rough handling
+    likelihood: medium
+    explanation: >-
+      Starting the pump at full flow, abrupt valve switching, running above the column's
+      pressure rating or dropping the column can compress or crack the packed bed and leave
+      a void at the inlet. Peaks then broaden or split, usually suddenly.
+    checks:
+      - Check how flow is started and stopped, review the pressure log for sudden spikes, and ask whether the column was dropped.
+    fixes:
+      - Program flow-rate ramps at the start and end of sequences, stay within the column's pressure rating and handle columns carefully.
+  - id: buffer-precipitation
+    cause: Buffer salts precipitating in the column
+    likelihood: medium
+    explanation: >-
+      Buffer salts, especially phosphates, have limited solubility in high concentrations of
+      organic solvent. Precipitation can occur during high-organic gradient steps, or when a
+      buffered column is flushed directly with pure organic solvent, and the crystals block
+      the inlet frit and the packed bed.
+    checks:
+      - Compare the highest organic percentage in the method and in the flushing procedure with the solubility of the buffer used.
+    fixes:
+      - Flush buffers out with water or a low-organic mixture before switching to high organic solvent, and keep gradients within the buffer's solubility.
+    procedures: [column-cleaning-and-storage, mobile-phase-preparation]
+  - id: storage-in-buffer
+    cause: Column stored in buffer or purely aqueous mobile phase
+    likelihood: medium
+    explanation: >-
+      Buffer left in a column overnight or over a weekend allows microbial growth, salt
+      crystallization as solvent evaporates from the ends, and continued slow attack on the
+      silica. Reversed-phase columns kept in purely aqueous solvent can also lose retention
+      because the pores stop being wetted.
+    checks:
+      - Review the column log and storage practice, and check whether the column ends were capped.
+    fixes:
+      - Flush the buffer out, store the column in the solvent the manufacturer recommends and cap both ends.
+    procedures: [column-cleaning-and-storage]
+  - id: incompatible-solvents
+    cause: Solvents outside the column's compatibility
+    likelihood: low
+    explanation: >-
+      Some stationary phases, particle types and column hardware are damaged by particular
+      solvents, pH ranges or switching between immiscible solvents without an intermediate
+      solvent. Polymer-based and specialty columns are often more restricted than standard
+      silica columns.
+    checks:
+      - Compare all solvents used, including washing and storage solvents, with the column's care and use instructions.
+    fixes:
+      - Use only compatible solvents and an intermediate solvent, such as isopropanol, when changing between immiscible solvents.
+gmp_notes:
+  - Trend column performance (injections, plate count, tailing, pressure) in a column logbook; a sudden fall in column life after a method, supplier or reagent change may point to a change that needs investigation.
+  - A column used outside the manufacturer's pH, temperature or pressure limits can give unreliable results before system suitability fails.
+related: [high-pressure, pressure-rising-over-time, broad-peaks, peak-tailing, split-peaks, new-column-different-separation, loss-of-resolution]
+references: [neue-1997, snyder-kirkland-dolan-2010, dolan-lcgc, dong-2019, meyer-2010]

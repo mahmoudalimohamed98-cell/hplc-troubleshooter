@@ -1,0 +1,138 @@
+id: ghost-peaks
+title: Ghost or unexpected peaks
+category: contamination
+sketch: ghost
+summary: >-
+  Peaks appear in blank injections, or in samples at positions where no known compound
+  should elute. Ghost peaks can be mistaken for impurities, interfere with integration and
+  make blanks fail, so their source must be found before results are trusted.
+aliases:
+  - extra peaks
+  - unknown peaks
+  - peaks in blank
+  - spurious peaks
+  - artifact peaks
+  - system peaks
+  - contaminant peaks
+first_checks:
+  - Run the gradient without any injection (a no-injection or zero-volume run), then a diluent blank, and compare them; peaks present without any injection come from the mobile phase or the system, not from the sample path.
+  - Repeat the no-injection gradient after a longer equilibration at the starting composition; a ghost peak that grows comes from impurities in the weak solvent.
+  - Inject two blanks after the highest standard to check for carryover.
+  - Compare the extra peak's UV spectrum (DAD) with the analytes and known impurities.
+triage:
+  - question: Do the peaks also appear in a run without any injection?
+    answers:
+      - answer: Yes, they appear even without an injection
+        points_to: [contaminated-mobile-phase, system-contamination]
+      - answer: No, only when something is injected
+        points_to: [diluent-or-consumables, carryover-or-late-eluters, sample-degradation, system-peaks]
+  - question: Does the ghost peak grow when the column is equilibrated longer at the starting composition?
+    answers:
+      - answer: Yes, it grows with longer equilibration
+        points_to: [contaminated-mobile-phase]
+      - answer: No, its size does not change
+        points_to: [system-contamination, diluent-or-consumables, carryover-or-late-eluters]
+  - question: Does the extra peak grow as sample solutions get older?
+    answers:
+      - answer: Yes, it grows over hours or across the sequence
+        points_to: [sample-degradation]
+      - answer: No, it is about the same in fresh and old solutions
+        points_to: [diluent-or-consumables, carryover-or-late-eluters, system-peaks]
+causes:
+  - id: contaminated-mobile-phase
+    cause: Contaminants in the mobile phase concentrated on the column
+    likelihood: high
+    explanation: >-
+      In gradient methods, traces of organic contaminants in the weak solvent, often from the
+      water, buffer salts, additives such as TFA or ion-pair reagents, detergent residues on
+      glassware, or microbial growth, collect at the head of the column during equilibration.
+      They elute as sharp peaks when the organic proportion rises, and their size grows with
+      the volume of weak solvent passed through the column.
+    checks:
+      - Run no-injection gradients after two different equilibration times; peaks that grow with equilibration time come from the weak solvent.
+      - Replace one component at a time (fresh water, a new lot of salt or additive, a new bottle of organic solvent) and repeat the blank gradient.
+    fixes:
+      - Prepare fresh mobile phase from HPLC-grade (or better) water, reagents and solvents in clean, detergent-free glassware; never top up old bottles.
+      - Replace the contaminated component with a different lot or source and record the lots used.
+    prevention:
+      - Use freshly purified water, dedicated mobile phase glassware and aqueous mobile phases prepared within their expiry period.
+    procedures: [mobile-phase-preparation]
+  - id: diluent-or-consumables
+    cause: Extractables from the diluent, glassware, vials, septa or syringe filters
+    likelihood: high
+    explanation: >-
+      The diluent itself, residues on glassware, plasticizers from plastic containers or
+      pipette tips, vial septa in contact with organic diluents, and syringe filters can all
+      add peaks. These peaks appear in diluent blanks and samples but not in a no-injection
+      run.
+    checks:
+      - Inject diluent taken directly from its bottle in a new vial and septum, and compare it with a diluent blank prepared exactly like the samples.
+      - Pass diluent through the syringe filter used for samples and inject it to test for filter extractables.
+    fixes:
+      - Prepare a fresh diluent and use clean glassware, and vials and septa of a type shown to be clean for the method.
+      - Discard the first portion of filtrate if the method allows it.
+    prevention:
+      - Keep a reference diluent-blank and placebo chromatogram for each method so that normal blank peaks are known.
+    gmp_note: >-
+      Changing the vial, septum or filter type for a validated method is a change; confirm
+      there is no interference, and for filters show compatibility and recovery, under change
+      control.
+  - id: carryover-or-late-eluters
+    cause: Carryover or late eluters from earlier injections
+    likelihood: high
+    explanation: >-
+      A peak at an analyte's retention time in a blank after a concentrated injection is
+      carryover. A broad peak at an unexpected time may be a strongly retained compound from
+      an earlier injection eluting in a later run. Both have their own entries with detailed
+      checks and fixes.
+    checks:
+      - Inject two blanks after the highest standard; carryover decreases from the first to the second blank.
+      - Extend the run time of one injection and look for broad peaks eluting after the normal end of the run.
+    fixes:
+      - Improve needle washing, service the injection valve, or add or lengthen the strong wash at the end of the run, as described in the carryover and late-eluting peaks entries.
+    procedures: [injector-precision-and-carryover-test]
+  - id: system-contamination
+    cause: Contamination inside the instrument (degasser, pump, autosampler or tubing)
+    likelihood: medium
+    explanation: >-
+      Residues from previous methods, such as ion-pair reagents, plasticizers or strongly
+      retained samples, contaminated autosampler wash solvent or seal-wash solution, or
+      microbial growth in the lines, can bleed continuously from the system. They give peaks
+      or humps even in runs without injection and do not disappear when the mobile phase is
+      replaced.
+    checks:
+      - If the peaks persist with fresh mobile phase and a different column, the contamination is in the instrument.
+      - Check the age and cleanliness of the autosampler wash solvent and the seal-wash solution.
+    fixes:
+      - Flush the instrument, without the column, with a sequence of solvents that dissolve the suspected contaminant (for example water, then a strong organic solvent such as isopropanol), and replace wash solvents and inlet filters.
+    prevention:
+      - Dedicate a system or flow path to ion-pair methods where possible, and flush thoroughly when changing between methods.
+  - id: sample-degradation
+    cause: Degradation of the sample or standard in solution
+    likelihood: medium
+    explanation: >-
+      Some analytes degrade in the diluent, in light or at autosampler temperature and form
+      new peaks that grow with time. These peaks appear only in sample or standard injections
+      and increase across a sequence.
+    checks:
+      - Re-inject the same solution after several hours and compare it with a freshly prepared solution.
+      - Check the validated solution stability period and the autosampler temperature.
+    fixes:
+      - Prepare fresh solutions, protect them from light if needed, and use the autosampler temperature and stability period established during validation.
+  - id: system-peaks
+    cause: System peaks from a diluent that differs from the mobile phase
+    likelihood: low
+    explanation: >-
+      With UV-absorbing additives or ion-pair reagents in the mobile phase, injecting a
+      diluent that differs from the mobile phase disturbs the equilibrium in the column and
+      gives positive or negative system peaks at fixed retention times, even in blanks. They
+      are real detector responses, not contamination.
+    checks:
+      - Inject the mobile phase itself as a sample; system peaks shrink or disappear when the diluent matches the mobile phase.
+    fixes:
+      - Match the diluent to the mobile phase where the method allows, or identify the system peaks in the method so they are excluded consistently.
+gmp_notes:
+  - An unexpected peak in a sample may be a real impurity or degradation product; do not dismiss it as a ghost peak without evidence, such as its presence in a no-injection run or a diluent blank, and investigate according to the site SOP.
+  - Exclude blank-related peaks from integration only by a documented, consistent approach defined in the method or SOP, never case by case to obtain a passing result.
+related: [carryover, late-eluting-peaks, gradient-baseline-drift, negative-peaks]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc, fda-data-integrity]

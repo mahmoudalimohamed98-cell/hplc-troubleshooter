@@ -1,0 +1,163 @@
+id: baseline-noise-irregular
+title: Irregular (random) baseline noise
+category: baseline
+sketch: noise-irregular
+summary: >-
+  The baseline is rough or erratic with no repeating pattern. Random noise raises
+  detection and quantitation limits, makes small peaks hard to integrate and is most
+  often caused by air, contamination or a weak lamp rather than by the column.
+aliases:
+  - random noise
+  - noisy baseline
+  - erratic baseline
+  - high baseline noise
+  - fuzzy baseline
+  - short-term noise
+first_checks:
+  - Stop the flow with the detector on; noise that continues points to the lamp, the flow-cell windows or the electronics, while noise that stops points to bubbles, contamination or the pump.
+  - Run the detector's lamp intensity test and compare the result with the value recorded at the last qualification.
+  - Check that the degasser is working and that the mobile phase is fresh, filtered and made from HPLC-grade reagents.
+  - Look for leaks at the column outlet, the flow-cell connections and the pump.
+triage:
+  - question: Does the noise continue when the flow is stopped?
+    answers:
+      - answer: It continues with no flow
+        points_to: [lamp-aging, flow-cell-contamination, electrical-interference]
+      - answer: It stops when the flow stops
+        points_to: [air-in-flow-cell, contaminated-mobile-phase, inadequate-degassing, leak]
+  - question: Did the noise start after a particular event?
+    answers:
+      - answer: Gradually, as the lamp hours increased
+        points_to: [lamp-aging]
+      - answer: After a new mobile phase batch or a change of solvent
+        points_to: [contaminated-mobile-phase, inadequate-degassing, air-in-flow-cell]
+      - answer: After work on fittings, the column or the flow cell
+        points_to: [leak, air-in-flow-cell]
+      - answer: After injecting dirty or concentrated samples
+        points_to: [flow-cell-contamination]
+causes:
+  - id: air-in-flow-cell
+    cause: Air bubbles in the detector flow cell
+    likelihood: high
+    explanation: >-
+      Dissolved air comes out of solution when the mobile phase warms up or the pressure
+      drops after the column. Small bubbles passing through or sticking in the flow cell
+      scatter light and give a rough, erratic baseline with occasional spikes. When
+      air-saturated water and organic solvent are mixed, the mixture can hold less gas
+      than the two solvents held separately, so un-degassed mixtures release bubbles
+      readily.
+    checks:
+      - Confirm that the degasser is switched on and that its status or vacuum reading is normal.
+      - If the mobile phase contains buffer, flush with water first; then flush the cell with degassed methanol or isopropanol at a flow within the cell's pressure rating. A quieter baseline afterwards confirms trapped air.
+    fixes:
+      - Remove the bubbles with degassed methanol or isopropanol (after a water flush if the mobile phase contains buffer), flush with water again, then return to the degassed mobile phase.
+      - If the manufacturer recommends it, fit a back-pressure restrictor to the detector outlet; never block the outlet completely, as excess pressure can crack the cell windows.
+    prevention:
+      - Degas mobile phases, let them reach room temperature before use, and maintain the degasser.
+    procedures: [detector-performance-checks, mobile-phase-preparation]
+  - id: lamp-aging
+    cause: Ageing lamp with low energy
+    likelihood: high
+    explanation: >-
+      Lamp output falls with burning hours, and an old lamp may also flicker. With less
+      light reaching the photodiode, each reading contains relatively more noise. The
+      effect is largest where little light gets through, such as at low UV wavelengths
+      with an absorbing mobile phase, and it does not depend on the flow.
+    checks:
+      - Compare the lamp hours with the manufacturer's expected lifetime.
+      - Run the lamp intensity test and compare it with the qualification record and the intensity trend in the logbook.
+    fixes:
+      - Replace the lamp, allow the specified warm-up time, and repeat the intensity and wavelength accuracy checks before use.
+    procedures: [detector-performance-checks]
+    gmp_note: >-
+      After a lamp change, complete the post-maintenance checks required by your
+      qualification program and record them before releasing the detector for GMP work.
+  - id: flow-cell-contamination
+    cause: Dirty flow-cell windows
+    likelihood: medium
+    explanation: >-
+      Films of sample residue, precipitated buffer or microbial growth on the cell windows
+      reduce the light reaching the photodiode, so the relative noise rises even with a
+      good lamp. A contaminated cell also traps bubbles more easily, which adds further
+      noise and spikes.
+    checks:
+      - Fill the cell with clean water and run the intensity test; low intensity with a lamp that is not old points to dirty windows.
+      - Review recent samples for concentrated, oily or poorly soluble materials.
+    fixes:
+      - Flush the cell with water to remove buffer, then with isopropanol, and repeat the intensity test.
+      - If the intensity does not recover, clean the cell with a solution approved by the manufacturer or replace the windows and gaskets.
+    procedures: [detector-performance-checks]
+  - id: contaminated-mobile-phase
+    cause: Contaminated or particle-laden mobile phase
+    likelihood: medium
+    explanation: >-
+      Low-grade solvents, poorly purified water, microbial growth in old aqueous buffers
+      or particles from unfiltered salts raise the background absorbance and pass through
+      the cell as random noise. A high background absorbance also reduces the light
+      reaching the detector, which makes the noise worse.
+    checks:
+      - Prepare fresh mobile phase from HPLC-grade solvents and freshly purified water, filter it and compare the noise.
+      - Check the age of the aqueous phase and inspect the reservoir and inlet filter for cloudiness or growth.
+    fixes:
+      - Replace the mobile phase with a freshly prepared, filtered batch; clean the reservoir and replace the inlet filter if it is discolored.
+    prevention:
+      - Do not top up old mobile phase with new, and label each batch with its preparation and expiry date.
+    procedures: [mobile-phase-preparation]
+  - id: inadequate-degassing
+    cause: Degasser failure or insufficient degassing
+    likelihood: medium
+    explanation: >-
+      A failed or leaking vacuum degasser, or a mobile phase that was never degassed, lets
+      dissolved gas reach the pump and the detector. The result is a noisy baseline,
+      bubbles in the flow cell and often an unstable pressure as well. The problem can
+      appear gradually as the degasser's vacuum pump or chamber deteriorates.
+    checks:
+      - Check the degasser status, vacuum reading and error log.
+      - Compare the noise with a mobile phase degassed offline.
+    fixes:
+      - Have the degasser repaired or serviced; degas offline as a temporary measure where the method allows it.
+    procedures: [mobile-phase-preparation, pump-purge-and-prime]
+  - id: leak
+    cause: Small leak in the flow path
+    likelihood: medium
+    explanation: >-
+      A slow leak at the column outlet, the detector inlet or a pump fitting makes the
+      flow and pressure unsteady, and a loose connection on the suction side can draw in
+      air. Both give an irregular baseline. Leaks on the high-pressure side usually also
+      show as a lower pressure than normal.
+    checks:
+      - Touch each fitting with a folded tissue and look for dampness or salt crystals.
+      - Check the pressure trace for small, irregular fluctuations.
+    fixes:
+      - Tighten or remake the leaking fitting without over-tightening it, and replace damaged tubing or ferrules.
+    procedures: [fittings-and-tubing]
+  - id: electrical-interference
+    cause: Poor grounding, loose cables or electrical interference
+    likelihood: low
+    explanation: >-
+      Loose signal cables, a poor earth connection or electrically noisy equipment nearby
+      can add random noise and spikes to the signal. Because it does not come from the
+      flow path, this noise continues with the flow stopped and looks the same with any
+      mobile phase or column.
+    checks:
+      - Stop the flow and observe the baseline; check whether the noise coincides with the use of other equipment.
+      - With the instrument switched off, check that signal and power cables are firmly connected.
+    fixes:
+      - Connect the instrument to a properly grounded outlet and separate signal cables from power cables.
+      - Leave electrical faults inside the instrument to a qualified service engineer.
+  - id: detector-settings
+    cause: Detector settings that admit more noise
+    likelihood: low
+    explanation: >-
+      A shorter response time, a narrower bandwidth or a narrower slit than the method
+      specifies lets more noise through or reduces the light reaching the photodiode, so
+      the baseline looks noisier without any hardware fault.
+    checks:
+      - Compare the response time, data rate, bandwidth and slit settings with the method and the last good run, using the audit trail if needed.
+    fixes:
+      - Restore the detector settings specified in the method.
+gmp_notes:
+  - Higher noise can make a run fail signal-to-noise or LOQ system suitability; correct the cause rather than relying on smoothing or changed integration events.
+  - After repairs to the detector, such as a lamp or flow-cell change, perform the checks required by your qualification program before GMP use.
+related: [baseline-noise-regular, baseline-spikes, lamp-energy-low, pressure-fluctuation, sst-sn-failure]
+references: [usp-1058, snyder-kirkland-dolan-2010, dolan-lcgc, dong-2019]

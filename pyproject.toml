@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hplc-troubleshooter"
+dynamic = ["version"]
+description = "Open HPLC troubleshooting knowledge base, system-suitability calculators (USP <621> / Ph. Eur. 2.2.46) and CLI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-CONTENT.md"]
+authors = [{ name = "Mahmoud Khazbak" }]
+keywords = [
+  "HPLC",
+  "UHPLC",
+  "chromatography",
+  "troubleshooting",
+  "system suitability",
+  "USP 621",
+  "pharmaceutical",
+  "quality control",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4.18"]
+
+[project.scripts]
+hplc-ts = "hplc_troubleshooter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mahmoudalimohamed98-cell/hplc-troubleshooter"
+Documentation = "https://github.com/mahmoudalimohamed98-cell/hplc-troubleshooter/tree/main/docs"
+Issues = "https://github.com/mahmoudalimohamed98-cell/hplc-troubleshooter/issues"
+
+[tool.hatch.version]
+path = "hplc_troubleshooter/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hplc_troubleshooter"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"kb" = "hplc_troubleshooter/kb"
+"schema" = "hplc_troubleshooter/schema"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "hplc_troubleshooter",
+  "kb",
+  "schema",
+  "tests",
+  "README.md",
+  "LICENSE",
+  "LICENSE-CONTENT.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

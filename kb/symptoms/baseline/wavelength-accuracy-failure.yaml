@@ -1,0 +1,133 @@
+id: wavelength-accuracy-failure
+title: Wavelength accuracy check fails (UV/DAD)
+category: baseline
+sketch: wavelength-shift
+summary: >-
+  During calibration or qualification, the wavelengths measured by the detector differ
+  from the reference values by more than the allowed tolerance. An inaccurate
+  wavelength changes the response of analytes measured on the slope of their spectrum
+  and can bias assay and impurity results, so the detector must not be used for GMP
+  work until the cause is corrected.
+aliases:
+  - wavelength calibration failure
+  - wavelength accuracy out of tolerance
+  - holmium oxide test failed
+  - holmium filter test failed
+  - wavelength verification failed
+  - deuterium line check failed
+first_checks:
+  - Confirm that the lamp had warmed up for the time required by the test procedure before the check was run.
+  - Check that the flow cell contained the solvent specified for the test, usually water, and was free of air bubbles.
+  - Confirm that the measured values were compared with the correct reference values (deuterium emission lines, the built-in holmium oxide or similar filter, or a certified reference material) and with the tolerance in your procedure.
+  - Repeat the test once after correcting any obvious setup error, and record both the original and the repeat results.
+triage:
+  - question: Which reference points fail?
+    answers:
+      - answer: The deuterium emission lines, such as 486.0 nm and 656.1 nm
+        points_to: [insufficient-warm-up, optical-misalignment, lamp-aging]
+      - answer: The deuterium lines pass but the holmium oxide filter bands fail
+        points_to: [absorbing-solvent-in-cell, air-in-flow-cell, filter-problem, wrong-reference-values]
+      - answer: All points are off by a similar amount
+        points_to: [optical-misalignment, wrong-reference-values]
+  - question: Did the failure follow transport, a lamp change or service work?
+    answers:
+      - answer: Yes, it followed transport, a lamp change or service
+        points_to: [optical-misalignment, insufficient-warm-up]
+      - answer: No, nothing changed since the last passing check
+        points_to: [lamp-aging, absorbing-solvent-in-cell, wrong-reference-values]
+causes:
+  - id: insufficient-warm-up
+    cause: Lamp and optics not stable at the time of the test
+    likelihood: high
+    explanation: >-
+      Lamp output and the temperature of the optical bench change for some time after the
+      lamp is switched on, which slightly shifts and destabilizes the measured line
+      positions. Test procedures usually specify a minimum warm-up time for this reason,
+      and a test started too early may pass when repeated later.
+    checks:
+      - Check how long the lamp had been on before the test.
+    fixes:
+      - Allow the warm-up time specified by the manufacturer or the test procedure, then repeat the test.
+  - id: absorbing-solvent-in-cell
+    cause: Absorbing liquid in the flow cell during the test
+    likelihood: medium
+    explanation: >-
+      Wavelength checks rely on sharp emission lines or absorption bands. A mobile phase
+      that absorbs, or residual sample in the cell, weakens or distorts these features and
+      shifts their apparent maxima, especially at low wavelengths.
+    checks:
+      - Confirm what the cell contained during the test.
+    fixes:
+      - Flush the cell thoroughly with the test solvent, usually HPLC-grade water, and repeat the test.
+  - id: air-in-flow-cell
+    cause: Air bubble in the flow cell during the test
+    likelihood: medium
+    explanation: >-
+      A bubble in the light path scatters light and weakens and distorts the measured
+      bands, so the detector may locate them incorrectly and report low intensity at the
+      same time. Bubbles are common after the cell has been drained, disconnected or
+      flushed with poorly degassed solvent.
+    checks:
+      - Look for a low or unstable intensity reading in the same test, which points to air in the cell.
+    fixes:
+      - Flush the cell with water (to remove any buffer), then degassed methanol or isopropanol, then water again, and repeat the test.
+  - id: wrong-reference-values
+    cause: Wrong reference values or tolerance used in the evaluation
+    likelihood: medium
+    explanation: >-
+      Reference positions differ between deuterium emission lines, holmium oxide glass
+      filters and holmium oxide solutions, and certified filters come with their own
+      values. Comparing against the wrong table, or using a tolerance that does not match
+      the detector specification or the SOP, gives a false failure or a false pass.
+    checks:
+      - Check which reference values and tolerance the test or software used, and compare them with the certificate, the instrument specification and the SOP.
+    fixes:
+      - Correct the reference values or tolerance and re-evaluate the original raw data, documenting the reason.
+    gmp_note: >-
+      Re-evaluating raw data with corrected reference values must be justified and
+      documented; it must never be used to pass an instrument that genuinely failed.
+  - id: lamp-aging
+    cause: Ageing lamp with weak or unstable emission
+    likelihood: medium
+    explanation: >-
+      An old deuterium lamp gives weaker and noisier emission, so the detector cannot
+      locate the line maxima as precisely and the result becomes erratic or fails. Low
+      intensity at the line wavelengths also lowers the signal-to-noise ratio of the test
+      itself, so repeated tests give scattered results.
+    checks:
+      - Run the lamp intensity test and compare the lamp hours with the expected lifetime.
+    fixes:
+      - Replace the lamp, allow it to warm up, then repeat the wavelength accuracy test.
+    procedures: [detector-performance-checks]
+  - id: optical-misalignment
+    cause: Wavelength calibration shifted after transport, a shock or service work
+    likelihood: medium
+    explanation: >-
+      The position of the grating, diode array or lamp can shift when the instrument is
+      moved, bumped or serviced, giving a similar offset at all reference points. Many
+      detectors can recalibrate their wavelength scale with the deuterium emission lines;
+      others need a service engineer.
+    checks:
+      - Check whether all reference points are offset in the same direction, and review the instrument history for transport or service.
+    fixes:
+      - Run the detector's wavelength calibration routine if your SOP allows it, then verify independently, for example with the holmium oxide filter.
+      - If the check still fails, label the detector out of use and call a service engineer.
+    gmp_note: >-
+      Recalibration is an adjustment of a qualified instrument; record the as-found and
+      as-left results under the qualification SOP.
+  - id: filter-problem
+    cause: Built-in holmium oxide filter not positioned correctly or damaged
+    likelihood: low
+    explanation: >-
+      Detectors with a built-in holmium oxide or similar filter move it into the light path
+      during the test. A sticking filter mechanism or a damaged filter gives weak,
+      distorted or missing bands while the deuterium lines still pass.
+    checks:
+      - Check the test report for missing or weak filter bands and for filter-related error messages.
+    fixes:
+      - Have the filter mechanism serviced, and keep the detector out of use until the check passes.
+gmp_notes:
+  - A failed wavelength accuracy check puts the detector outside its qualified state; label it out of use, record the as-found result and assess the impact on data acquired since the last passing check according to your SOP.
+  - Wavelength errors matter most for analytes measured on the steep side of their spectrum; a small shift can bias results even when system suitability passes.
+related: [lamp-energy-low, low-response, high-response, baseline-noise-irregular]
+references: [usp-1058, snyder-kirkland-dolan-2010, dong-2019, usp-857, ph-eur-2-2-25]

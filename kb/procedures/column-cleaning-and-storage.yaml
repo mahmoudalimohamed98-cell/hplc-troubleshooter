@@ -1,0 +1,42 @@
+id: column-cleaning-and-storage
+title: Clean, regenerate and store reversed-phase columns
+purpose: >-
+  Remove buffer salts and strongly retained contaminants from a reversed-phase column,
+  restore its performance where possible, and store it so that it stays usable. Correct
+  cleaning extends column life; cleaning cannot repair a void or a dissolved packing
+  bed.
+when_to_use:
+  - Backpressure has risen, peaks tail or split, or ghost peaks and baseline humps appear, and contamination is suspected.
+  - Before storing a column, or when changing it to another method.
+safety:
+  - Work below the column's pressure and temperature limits; viscous solvents such as isopropanol raise the pressure, so reduce the flow rate.
+  - Handle flammable solvents in a ventilated area away from ignition sources, with gloves and eye protection.
+materials:
+  - Column manufacturer's care and use instructions
+  - HPLC-grade water, methanol, acetonitrile and isopropanol
+  - End plugs for the column
+  - Column logbook
+  - Waste container
+steps:
+  - Read the manufacturer's care instructions for the pH range, temperature and pressure limits, recommended cleaning and storage solvents, and whether the flow may be reversed.
+  - Disconnect the column outlet from the detector and direct it to waste, so that released contaminants do not enter the flow cell.
+  - Estimate the column volume as Vm ≈ 0.5 × L × dc² (L and dc in cm gives mL); for example, about 2.6 mL for a 250 × 4.6 mm column.
+  - Wash out the buffer with about 10–20 column volumes of buffer-free, water-rich solvent of low organic content (for example 5–10% methanol or acetonitrile in water); never go directly from a buffered mobile phase to high organic, because salts can precipitate.
+  - Avoid 100% water on conventional C18 phases unless the column is designed for it; highly aqueous solvents can de-wet the pores and change retention.
+  - Flush with about 10–20 column volumes of methanol or acetonitrile.
+  - For strongly retained, hydrophobic contaminants, flush with isopropanol at a reduced flow rate; use stronger solvents only if the manufacturer recommends them.
+  - If the inlet frit is suspected to be blocked and the manufacturer allows it, reverse the column and flush to waste at a low flow rate.
+  - Return to the mobile phase in the same steps in reverse order (strong solvent, then water-rich solvent without buffer, then the buffered mobile phase) and equilibrate until the baseline and retention times are stable.
+  - Re-test the column with the system suitability solution or a test mixture and compare backpressure, plate count, symmetry and retention with the column logbook.
+  - For storage, flush out all buffer first, then fill the column with the storage solvent the manufacturer recommends (usually a high-organic solvent such as acetonitrile or methanol, often with some water).
+  - Close both ends with end plugs so the column cannot dry out, label it with the storage solvent and date, and store it at room temperature away from vibration and shocks.
+  - Record the cleaning or storage, the solvents used and the test results in the column logbook.
+acceptance:
+  - Typically, after cleaning, the backpressure, plate count, symmetry and retention of the test mixture return close to the values in the column logbook; if they do not, replace the column.
+notes:
+  - Never store a column in buffer or in a purely aqueous solvent; salts crystallize and microorganisms grow.
+  - Replace guard cartridges and in-line filter elements instead of cleaning them.
+  - The column-volume estimate applies to fully porous particles; columns with superficially porous particles have a smaller volume, so the same number of flushes needs less solvent.
+  - Normal-phase, HILIC, ion-exchange and size-exclusion columns need different cleaning solvents; follow the manufacturer's instructions for those phases.
+related_symptoms: [high-pressure, pressure-rising-over-time, peak-tailing, split-peaks, ghost-peaks, late-eluting-peaks, short-column-lifetime, loss-of-resolution]
+references: [neue-1997, snyder-kirkland-dolan-2010, dong-2019, meyer-2010]

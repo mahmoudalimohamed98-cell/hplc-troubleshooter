@@ -1,0 +1,132 @@
+id: response-drift-in-sequence
+title: Response drifting through a sequence (bracketing standards fail)
+category: response
+sketch: response-drift
+summary: >-
+  The response of the same standard changes steadily from the beginning to the end of a
+  sequence, so bracketing standards fail their agreement criterion or sample results
+  depend on their position in the run. Drift is usually caused by evaporation, unstable
+  solutions or a system that was not fully equilibrated when the sequence started.
+aliases:
+  - response drift
+  - bracketing standard failure
+  - standard drift
+  - area drift
+  - check standard fails
+  - drifting peak areas
+first_checks:
+  - Plot the standard areas against injection time to see whether the drift is steady, levels off, or jumps at one point.
+  - Check whether retention times drift at the same time; if they do, also work through the causes of retention-time drift.
+  - Check the autosampler temperature, the vial caps and how long each solution stayed in the tray.
+  - Compare the age of the solutions with the solution-stability period established during validation.
+  - Check how long the lamp and the column were equilibrated before the first injection.
+triage:
+  - question: How do the areas change during the sequence?
+    answers:
+      - answer: They increase steadily
+        points_to: [solvent-evaporation]
+      - answer: They decrease steadily
+        points_to: [sample-instability]
+      - answer: They change over the first few injections and then stabilize
+        points_to: [system-not-equilibrated, column-conditioning]
+      - answer: They follow the laboratory temperature, for example day and night
+        points_to: [temperature-fluctuation]
+  - question: Are the retention times drifting as well?
+    answers:
+      - answer: Yes, retention times drift too
+        points_to: [mobile-phase-evaporation, system-not-equilibrated, temperature-fluctuation]
+      - answer: No, retention times are stable
+        points_to: [solvent-evaporation, sample-instability, column-conditioning]
+causes:
+  - id: solvent-evaporation
+    cause: Diluent evaporating from vials during the sequence
+    likelihood: high
+    explanation: >-
+      Volatile diluents evaporate through pierced or pre-slit septa and loose caps during
+      long sequences, faster in a warm autosampler. The solutions become more
+      concentrated and their areas rise steadily; vials that are injected many times are
+      affected most, so bracketing standards injected from one vial can drift away from
+      the initial standards.
+    checks:
+      - Compare the first and last injections from the same vial, and check the cap and septum type and the autosampler temperature.
+    fixes:
+      - Use the caps and septa specified, limit the number of injections per vial, and use separate vials for bracketing standards where the method allows.
+      - Use the autosampler cooling the method specifies.
+    prevention:
+      - Include evaporation from the vial in the solution-stability study during validation.
+  - id: sample-instability
+    cause: Analyte degrading, adsorbing or precipitating in solution
+    likelihood: high
+    explanation: >-
+      Light-, temperature- or pH-sensitive analytes degrade in the vial during long
+      sequences, often with degradation peaks growing at the same time. Low-concentration
+      solutions can lose analyte to the vial surface, and poorly soluble compounds can
+      precipitate in a cooled autosampler.
+    checks:
+      - Look for degradation peaks that grow through the sequence.
+      - Inject a freshly prepared solution at the end of the sequence and compare it with the aged solution.
+    fixes:
+      - Protect solutions as the method requires (amber vials, cooled tray), shorten the sequence, and use solutions only within their validated stability period.
+  - id: system-not-equilibrated
+    cause: Detector, column temperature or column not equilibrated at the start
+    likelihood: medium
+    explanation: >-
+      A detector lamp that was only just switched on, a column oven still approaching its
+      setpoint, or a column not yet in equilibrium with the mobile phase gives baseline
+      drift and changing peak responses during the first part of a sequence. The effect
+      levels off once the system is stable.
+    checks:
+      - Check when the lamp was switched on and how long the column was equilibrated before the first injection.
+      - Look for baseline drift at the start of the sequence.
+    fixes:
+      - Allow the warm-up and equilibration time defined in the SOP before injecting the system suitability solution.
+    prevention:
+      - Start the lamp and the flow early, for example with the instrument's scheduling function, so the system is stable when the sequence starts.
+  - id: column-conditioning
+    cause: Active sites in the column or flow path being saturated during the first injections
+    likelihood: medium
+    explanation: >-
+      Some analytes, especially bases, metal-chelating compounds and peptides, adsorb to
+      active sites on a new or freshly cleaned column, on frits or in tubing. The first
+      injections lose part of the analyte, so areas increase over several injections
+      until the sites are saturated.
+    checks:
+      - Check whether the areas rise over the first injections and then level off.
+      - Compare the pattern on a new column with that on a well-used column of the same type.
+    fixes:
+      - Perform the conditioning injections defined in the method or SOP before system suitability.
+    gmp_note: >-
+      Conditioning injections must be predefined and documented; they must not be used to
+      choose which injections count for system suitability.
+  - id: temperature-fluctuation
+    cause: Laboratory temperature changes during the sequence
+    likelihood: medium
+    explanation: >-
+      Changes in room temperature over a long sequence, such as day and night or air
+      conditioning switched off overnight, affect columns without thermostatting,
+      autosamplers without temperature control, the detector baseline and even the volume
+      of solutions.
+    checks:
+      - Compare the drift with the laboratory temperature record for the same period.
+    fixes:
+      - Use the column oven and autosampler temperature control specified in the method, and keep the instrument away from drafts.
+    prevention:
+      - Monitor and control the laboratory temperature, including nights and weekends.
+  - id: mobile-phase-evaporation
+    cause: Mobile phase composition changing during a long sequence
+    likelihood: low
+    explanation: >-
+      Evaporation of the organic component or of volatile additives from the reservoirs
+      changes retention and peak shape during long sequences. At low UV wavelengths, a
+      change in the absorbance of the mobile phase also shifts the baseline and can
+      change the integrated response.
+    checks:
+      - Check whether retention times drift together with the areas, and how old the mobile phase is.
+    fixes:
+      - Prepare enough fresh mobile phase for the whole sequence and keep the reservoirs capped.
+    procedures: [mobile-phase-preparation]
+gmp_notes:
+  - Acceptance criteria for bracketing standards are defined in the method or SOP; when they fail, sample results between the failing brackets are not reportable and the cause must be investigated.
+  - Solution-stability periods established during validation define how long standards and samples may be used; do not extend them without supporting data.
+related: [poor-area-precision, retention-time-drift, high-response, low-response, sst-rsd-failure]
+references: [ich-q2-r2, snyder-kirkland-dolan-2010, dolan-lcgc]

@@ -1,0 +1,145 @@
+id: selectivity-change
+title: Changed selectivity or elution order
+category: separation
+sketch: selectivity-change
+summary: >-
+  Peaks have moved relative to each other: the spacing between them has changed or two
+  peaks have swapped places. Because relative retention changes, peaks can be
+  misidentified, merge or fail system suitability even when every peak looks sharp.
+aliases:
+  - elution order changed
+  - peaks swapped
+  - peak order reversed
+  - relative retention changed
+  - RRT changed
+  - different peak spacing
+first_checks:
+  - Confirm peak identities with individual standards or UV spectra before assuming the elution order has changed.
+  - Compare relative retention times with the method or the last good run to see which peaks moved.
+  - Check the mobile phase preparation record for organic solvent type and ratio, buffer, pH and additives.
+  - Confirm the column type, brand, serial number and temperature against the method.
+triage:
+  - question: Which peaks moved?
+    answers:
+      - answer: Mainly ionizable compounds (acids or bases)
+        points_to: [mobile-phase-ph, buffer-or-ion-pair-concentration, temperature-change]
+      - answer: Neutral compounds as well
+        points_to: [mobile-phase-preparation-error, temperature-change, column-chemistry-change, wrong-column]
+  - question: When did it start?
+    answers:
+      - answer: With a new batch of mobile phase
+        points_to: [mobile-phase-ph, mobile-phase-preparation-error, buffer-or-ion-pair-concentration]
+      - answer: With a new or different column
+        points_to: [column-chemistry-change, wrong-column, inadequate-equilibration]
+      - answer: Gradually, over many injections
+        points_to: [column-chemistry-change, inadequate-equilibration]
+causes:
+  - id: mobile-phase-ph
+    cause: Mobile phase pH different from the method
+    likelihood: high
+    explanation: >-
+      Ionizable analytes change retention strongly when the pH is near their pKa, and each
+      by a different amount, so their spacing, and even their order, can change with small
+      pH errors. Common causes are a pH meter that was not calibrated, pH measured after
+      the organic solvent was added, the wrong buffer salt, or a buffer that has absorbed
+      carbon dioxide.
+    checks:
+      - Re-measure the pH of the aqueous component with a freshly calibrated pH meter and compare with the method.
+      - Review the buffer preparation record for the salt, its form and the order of pH adjustment and solvent addition.
+    fixes:
+      - Prepare fresh buffer exactly as written; where the method permits, adjust the pH within ±0.2 units.
+    procedures: [mobile-phase-preparation]
+  - id: mobile-phase-preparation-error
+    cause: Organic solvent type or ratio wrong
+    likelihood: high
+    explanation: >-
+      Methanol, acetonitrile and tetrahydrofuran give clearly different selectivity, so
+      using the wrong solvent can reorder peaks. A wrong ratio, evaporation of the organic
+      solvent from a premixed mobile phase, or a fault in online mixing also changes
+      spacing, because each compound responds differently to the organic content.
+    checks:
+      - Check solvent bottle labels, solvent line assignments and the composition entered in the instrument method.
+      - Prepare the mobile phase premixed by hand and compare with online mixing; a difference points to the proportioning system.
+    fixes:
+      - Prepare a fresh mobile phase exactly as written, connect each solvent to the correct channel and keep reservoirs capped.
+    procedures: [mobile-phase-preparation]
+  - id: temperature-change
+    cause: Column temperature different from the method
+    likelihood: medium
+    explanation: >-
+      Temperature affects the retention of different compounds by different amounts,
+      especially ionizable compounds and ion-pair separations, so a change of a few degrees
+      can alter peak spacing or reverse a close pair. A column compartment that is off or
+      faulty, an open door or a column mounted outside the compartment are common causes.
+    checks:
+      - Confirm the column temperature setpoint and actual value, and that the column is inside the compartment.
+    fixes:
+      - Restore the method temperature and have a faulty column heater serviced; use the allowed temperature adjustment only if documented.
+  - id: buffer-or-ion-pair-concentration
+    cause: Buffer or ion-pair reagent concentration wrong
+    likelihood: medium
+    explanation: >-
+      Buffer concentration changes the ionic strength and the competition for silanol
+      sites, and the ion-pair reagent concentration controls the retention of ionized
+      analytes directly. A weighing error, the wrong hydrate form of a salt, or a reagent
+      from a different supplier or grade can therefore change spacing between ionizable
+      peaks.
+    checks:
+      - Review the preparation record for weights, salt form (anhydrous or hydrate) and reagent grade.
+      - Prepare a fresh mobile phase and re-run the system suitability solution after full equilibration.
+    fixes:
+      - Prepare the buffer or ion-pair mobile phase exactly as written, correcting the weight for the salt form used; adjust buffer concentration only within ±10% if the method permits.
+    procedures: [mobile-phase-preparation]
+  - id: column-chemistry-change
+    cause: Column surface changed by use, or a different lot or brand
+    likelihood: medium
+    explanation: >-
+      With use, especially at low or high pH and elevated temperature, the bonded phase is
+      gradually lost and more silanols are exposed, which changes selectivity, mostly for
+      bases. A new column of a different lot, or a different brand of the same USP
+      L-category, can also have noticeably different selectivity.
+    checks:
+      - Review the column log for usage and for gradual changes in relative retention.
+      - Run the method on a new column of the specified brand and type and compare.
+    fixes:
+      - Replace the column with one of the brand and type specified in the method, from a lot shown to work.
+    gmp_note: >-
+      For an in-house method, a different column brand needs change control unless
+      validation or robustness data cover it; for a compendial method, a column that meets
+      the monograph description may be used once system suitability is verified and
+      documented. A change of column chemistry is never an allowed adjustment.
+  - id: wrong-column
+    cause: Wrong column installed or selected
+    likelihood: medium
+    explanation: >-
+      Columns of different chemistry or dimensions can look alike, labels can be confused
+      in storage, and a column-switching valve can select the wrong position. A wrong column
+      may still give peaks that look acceptable, so the change can go unnoticed until
+      selectivity is checked.
+    checks:
+      - Read the column label and serial number and compare them with the method and the column log.
+      - Check the position of any column-selection valve in the instrument method.
+    fixes:
+      - Install or select the correct column and equilibrate it before re-running.
+    gmp_note: >-
+      Record the column serial number in the raw data for every run, so that the column
+      actually used can be verified during review.
+  - id: inadequate-equilibration
+    cause: Column not fully equilibrated with the mobile phase
+    likelihood: low
+    explanation: >-
+      Ion-pair reagents, amine additives, some buffers and HILIC phases need many column
+      volumes to reach equilibrium. Until they do, retention and relative retention keep
+      changing from one injection to the next, typically after a new column is installed or
+      the mobile phase is changed.
+    checks:
+      - Plot retention and relative retention across the first injections; a steady trend shows the column is still equilibrating.
+    fixes:
+      - Equilibrate longer, until consecutive injections of the system suitability solution agree, before starting the sequence.
+    prevention:
+      - Dedicate columns to ion-pair methods and do not switch them between methods.
+gmp_notes:
+  - Peak identification by retention time alone can fail when selectivity changes; confirm identities with standards or spectra before reporting.
+  - If an impurity has moved under the main peak or swapped places with another impurity, results from that run are not reliable; investigate and document before re-running.
+related: [loss-of-resolution, new-column-different-separation, retention-time-shift, retention-time-drift, short-column-lifetime, sst-resolution-failure]
+references: [usp-621, snyder-kirkland-dolan-2010, dolan-lcgc, neue-1997, meyer-2010]

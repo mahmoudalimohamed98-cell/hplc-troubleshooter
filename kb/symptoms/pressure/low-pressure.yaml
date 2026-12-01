@@ -1,0 +1,155 @@
+id: low-pressure
+title: System pressure lower than normal or zero
+category: pressure
+sketch: pressure-low
+summary: >-
+  The pressure is well below the normal value for the method, or close to zero, although
+  the pump is running. Low pressure usually means that less solvent than set is reaching
+  the column, because of a leak, air in the pump or a failed pump part, so retention times
+  lengthen and peak areas change.
+aliases:
+  - low backpressure
+  - no pressure
+  - pressure drop
+  - pressure too low
+  - pump not building pressure
+  - loss of flow
+first_checks:
+  - Check the solvent reservoirs, and confirm that each inlet filter is fully below the liquid surface.
+  - Check that the purge (prime) valve is closed and that the flow rate and composition in the method are correct.
+  - Look for liquid or dried salt at every fitting, the pump heads, the injector, the column ends and the detector, and check the leak trays.
+  - Confirm that the specified column is installed; a union, a missing column, or a shorter or wider column gives a much lower pressure.
+triage:
+  - question: Is the pressure steady but low, unstable, or close to zero?
+    answers:
+      - answer: Steady but lower than normal
+        points_to: [leak, purge-valve-open, method-or-column-mismatch]
+      - answer: Low and fluctuating
+        points_to: [air-in-pump, check-valve-failure, pump-seal-wear, blocked-solvent-inlet-filter]
+      - answer: Close to zero
+        points_to: [empty-reservoir, air-in-pump, purge-valve-open, leak]
+  - question: Is there visible liquid or dried salt anywhere in the flow path?
+    answers:
+      - answer: Yes, liquid or salt deposits are visible
+        points_to: [leak, pump-seal-wear]
+      - answer: No, everything is dry
+        points_to: [air-in-pump, check-valve-failure, purge-valve-open, empty-reservoir, blocked-solvent-inlet-filter, method-or-column-mismatch]
+causes:
+  - id: leak
+    cause: Leak in the high-pressure flow path
+    likelihood: high
+    explanation: >-
+      A loose or damaged fitting, a worn pump seal, a leaking injection valve or a cracked
+      flow cell lets part of the flow escape. Large leaks are obvious; small leaks of
+      organic solvent can evaporate as fast as they form, leaving only buffer crystals, a
+      steady drop in pressure and longer retention times.
+    checks:
+      - Touch each connection from the pump to the detector with a folded dry tissue and check the leak trays and drains.
+      - Look for white buffer crystals around fittings and pump heads, a sign of an old, slow leak.
+    fixes:
+      - With the pressure released, tighten or remake the leaking fitting; replace damaged ferrules or tubing.
+      - Replace worn pump seals, rotor seals or flow-cell gaskets as indicated by the leak location.
+    procedures: [fittings-and-tubing]
+  - id: air-in-pump
+    cause: Air bubble trapped in a pump head
+    likelihood: high
+    explanation: >-
+      Air enters when a reservoir runs dry, after bottles are changed, through a loose inlet
+      connection, or when poorly degassed solvent releases gas inside the pump. With a
+      compressible bubble in the chamber, the piston compresses air instead of delivering
+      liquid, so the pressure falls and usually fluctuates.
+    checks:
+      - Look for bubbles in the solvent inlet lines and check the degasser status.
+      - Open the purge valve, purge each channel at high flow and watch for bubbles at the purge outlet; check whether the pressure recovers after the valve is closed.
+    fixes:
+      - Purge and prime each affected channel; if bubbles persist, draw solvent through the pump with a syringe at the purge outlet.
+      - If air will not clear, flush out any buffer with water, prime with a solvent that wets well such as isopropanol, then return to the mobile phase.
+    procedures: [pump-purge-and-prime]
+  - id: check-valve-failure
+    cause: Dirty, sticking or leaking check valve
+    likelihood: medium
+    explanation: >-
+      Check valves let solvent move through the pump head in one direction only. A particle,
+      buffer crystal or worn ball and seat stops a valve closing properly, so solvent flows
+      back during part of the stroke and delivery drops. The pressure is low and often cycles
+      in time with the pump stroke.
+    checks:
+      - Watch the pressure trace; a regular dip in step with the piston stroke points to one pump head or check valve.
+      - Measure the actual flow rate by collecting the outlet flow for a timed period.
+    fixes:
+      - Flush the pump with water and then isopropanol or methanol; a sticking valve often frees after flushing.
+      - Clean or replace the check valve cartridge following the manufacturer's procedure, noting the flow direction when reinstalling it.
+    procedures: [check-valve-service, flow-rate-verification]
+  - id: pump-seal-wear
+    cause: Worn piston seals
+    likelihood: medium
+    explanation: >-
+      Piston seals wear with use, and much faster when buffer crystals scratch them or the
+      pump runs dry. Liquid then escapes past the seal, often into the seal-wash circuit or
+      out of the back of the pump head, so the delivered flow and the pressure fall and the
+      flow becomes unsteady.
+    checks:
+      - Look for liquid or crystals behind the pump heads and check whether the seal-wash solution level rises or turns cloudy.
+      - Check the seal replacement date against the preventive maintenance schedule.
+    fixes:
+      - Replace the piston seals, inspect the pistons for scratches, and follow the manufacturer's run-in procedure for new seals.
+    prevention:
+      - Use the seal-wash function with buffered mobile phases and never leave buffer standing in the pump.
+  - id: purge-valve-open
+    cause: Purge (prime) valve open or leaking internally
+    likelihood: medium
+    explanation: >-
+      With the purge valve open, most of the flow goes to waste instead of to the column, so
+      the pressure stays close to zero. A worn purge-valve seal can leak internally and
+      divert part of the flow, which lowers the pressure without any visible leak.
+    checks:
+      - Check that the purge valve is fully closed, or that the software shows an automated purge valve as closed.
+      - Watch the purge waste line; continuous dripping while the valve is closed means it leaks internally.
+    fixes:
+      - Close the purge valve; replace its seal or frit if it leaks internally.
+  - id: empty-reservoir
+    cause: Empty reservoir or inlet tube out of the solvent
+    likelihood: medium
+    explanation: >-
+      When a bottle runs dry or an inlet filter is pulled above the liquid surface, the pump
+      draws air and delivery collapses. In gradient methods this can affect one channel only,
+      giving a low pressure together with a wrong mobile phase composition.
+    checks:
+      - Check the solvent level in every reservoir used by the method and the position of each inlet filter.
+    fixes:
+      - Refill the reservoir, place the inlet filter at the bottom of the bottle and prime the channel.
+    prevention:
+      - Prepare enough mobile phase for the whole sequence, including equilibration and purging.
+    procedures: [pump-purge-and-prime]
+  - id: blocked-solvent-inlet-filter
+    cause: Partly blocked solvent inlet filter
+    likelihood: medium
+    explanation: >-
+      A clogged inlet filter (sinker), whether from microbial growth, particles or
+      precipitated buffer, restricts suction. The pump chamber cannot fill completely on
+      the intake stroke, so delivery and pressure drop, especially at high flow rates or with
+      viscous solvents.
+    checks:
+      - Disconnect the inlet line at the pump or degasser and check that solvent flows freely by siphon; slow flow points to a blocked filter.
+      - Inspect the filter for discoloration, deposits or growth.
+    fixes:
+      - Clean the inlet filter (for example by sonication in a suitable solvent) or replace it.
+    prevention:
+      - Replace aqueous mobile phases regularly and never top up old bottles.
+    procedures: [mobile-phase-preparation]
+  - id: method-or-column-mismatch
+    cause: Wrong flow rate, mobile phase, temperature or column for the method
+    likelihood: low
+    explanation: >-
+      A lower flow rate, a higher temperature, a less viscous mobile phase, or a shorter,
+      wider or larger-particle column than intended all lower the pressure without any
+      fault. A union or a missing column gives a very low pressure.
+    checks:
+      - Compare the method parameters and the installed column with the method and the column logbook.
+    fixes:
+      - Correct the method parameter or install the specified column.
+gmp_notes:
+  - A pressure outside the normal range for the method is a warning sign even when system suitability passes; record it, investigate it and assess the affected runs according to the site SOP.
+  - After repairing a leak or a pump part, perform the post-maintenance checks required by the instrument qualification program, such as a flow-rate check, before returning the instrument to GMP use.
+related: [leaks, pressure-fluctuation, pump-not-priming, retention-time-shift]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc, usp-1058]

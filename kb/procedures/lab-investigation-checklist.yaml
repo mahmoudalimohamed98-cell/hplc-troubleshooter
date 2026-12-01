@@ -1,0 +1,46 @@
+id: lab-investigation-checklist
+title: Laboratory investigation checklist for SST failures and OOS results
+purpose: >-
+  A checklist for the first, laboratory phase of an investigation when system
+  suitability fails or a result is out of specification (OOS). It helps the analyst
+  and supervisor find an assignable laboratory error, or show that none exists,
+  without discarding evidence or testing into compliance. The site SOP always takes
+  precedence.
+when_to_use:
+  - A system suitability criterion fails during a GMP analysis.
+  - A reportable result is out of specification or out of trend.
+  - An unexpected observation (pressure alarm, aborted injection, unusual peak) occurs during a GMP run.
+safety:
+  - Keep retained solutions labeled, closed and stored safely; some contain potent or hazardous substances.
+materials:
+  - Investigation form or checklist from the site SOP
+  - Raw data - chromatograms, sequence and injection log, processing methods and audit trail
+  - Standard, sample, reagent and mobile phase preparation records
+  - Instrument and column logbooks, calibration and qualification status
+  - Retained solutions, vials and sample containers
+steps:
+  - Inform the supervisor immediately and record the event as the site SOP requires; do not discard any solutions, vials, containers or data.
+  - Keep all standard, sample and mobile phase solutions and the original sample containers under suitable conditions until the investigation is closed, because they may be needed for hypothesis testing.
+  - Do not re-inject, re-integrate, re-prepare or re-test outside a documented and approved investigation plan.
+  - Check all calculations and transcriptions, including weights, dilution factors, standard potency, units and any spreadsheet or data-system custom calculations.
+  - Review the chromatograms - peak identification, integration events and baselines consistent with the method and the standards, any manual integration and its justification - and review the audit trail for the run.
+  - Review system suitability, bracketing standards and the trend through the sequence for signs of drift or a single abnormal injection.
+  - Check the instrument records - logbook, qualification and calibration status, recent maintenance, and any errors or alarms during the run.
+  - Check the column identity (type, dimensions, serial number) and usage history, and the mobile phase preparation record (composition, pH, expiry).
+  - Check the reference standards and reagents - identity, lot, assigned potency used in the calculation, storage, expiry, weights, dilutions and the class of volumetric glassware.
+  - Check the sample preparation - sample identity and labels, weights, extraction or sonication time, dilutions, filtration and filter type, and that solutions were analyzed within their validated stability time.
+  - Discuss the analysis with the analyst to find any deviation, interruption or unusual observation that was not recorded.
+  - Where the SOP allows, perform only predefined and approved hypothesis tests (for example re-injection of the same solutions to test an instrument hypothesis) and document each test and its result.
+  - If a clear, documented laboratory error is found, invalidate the original result as the SOP describes, record the root cause and the corrective and preventive actions, and repeat the analysis as defined.
+  - If no assignable laboratory cause is found, escalate to a full-scale investigation with QA as the SOP requires; never average an OOS result with passing results to hide it.
+  - Document the investigation completely and at the time each step is done, and submit it for QA review and approval.
+acceptance:
+  - Typically, the record shows what was checked, by whom, when and with what result, so that a reviewer can reconstruct the investigation.
+  - Typically, the investigation either identifies an assignable laboratory root cause with corrective and preventive actions, or documents that none was found and escalates.
+notes:
+  - When system suitability fails, the run is not valid and its sample results are not used; the cause of the failure still needs to be investigated and documented.
+  - An OOS result from a valid run must be investigated before any retest; retesting and resampling follow the site SOP and the FDA OOS guidance.
+  - Trial or test injections of samples to see whether they pass are not acceptable; all injections and data belong in the official record.
+  - Under the FDA OOS guidance, the analyst is responsible for reporting the problem and preserving the evidence, and the supervisor for an objective and timely assessment of the laboratory work.
+related_symptoms: [sst-tailing-failure, sst-plate-count-failure, sst-resolution-failure, sst-rsd-failure, sst-sn-failure, high-response, low-response]
+references: [fda-oos, fda-data-integrity, mhra-data-integrity, pics-pi-041, usp-621]

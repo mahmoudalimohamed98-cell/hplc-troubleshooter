@@ -1,0 +1,157 @@
+id: retention-time-variable
+title: Retention times scattering from run to run
+category: retention
+sketch: rt-scatter
+summary: >-
+  Retention times jump back and forth between injections instead of staying constant or
+  drifting in one direction. The scatter usually comes from unstable solvent delivery,
+  poor re-equilibration between gradient runs or temperature swings, and it makes peak
+  identification, integration and relative retention unreliable.
+aliases:
+  - retention time variability
+  - RT scatter
+  - irregular retention times
+  - retention time not reproducible
+  - poor retention time precision
+  - retention time RSD high
+first_checks:
+  - Look at the pressure trace of several runs; an unstable or cycling pressure points to the pump.
+  - Check whether all peaks move together, or mainly the early peaks of a gradient run, which points to re-equilibration.
+  - Inspect the pump, purge valve, injector and column fittings for leaks or salt deposits.
+  - Confirm that the solvents are degassed, the degasser shows no error and the reservoirs are not running low.
+  - Check that the column oven is on and stable, and that the time between injections is the same throughout the sequence.
+triage:
+  - question: Does the pump pressure fluctuate more than usual?
+    answers:
+      - answer: Yes, the pressure is cycling or unstable
+        points_to: [air-in-pump, check-valve-failure, pump-seal-wear, leak]
+      - answer: No, the pressure is steady
+        points_to: [proportioning-valve, inadequate-equilibration, temperature-fluctuation]
+  - question: How is the mobile phase delivered?
+    answers:
+      - answer: Gradient, and mainly the early peaks vary
+        points_to: [inadequate-equilibration, proportioning-valve]
+      - answer: Isocratic, mixed online from two or more channels
+        points_to: [proportioning-valve, air-in-pump]
+      - answer: Isocratic, from a single premixed reservoir
+        points_to: [air-in-pump, check-valve-failure, leak, temperature-fluctuation]
+causes:
+  - id: air-in-pump
+    cause: Air bubbles in a pump head
+    likelihood: high
+    explanation: >-
+      Air that enters a pump chamber, from insufficiently degassed solvent, a failed
+      degasser, an empty reservoir or a loose inlet connection, is compressed on each
+      stroke instead of liquid being delivered. The flow becomes irregular, the pressure
+      fluctuates and retention times scatter from run to run.
+    checks:
+      - Compare the pressure ripple with the value recorded when the pump was working well.
+      - Check the degasser status, the reservoir levels and the inlet lines for visible bubbles.
+    fixes:
+      - Purge each channel through the purge valve until the pressure is stable, then re-equilibrate the column.
+      - Make sure every solvent inlet filter is fully submerged and every inlet connection is tight.
+    prevention:
+      - Keep reservoirs well filled, use the online degasser and allow cold solvents to reach room temperature before use.
+    procedures: [pump-purge-and-prime]
+  - id: check-valve-failure
+    cause: Sticking or dirty check valve
+    likelihood: high
+    explanation: >-
+      A check valve that sticks open or closes slowly, often because of particles, buffer
+      crystals or a valve that has dried out, lets solvent flow backwards on some pump
+      strokes. The delivered volume then varies from stroke to stroke, so the pressure
+      cycles and retention times scatter.
+    checks:
+      - Watch the pressure trace for a pattern that repeats with the pump strokes.
+      - Purge the pump; if the problem returns quickly, a check valve is the likely cause.
+    fixes:
+      - Flush the pump with water to remove buffer, then with an organic solvent such as isopropanol, and re-test.
+      - Clean or replace the check valve cartridge following the manufacturer's instructions.
+    prevention:
+      - Flush buffers out of the pump with water at the end of each working day.
+    procedures: [check-valve-service]
+  - id: inadequate-equilibration
+    cause: Insufficient or inconsistent re-equilibration between gradient runs
+    likelihood: high
+    explanation: >-
+      After each gradient the column must return to the starting composition. If the
+      re-equilibration time is too short, or the time between injections varies (for
+      example after a pause, a long autosampler wash or a change in injection cycle), each
+      run starts from a slightly different column state. Early-eluting peaks are affected
+      most.
+    checks:
+      - Compare the retention of the first injection after a pause with that of consecutive injections.
+      - Check that the post-run or re-equilibration time in the instrument method matches the approved method.
+    fixes:
+      - Use the re-equilibration time specified in the method and keep the injection cycle identical for every injection.
+      - Run a blank gradient before the system suitability injections so the first injections start from the same state as later ones.
+    prevention:
+      - Establish a re-equilibration time during method development that gives reproducible retention, and write it into the method.
+  - id: leak
+    cause: Leak between the pump and the column
+    likelihood: medium
+    explanation: >-
+      A leak at a fitting, the purge valve, the injection valve or a pump seal loses part
+      of the flow before it reaches the column. Because the leak rate changes with
+      pressure and with how the seal or fitting moves, the delivered flow and therefore
+      the retention times vary between runs.
+    checks:
+      - Inspect each connection from pump to column inlet with a lint-free tissue, and check leak trays and leak-sensor messages.
+      - Compare the operating pressure with the usual value for the method.
+    fixes:
+      - Re-make or replace the leaking fitting, or replace the worn rotor seal or pump seal.
+    procedures: [fittings-and-tubing]
+  - id: pump-seal-wear
+    cause: Worn pump piston seals
+    likelihood: medium
+    explanation: >-
+      Worn piston seals let solvent slip past the piston irregularly, so the delivered
+      flow varies from stroke to stroke and from run to run. Liquid or buffer crystals at
+      the seal-wash outlet or behind the pump head are common signs.
+    checks:
+      - Check the seal-wash outlet and the area behind the pump head for liquid or crystals.
+      - Measure the flow rate volumetrically and compare it with the set flow.
+    fixes:
+      - Replace the piston seals, inspect the pistons, and verify the flow rate before returning the pump to use.
+    prevention:
+      - Use seal wash with buffered mobile phases and replace seals on a preventive maintenance schedule.
+    procedures: [flow-rate-verification]
+  - id: proportioning-valve
+    cause: Inaccurate or inconsistent solvent proportioning
+    likelihood: medium
+    explanation: >-
+      Low-pressure mixing pumps meter each solvent through a proportioning valve in short
+      pulses. A sticking valve, a partly blocked solvent inlet filter on one channel or a
+      very small percentage of one channel gives a composition that changes from run to
+      run. In reversed-phase a change of only a fraction of a percent of organic solvent
+      shifts the retention of strongly retained peaks noticeably.
+    checks:
+      - As a diagnostic run, deliver a premixed mobile phase from a single channel; if retention becomes stable, the proportioning is at fault.
+      - Inspect the solvent inlet filter of each channel for discoloration or partial blockage.
+    fixes:
+      - Clean or replace blocked solvent inlet filters and purge every channel.
+      - Have the proportioning valve tested and, if necessary, replaced by a qualified service engineer.
+    gmp_note: >-
+      Switching between premixed and online-mixed mobile phase can change retention
+      slightly; use the diagnostic run only for troubleshooting and analyze samples as
+      the method is written.
+  - id: temperature-fluctuation
+    cause: Column temperature fluctuating
+    likelihood: medium
+    explanation: >-
+      Without stable temperature control, retention follows changes in room temperature,
+      such as air-conditioning cycles, that can be fast enough to change retention from
+      one run to the next. Mobile phase entering a heated column without pre-heating can
+      also make the column temperature less stable at high flow rates.
+    checks:
+      - Confirm that the oven is on, closed, at the setpoint and showing a stable actual temperature.
+      - Compare the pattern of retention times with the air-conditioning cycle or the laboratory temperature record.
+    fixes:
+      - Use a column oven at the method temperature, with the pre-heater or heat exchanger the method or system design requires.
+    prevention:
+      - Keep the instrument away from air-conditioning outlets and direct sunlight.
+gmp_notes:
+  - Retention time scatter that moves a peak outside its identification window or fails a system suitability limit invalidates the affected run; investigate according to the SOP rather than widening the windows afterwards.
+  - After pump repairs such as seal or check-valve replacement, perform the post-maintenance checks required by your qualification program, for example flow-rate verification, before returning the instrument to GMP use.
+related: [retention-time-drift, retention-time-shift, pressure-fluctuation, poor-area-precision]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc, usp-1058]

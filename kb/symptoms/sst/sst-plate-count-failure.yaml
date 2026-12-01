@@ -1,0 +1,144 @@
+id: sst-plate-count-failure
+title: "SST failure: plate count"
+category: sst
+sketch: broad
+summary: >-
+  The plate number (column efficiency) of the system suitability peak is below the
+  limit in the monograph or validated method, so the run cannot be used for reporting.
+  A low plate count usually means broader peaks, caused by a worn or damaged column,
+  extra-column dispersion or wrong conditions, or a calculation that does not match the
+  method.
+aliases:
+  - low plate count
+  - theoretical plates failure
+  - column efficiency failure
+  - N below limit
+first_checks:
+  - Stop the sequence, do not report results for samples in the run, and record the failure as the site SOP requires.
+  - Confirm that the correct solution and peak were evaluated and that the peak start and end points follow the method's processing parameters.
+  - Check that the data system uses the plate-number equation the method prescribes, normally based on the width at half height, rather than a tangent, sigma or moment method.
+  - Compare peak width, retention time and backpressure with the last passing run on the same column.
+  - Confirm flow rate, column temperature, injection volume, column type and column dimensions against the method.
+triage:
+  - question: Are all peaks broader than usual, or mainly the early ones?
+    answers:
+      - answer: All peaks are broader
+        points_to: [column-degradation, column-void, method-parameter-error]
+      - answer: Mainly the early peaks
+        points_to: [extra-column-volume, sample-solvent-too-strong]
+      - answer: Peak widths look normal and only the reported value is low
+        points_to: [calculation-method, detector-settings]
+  - question: Did the plate count fall suddenly or gradually?
+    answers:
+      - answer: Suddenly, after maintenance, a pressure event, a new column or a method edit
+        points_to: [column-void, extra-column-volume, method-parameter-error, calculation-method, detector-settings]
+      - answer: Gradually over the life of the column
+        points_to: [column-degradation]
+causes:
+  - id: column-degradation
+    cause: Column aging or contamination
+    likelihood: high
+    explanation: >-
+      Over its life a column loses efficiency as the packed bed settles, the bonded
+      phase wears and contaminants build up at the inlet. Peaks broaden gradually and the
+      plate number falls in step, often together with rising backpressure and a higher
+      symmetry factor.
+    checks:
+      - Plot the plate number for this column from the column log; a steady fall points to an aging column.
+      - Run the system suitability solution on a new or known-good column of the specified type.
+    fixes:
+      - Clean the column following the manufacturer's instructions and repeat the test.
+      - Replace the column with a new one of the specified type if the plate number does not recover.
+    prevention:
+      - Use guard columns, filter samples and record plate number per run so that column replacement can be planned.
+    procedures: [column-cleaning-and-storage, systematic-approach]
+  - id: column-void
+    cause: Void or settled bed at the column inlet
+    likelihood: medium
+    explanation: >-
+      A pressure shock, a dropped column or use outside the column's pH or temperature
+      limits can leave a gap at the top of the bed. The plate number drops suddenly, and
+      peaks often tail, split or show shoulders as well.
+    checks:
+      - Look for a sudden drop after a pressure surge, a dropped column or use outside the column limits.
+      - Install a new column of the same type; if efficiency recovers, the original column is damaged.
+    fixes:
+      - Replace the column; reversing a voided column rarely gives a lasting repair.
+  - id: extra-column-volume
+    cause: Extra-column volume from tubing, fittings or flow cell
+    likelihood: medium
+    explanation: >-
+      Volume outside the column, such as a gap in a badly made fitting, longer or wider
+      connection tubing, or a larger flow cell, broadens every peak by a fixed amount.
+      Early, narrow peaks lose the most efficiency, and small-bore columns are far more
+      sensitive than 4.6 mm columns.
+    checks:
+      - Check the instrument log for recent work on tubing, fittings, the column oven or the detector flow cell.
+      - Compare early and late peaks; a much larger loss for early peaks points to extra-column volume.
+    fixes:
+      - Re-make fittings so the tubing seats fully in each port, and restore the specified tubing and flow cell.
+    procedures: [fittings-and-tubing]
+  - id: calculation-method
+    cause: Data system calculates the plate number differently from the method
+    likelihood: medium
+    explanation: >-
+      USP <621> and Ph. Eur. 2.2.46 calculate the plate number from the retention time
+      and the peak width at half height. Data systems also offer tangent, sigma-based and
+      statistical-moment methods; for the same peak these give different results, and
+      the difference grows as the peak tails. A copied processing method, a changed
+      default or a software update can switch the method unnoticed.
+    checks:
+      - Confirm in the processing method which plate-number equation is applied and to which peak.
+      - Recalculate the plate number from the retention time and half-height width with the calculators and compare with the reported value.
+    fixes:
+      - Correct the processing method through change control, then reprocess the run with the reason documented.
+    gmp_note: >-
+      Reprocessing to correct a demonstrably wrong calculation must be justified,
+      documented, reviewed and visible in the audit trail; reprocessing only to obtain a
+      passing value is not acceptable.
+    procedures: [lab-investigation-checklist]
+  - id: sample-solvent-too-strong
+    cause: Diluent stronger than the mobile phase or injection volume too large
+    likelihood: medium
+    explanation: >-
+      A diluent with more organic solvent than the mobile phase, or a larger injection
+      volume than specified, spreads the analyte band at the column inlet before
+      separation starts. Early peaks broaden or distort most, and the plate number of the
+      system suitability peak falls.
+    checks:
+      - Confirm the diluent composition and the injection volume against the method.
+      - Inject the solution diluted in mobile phase or at a smaller volume; a sharper peak confirms the effect.
+    fixes:
+      - Prepare the solution in the specified diluent and inject the specified volume.
+  - id: method-parameter-error
+    cause: Flow rate, temperature or column dimensions differ from the method
+    likelihood: low
+    explanation: >-
+      The plate number depends strongly on column length and particle size and, to a
+      lesser extent, on flow rate and temperature. A shorter column, larger particles, a
+      flow rate far from the specified one, or a lower temperature that raises viscosity
+      all lower efficiency. Typing errors in the instrument method and a wrong column
+      taken from the cabinet are common sources.
+    checks:
+      - Compare every parameter in the instrument method with the written method, and read the column label and serial number.
+    fixes:
+      - Restore the specified conditions and column, equilibrate and repeat the test.
+  - id: detector-settings
+    cause: Detector response time too slow or data rate too low
+    likelihood: low
+    explanation: >-
+      A long detector response time (time constant) or a low data rate smears narrow
+      peaks and lowers the measured plate number even though the column is fine. This
+      often appears after a method is moved to another instrument or after detector
+      settings are edited.
+    checks:
+      - Compare the response time and data rate in the instrument method with the written method.
+      - Count the data points across the system suitability peak; aim for at least about 20 points across the peak.
+    fixes:
+      - Set the response time and data rate specified in the method, then repeat the test.
+gmp_notes:
+  - Results from a run that fails system suitability are not reported; document the failure and the investigation as the site SOP requires.
+  - If the plate count fails only because the processing method uses the wrong equation, correct it under change control and reprocess with a documented justification visible in the audit trail.
+  - The plate-number limit comes from the monograph or validated method; the calculation is in the project calculators.
+related: [broad-peaks, peak-tailing, split-peaks, sst-tailing-failure, sst-resolution-failure]
+references: [usp-621, ph-eur-2-2-46, fda-data-integrity, snyder-kirkland-dolan-2010]

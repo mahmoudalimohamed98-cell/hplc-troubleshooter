@@ -1,0 +1,160 @@
+id: no-peaks
+title: No peaks detected
+category: response
+sketch: no-peaks
+summary: >-
+  The chromatogram shows a flat baseline, or only the solvent front, where peaks are
+  expected. The cause can lie anywhere from the vial to the data system, so check the
+  simple things first: was anything injected, did mobile phase flow, and was the
+  detector on and recording the right signal?
+aliases:
+  - missing peaks
+  - flat chromatogram
+  - nothing detected
+  - blank chromatogram
+  - empty chromatogram
+  - peak not found
+first_checks:
+  - Check that the pump runs at the method flow rate with normal pressure and that mobile phase drips from the detector outlet.
+  - Check that the detector lamp is on and the detector shows no error message.
+  - Confirm the vial position, that the vial contains enough solution, and that the injector log shows no error.
+  - Inject a freshly prepared reference standard; if it gives peaks, look at the sample preparation.
+  - Check that the data system records the correct detector signal and wavelength channel.
+triage:
+  - question: Is there any baseline disturbance (solvent front or injection dip) near the void time?
+    answers:
+      - answer: No, the baseline is completely flat
+        points_to: [injection-failure, detector-off-or-failed, no-flow, data-acquisition]
+      - answer: Yes, the injection disturbance is visible but there are no analyte peaks
+        points_to: [sample-preparation-error, wrong-wavelength, analyte-not-eluting, no-chromophore]
+  - question: Does a freshly prepared reference standard give peaks?
+    answers:
+      - answer: Yes, the standard is normal; only the sample shows nothing
+        points_to: [sample-preparation-error]
+      - answer: No, the standard shows no peaks either
+        points_to: [injection-failure, detector-off-or-failed, wrong-wavelength, no-flow, data-acquisition, analyte-not-eluting]
+causes:
+  - id: injection-failure
+    cause: Nothing injected (empty or wrong vial, needle not reaching the liquid, blocked needle, air drawn)
+    likelihood: high
+    explanation: >-
+      The autosampler may sample from the wrong or an empty position, the needle may not
+      reach the liquid in a low-volume vial or insert, a blocked needle or sample line can
+      stop sample uptake, and the metering device may draw air. Some autosamplers log an
+      error in these cases; others continue without any warning.
+    checks:
+      - Compare the vial positions in the sequence with the tray, and check the fill level of each vial.
+      - Check the autosampler log for errors, and confirm that the liquid level in a vial drops after several injections.
+      - Check the needle height setting when vial inserts or low-volume vials are used.
+    fixes:
+      - Correct the vial positions, fill vials to a suitable level, and set the needle height for the vial type in use.
+      - Clean or replace a blocked needle, needle seat or sample loop, and purge the metering device.
+    procedures: [injector-precision-and-carryover-test]
+  - id: detector-off-or-failed
+    cause: Detector lamp off, failed or not ready
+    likelihood: high
+    explanation: >-
+      If the lamp is off, for example switched off by a timer or at the end of the
+      previous sequence, has failed to ignite, or the detector is in an error state, the
+      signal stays flat. Some data systems still record a baseline from a detector whose
+      lamp is not lit.
+    checks:
+      - Check the lamp status, lamp hours and error log on the detector or in the data system.
+      - Run the detector's intensity or self test.
+    fixes:
+      - Switch on the lamp and allow the warm-up time required by the SOP or the manufacturer before injecting.
+      - Replace a failed lamp, letting the housing cool first and never looking directly at a lit lamp, then perform the checks your SOP requires after lamp replacement.
+    procedures: [detector-performance-checks]
+  - id: wrong-wavelength
+    cause: Wrong detection wavelength, reference wavelength or signal channel
+    likelihood: medium
+    explanation: >-
+      If the method uses a wavelength where the analyte barely absorbs, because of a
+      typing error, an old method version or a diode-array signal set to the wrong
+      channel, peaks may be tiny or invisible even though the injection worked. A
+      diode-array reference wavelength set where the analyte absorbs can also cancel most
+      of the signal.
+    checks:
+      - Compare the wavelength, bandwidth and reference wavelength stored with the raw data with the approved method.
+      - With a diode-array detector, inspect the stored spectra or extract the chromatogram at another wavelength to see whether the analyte is present.
+    fixes:
+      - Correct the detector settings in the method and repeat the run.
+    gmp_note: >-
+      Extracting a different wavelength from stored spectra is a diagnostic step only;
+      reportable results must use the detection settings of the approved method.
+  - id: no-flow
+    cause: No mobile phase flow
+    likelihood: medium
+    explanation: >-
+      If the pump has stopped, for example after an over-pressure or leak shutdown, an
+      empty reservoir or an air lock, or a valve is in the wrong position, the sample never
+      reaches the detector. The pressure reading is usually zero or far below normal.
+    checks:
+      - Check the pump status, the pressure reading and whether mobile phase drips from the detector outlet.
+      - Check the reservoir levels and the pump log for shutdown messages.
+    fixes:
+      - Refill the reservoirs, purge the pump, clear the cause of any shutdown and re-equilibrate before re-injecting.
+    procedures: [pump-purge-and-prime]
+  - id: sample-preparation-error
+    cause: Sample prepared incorrectly or analyte degraded
+    likelihood: medium
+    explanation: >-
+      The wrong solution placed in the vial, a missed weighing or dilution step, a sample
+      that did not dissolve or extract, or an analyte that degraded in solution can all
+      give no peak at the expected time while the standard injection is normal.
+    checks:
+      - Review the preparation record and calculations against the method.
+      - Inspect the sample solution for undissolved material or haze, and check how long it has been kept and under what conditions.
+    fixes:
+      - Prepare the sample again exactly as written, once the laboratory investigation allows a re-preparation.
+    gmp_note: >-
+      A missing peak in a sample with a normal standard must be investigated before any
+      re-preparation; keep all solutions until the investigation is complete.
+  - id: data-acquisition
+    cause: Data system not recording the detector signal
+    likelihood: low
+    explanation: >-
+      A disconnected or misconfigured detector, an analog cable connected to the wrong
+      input, the wrong signal selected in the acquisition method, or a detector missing
+      from the instrument configuration means that the data system stores a flat line
+      even though the detector sees peaks.
+    checks:
+      - Compare the detector's own real-time signal or display with the signal recorded by the data system.
+      - Check the instrument configuration and the signal selected in the acquisition method.
+    fixes:
+      - Correct the configuration or cabling, then repeat the run.
+    gmp_note: >-
+      Changes to the data-system configuration of a qualified instrument should go
+      through the site's change control for computerized systems.
+  - id: analyte-not-eluting
+    cause: Analyte not eluting within the run time, or eluting in the void
+    likelihood: low
+    explanation: >-
+      With a mobile phase that is far too weak, the analyte stays on the column and may
+      appear in a later run as a ghost peak. With one far too strong, or the wrong column,
+      it may elute unresolved in the solvent front.
+    checks:
+      - Check whether the solvent front is unusually large, and whether peaks appear when the run is extended or a strong-solvent wash is run.
+      - Compare the mobile phase and column with the method.
+    fixes:
+      - Correct the mobile phase or column, and clean the column if strongly retained material has accumulated.
+    procedures: [column-cleaning-and-storage]
+  - id: no-chromophore
+    cause: Analyte has no usable UV absorbance under the chosen conditions
+    likelihood: low
+    explanation: >-
+      Compounds without a suitable chromophore, such as sugars and many aliphatic
+      compounds, give little or no UV response unless they are detected at low
+      wavelength, derivatized or measured with another detector (refractive index,
+      evaporative light scattering, charged aerosol or mass spectrometry). This usually
+      appears during method development or when a method written for another detector is
+      run on a UV system.
+    checks:
+      - Check which detector the method specifies and look up the UV spectrum of the analyte.
+    fixes:
+      - Use the detector and detection conditions specified in the method.
+gmp_notes:
+  - Treat a missing peak in a sample, when the standards are normal, as a potential out-of-specification result; notify the supervisor and keep all solutions until the laboratory investigation is complete.
+  - Record instrument errors and their resolution in the instrument logbook.
+related: [low-response, pump-not-priming, lamp-energy-low, late-eluting-peaks, low-pressure]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, fda-oos, dong-2019]

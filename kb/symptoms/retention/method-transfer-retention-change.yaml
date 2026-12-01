@@ -1,0 +1,142 @@
+id: method-transfer-retention-change
+title: Gradient method behaves differently on another instrument
+category: retention
+sketch: rt-shift
+summary: >-
+  A gradient method that works on one HPLC gives different retention times, resolution or
+  even elution order when it is run on another instrument, model or laboratory. The most
+  common reason is a different dwell (gradient delay) volume, but solvent mixing, column
+  temperature control, extra-column volume and detector settings also differ between
+  systems.
+aliases:
+  - method transfer problem
+  - dwell volume difference
+  - gradient delay volume
+  - different results on another HPLC
+  - HPLC to UHPLC transfer
+  - instrument-to-instrument differences
+first_checks:
+  - Compare the dwell volumes of the two instruments, and measure them if they are not known.
+  - Check whether peaks near the start of the gradient are affected more than late peaks; that pattern points to the dwell volume.
+  - Run the same column and the same mobile phase batch on both instruments to separate instrument effects from column or mobile phase effects.
+  - Compare the column oven design, pre-heating, connection tubing and flow-cell volume of the two systems.
+  - Compare every method parameter stored with the raw data, including detector data rate, response time, bandwidth and reference wavelength.
+triage:
+  - question: Which peaks are affected most?
+    answers:
+      - answer: Peaks near the start of the gradient shift and their resolution changes; late peaks change less
+        points_to: [dwell-volume-difference, gradient-mixing]
+      - answer: Peaks are broader or tail more on the new system, especially early ones
+        points_to: [extra-column-volume, detector-settings]
+      - answer: Selectivity changes for particular pairs, independent of where they elute
+        points_to: [column-temperature-control, gradient-mixing]
+      - answer: Early peaks are distorted or split only on the new system
+        points_to: [injection-differences, extra-column-volume]
+  - question: What kind of transfer is it?
+    answers:
+      - answer: From HPLC to UHPLC, or to a system with much smaller internal volumes
+        points_to: [dwell-volume-difference, extra-column-volume, detector-settings]
+      - answer: Between two HPLC models or brands
+        points_to: [dwell-volume-difference, gradient-mixing, column-temperature-control]
+      - answer: From a low-pressure mixing (quaternary) pump to a high-pressure mixing (binary) pump, or the reverse
+        points_to: [dwell-volume-difference, gradient-mixing]
+causes:
+  - id: dwell-volume-difference
+    cause: Different dwell (gradient delay) volume
+    likelihood: high
+    explanation: >-
+      The dwell volume is the volume between the point where the solvents are mixed and
+      the column inlet. On a system with a larger dwell volume the gradient reaches the
+      column later, so each run starts with a longer, unplanned isocratic hold at the
+      initial composition; on a smaller one the gradient arrives earlier. Peaks eluting
+      near the start of the gradient move most and their resolution can change. Dwell
+      volumes differ several-fold between instrument designs.
+    checks:
+      - Measure the dwell volume of both systems and calculate the expected time difference as the dwell-volume difference divided by the flow rate.
+      - Compare that calculated time difference with the observed shift of the gradient-eluted peaks.
+    fixes:
+      - Where the method or the allowed adjustments of USP <621> permit it, compensate for the difference, for example by adjusting the initial isocratic hold or using an instrument feature that offsets the gradient start.
+      - Otherwise, choose a receiving instrument whose dwell volume is close to the one used during validation.
+    prevention:
+      - State the dwell volume of the instrument used for validation in the method, and record each instrument's dwell volume in its qualification file.
+    procedures: [dwell-volume-measurement]
+    gmp_note: >-
+      Compensating for dwell volume beyond what the method or USP <621> allows is a method
+      change and needs change control.
+  - id: gradient-mixing
+    cause: Different gradient formation and mixing (pump design, mixer volume)
+    likelihood: medium
+    explanation: >-
+      Low-pressure mixing (quaternary) pumps proportion the solvents before the pump,
+      while high-pressure mixing (binary) pumps combine the output of two pumps; mixer
+      volumes also differ. These designs form the gradient with different accuracy and
+      smoothness, especially at very low or very high percentages of one solvent and with
+      additives such as trifluoroacetic acid, which can change retention and add baseline
+      noise.
+    checks:
+      - Compare the pump type and installed mixer on both instruments.
+      - Run the step-gradient test used for dwell-volume measurement on both systems and compare the shape and height of the steps.
+    fixes:
+      - Install the mixer specified in the method or used during validation.
+      - Where differences remain, evaluate them in the transfer protocol before routine use.
+    procedures: [dwell-volume-measurement]
+  - id: column-temperature-control
+    cause: Different column thermostatting (still air, forced air, block heater, pre-heating)
+    likelihood: medium
+    explanation: >-
+      Column ovens differ in how they heat the column and the incoming mobile phase.
+      Still-air ovens, forced-air ovens and block heaters, with or without an eluent
+      pre-heater, give different actual temperatures inside the column at the same
+      setpoint, especially at high flow rates or far from room temperature. Because the
+      retention and selectivity of ionizable compounds depend on temperature, critical
+      pairs can move.
+    checks:
+      - Compare the oven designs and whether a pre-heater or heat exchanger is used on each instrument.
+      - Verify the actual oven temperature of the receiving instrument with a calibrated probe.
+    fixes:
+      - Use the same pre-heating arrangement as during validation, and keep any temperature change within the allowed adjustments.
+  - id: extra-column-volume
+    cause: Different extra-column volume (tubing, fittings, flow cell)
+    likelihood: medium
+    explanation: >-
+      Connection tubing, fittings, the injector and the detector flow cell broaden peaks
+      outside the column. Moving a method to a system with larger internal volumes, or
+      running a small column on an older system, lowers efficiency and resolution, mainly
+      for early and narrow peaks.
+    checks:
+      - Compare the internal diameter and length of the connection tubing and the flow-cell volume on both systems.
+      - Compare the plate count of an early peak obtained on both instruments with the same column.
+    fixes:
+      - Use connection tubing and a flow cell suited to the column dimensions, and re-make fittings so the tubing bottoms out in each port.
+    procedures: [fittings-and-tubing]
+  - id: detector-settings
+    cause: Different detector settings or flow cell
+    likelihood: medium
+    explanation: >-
+      Data rate, response time, bandwidth, slit width, reference wavelength and flow-cell
+      path length often have different defaults on different instruments. They change
+      peak height, noise, apparent efficiency and sometimes the area of small or partly
+      resolved peaks.
+    checks:
+      - Compare every detector parameter stored with the raw data on both instruments.
+    fixes:
+      - Set the detector parameters specified in the method; where the method is silent, use the settings applied during validation and document them.
+  - id: injection-differences
+    cause: Different injector design, loop size or injection behavior
+    likelihood: low
+    explanation: >-
+      Autosamplers differ in loop size, injection mode and needle design. Flow-through
+      needle designs place the sample path in the gradient flow, which adds to the dwell
+      volume. With strong sample solvents or large injection volumes, early peaks can
+      distort on one system and not on another.
+    checks:
+      - Compare the injection mode, loop volume and needle-wash settings of the two autosamplers.
+      - As a diagnostic only, inject a smaller volume and check whether early peak shape recovers.
+    fixes:
+      - Use the injection settings applied during validation, and keep the sample solvent and volume as specified in the method.
+gmp_notes:
+  - Transfer methods between instruments or laboratories according to a documented protocol with predefined acceptance criteria (see USP <1224>).
+  - Adjustments made to run the method on the new instrument must stay within the allowed adjustments of USP <621>; anything beyond them is a method change that needs change control and verification or validation.
+  - Record instrument-specific settings (dwell volume, mixer, oven type, tubing) used for the transfer so the conditions can be reproduced.
+related: [retention-time-shift, loss-of-resolution, selectivity-change, broad-peaks, gradient-baseline-drift]
+references: [usp-621, usp-1224, snyder-kirkland-dolan-2010, dolan-lcgc, dong-2019]

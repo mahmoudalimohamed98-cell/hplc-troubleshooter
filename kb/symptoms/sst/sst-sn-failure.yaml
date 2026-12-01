@@ -1,0 +1,155 @@
+id: sst-sn-failure
+title: "SST failure: signal-to-noise (sensitivity)"
+category: sst
+sketch: noise-irregular
+summary: >-
+  The signal-to-noise ratio of the peak in the sensitivity or reporting-threshold
+  solution is below the limit in the monograph or validated method, so results near that
+  level cannot be relied on. Either the peak is too small, the noise is too high, or the
+  ratio is not measured the way the method prescribes.
+aliases:
+  - S/N failure
+  - sensitivity solution fails
+  - signal to noise too low
+  - LOQ solution not detected
+  - reporting threshold check fails
+first_checks:
+  - Stop the sequence, do not report results from the run, and record the failure as the site SOP requires.
+  - Confirm that the sensitivity solution was prepared at the correct dilution, is within its validated stability period, and that the right peak is evaluated.
+  - Check how the data system measures noise against the method, including which blank or region is used, the width and position of the noise window, and the noise definition.
+  - Compare the blank baseline and the peak with the last passing run to decide whether the noise rose or the peak became smaller.
+  - Confirm wavelength, bandwidth, reference wavelength, response time and data rate against the method.
+triage:
+  - question: Compared with the last passing run, is the noise higher or the peak smaller?
+    answers:
+      - answer: Noise is higher and the peak height is similar
+        points_to: [lamp-aging, flow-cell-contamination, air-in-flow-cell, contaminated-mobile-phase, detector-settings]
+      - answer: The peak is smaller or broader and the noise is similar
+        points_to: [sst-solution-error, column-degradation, detector-settings]
+      - answer: Both look like a passing run and only the ratio differs
+        points_to: [noise-measurement]
+  - question: What does the baseline of the blank look like in the noise window?
+    answers:
+      - answer: Random, fuzzy noise
+        points_to: [lamp-aging, flow-cell-contamination, contaminated-mobile-phase]
+      - answer: Sharp spikes
+        points_to: [air-in-flow-cell]
+      - answer: Drift or small peaks inside the noise window
+        points_to: [noise-measurement, contaminated-mobile-phase]
+causes:
+  - id: sst-solution-error
+    cause: Sensitivity solution diluted, stored or prepared incorrectly
+    likelihood: high
+    explanation: >-
+      Sensitivity solutions are very dilute, so small dilution errors, adsorption onto
+      glass or filters, degradation and evaporation change the peak noticeably. The peak
+      is smaller than in earlier runs even though the baseline noise is unchanged.
+      Problems are more likely when the solution is made by several serial dilutions.
+    checks:
+      - Compare the peak height and area with previous passing runs at the same level.
+      - Review the dilution scheme, glassware, filters and the age of the solution against its validated stability.
+    fixes:
+      - Prepare a fresh sensitivity solution exactly as written and inject it promptly.
+  - id: lamp-aging
+    cause: Aging UV lamp with low light energy
+    likelihood: high
+    explanation: >-
+      As a deuterium lamp ages its light output falls, especially at short UV
+      wavelengths, and the baseline noise rises. The signal-to-noise ratio declines
+      gradually over the lamp's life and fails first at the lowest concentrations. Lamp
+      hours are only a guide; the detector intensity test shows the actual light output.
+    checks:
+      - Check the lamp operating hours and run the detector intensity test, comparing the result with earlier tests.
+    fixes:
+      - Replace the lamp, allow it to warm up and stabilize, and run the detector checks required after a lamp change.
+    procedures: [detector-performance-checks]
+  - id: noise-measurement
+    cause: Noise measured in the wrong region, from the wrong blank or by another definition
+    likelihood: medium
+    explanation: >-
+      USP <621> and Ph. Eur. 2.2.46 calculate the signal-to-noise ratio as 2H/h, where H
+      is the peak height and h is the peak-to-peak noise of a blank injection measured
+      over a defined window around the retention time of the peak. A different blank, a
+      region with drift or small peaks, a different window or a root-mean-square noise
+      definition all give a different ratio.
+    checks:
+      - Check in the processing method which injection supplies the noise, where the noise window lies and how wide it is.
+      - Recalculate S/N from the peak height and the peak-to-peak noise of the blank with the calculators and compare with the reported value.
+    fixes:
+      - Correct the noise settings under change control so that they match the method, then reprocess with the reason documented.
+    procedures: [lab-investigation-checklist]
+  - id: flow-cell-contamination
+    cause: Dirty or contaminated flow cell windows
+    likelihood: medium
+    explanation: >-
+      Films deposited from samples, buffers or mobile phase additives absorb or scatter
+      light, so less light reaches the detector and noise increases. The effect looks
+      like an aging lamp but does not improve with a new lamp. Proteins, surfactants and
+      buffer salts left to dry in the cell are common sources.
+    checks:
+      - Run the intensity test with the flow cell filled with clean water and compare with earlier results.
+    fixes:
+      - Flush the flow cell with water and then a suitable organic solvent; clean or replace it as the manufacturer describes if the noise stays high.
+    procedures: [detector-performance-checks]
+  - id: air-in-flow-cell
+    cause: Air bubbles in the flow cell
+    likelihood: medium
+    explanation: >-
+      Gas coming out of solution in the flow cell, often after poor degassing or when the
+      pressure at the cell outlet is very low, produces spikes and irregular noise that
+      can fall inside the noise window. Methanol and water release dissolved gas when
+      they mix, which makes thorough degassing especially important.
+    checks:
+      - Look for sharp spikes in the blank, and check the degasser and the detector outlet tubing.
+    fixes:
+      - Degas the mobile phase and flush the cell at a higher flow rate; if the manufacturer recommends it, fit a back-pressure restrictor to the detector outlet within the cell's pressure rating.
+    procedures: [detector-performance-checks]
+  - id: contaminated-mobile-phase
+    cause: Mobile phase with a high UV background or impurities
+    likelihood: medium
+    explanation: >-
+      Low-grade solvents, old or contaminated additives such as trifluoroacetic acid, and
+      buffers that absorb at the detection wavelength raise the background absorbance.
+      Less light reaches the detector and noise increases, particularly at short
+      wavelengths. Aqueous buffers kept too long can grow bacteria, which has a similar
+      effect and can add peaks.
+    checks:
+      - Compare the background absorbance or reference energy reported by the detector with earlier runs of the same method.
+      - Prepare the mobile phase from fresh reagents of the specified grade and compare the noise.
+    fixes:
+      - Use fresh solvents, water and additives of the grade the method specifies, and replace aged mobile phase.
+    procedures: [mobile-phase-preparation]
+  - id: detector-settings
+    cause: Detector settings different from the method
+    likelihood: medium
+    explanation: >-
+      Wavelength, bandwidth, slit, reference wavelength, response time and data rate all
+      affect signal and noise. A wrong wavelength lowers the signal, a reference
+      wavelength at which the analyte absorbs reduces the peak, and a short response time
+      or high data rate increases the measured noise.
+    checks:
+      - Compare every detector parameter in the instrument method with the written method.
+    fixes:
+      - Restore the specified detector settings and repeat the test.
+    gmp_note: >-
+      The detection wavelength is not an allowed adjustment; changing it, or other
+      detector settings fixed in the validated method, is a method change.
+  - id: column-degradation
+    cause: Broader peak from column wear, with the same area but lower height
+    likelihood: medium
+    explanation: >-
+      The signal-to-noise ratio uses peak height. When a worn column broadens the peak,
+      the area stays about the same but the height falls, so S/N drops even though the
+      detector is working normally. Plate number and symmetry usually show the same
+      trend.
+    checks:
+      - Compare the width and plate number of the sensitivity peak with earlier passing runs.
+    fixes:
+      - Clean or replace the column, then repeat the test.
+    procedures: [column-cleaning-and-storage]
+gmp_notes:
+  - Results from a run that fails system suitability are not reported; document the failure and the investigation as the site SOP requires.
+  - The blank, noise region and calculation settings are part of the validated processing method; changing them needs justification, documentation and review in the audit trail.
+  - The S/N limit comes from the monograph or validated method; the S/N equation is in the project calculators.
+related: [baseline-noise-irregular, baseline-noise-regular, baseline-spikes, lamp-energy-low, low-response, sst-rsd-failure]
+references: [usp-621, ph-eur-2-2-46, ich-q2-r2, fda-data-integrity]

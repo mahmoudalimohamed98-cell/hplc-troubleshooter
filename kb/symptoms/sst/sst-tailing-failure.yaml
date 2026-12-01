@@ -1,0 +1,163 @@
+id: sst-tailing-failure
+title: "SST failure: tailing (symmetry) factor"
+category: sst
+sketch: tailing
+summary: >-
+  The symmetry (tailing) factor of the system suitability peak is outside the limit
+  given in the monograph or validated method, so results from the run cannot be
+  reported. The cause can be the peak itself (tailing or fronting), the column or
+  system, or the way the data system calculates the value.
+aliases:
+  - tailing factor failure
+  - symmetry factor out of limit
+  - USP tailing failed
+  - asymmetry fails system suitability
+first_checks:
+  - Stop the sequence, do not report results for samples in the run, and record the failure as the site SOP requires.
+  - Confirm that the correct solution and peak were evaluated and that the peak is integrated with the method's processing parameters.
+  - Check that the data system reports the parameter the method prescribes, the symmetry (tailing) factor at 5% of peak height, and not an asymmetry value at 10% height.
+  - Overlay the chromatogram with the last passing run on the same column and note whether the peak tails or fronts and whether other peaks changed too.
+  - Confirm that the installed column is the specified type and serial number, and review its log for injections, pressure and earlier symmetry values.
+triage:
+  - question: Is the symmetry factor above the upper limit or below the lower limit?
+    answers:
+      - answer: Above the upper limit, so the peak tails
+        points_to: [column-degradation, mobile-phase-ph, blocked-inlet-frit, column-void, extra-column-volume, mass-overload]
+      - answer: Below the lower limit, so the peak fronts
+        points_to: [sample-solvent-too-strong, column-void]
+  - question: Did the value change suddenly or drift over the column's life?
+    answers:
+      - answer: Suddenly, after maintenance, a new column, a new mobile phase batch or a software change
+        points_to: [mobile-phase-ph, extra-column-volume, column-void, calculation-method]
+      - answer: Gradually, with an upward trend in the column log
+        points_to: [column-degradation, blocked-inlet-frit]
+  - question: Does a manual calculation from the peak widths agree with the data system?
+    answers:
+      - answer: No, the values differ
+        points_to: [calculation-method]
+      - answer: Yes, the peak really is out of shape
+        points_to: [column-degradation, mobile-phase-ph, blocked-inlet-frit, column-void]
+causes:
+  - id: column-degradation
+    cause: Column aging, contamination or loss of end-capping
+    likelihood: high
+    explanation: >-
+      With use, the bonded phase and end-capping slowly wear away and strongly retained
+      sample components collect at the column inlet. Both create active sites that hold
+      back part of the analyte, so the symmetry factor rises gradually over the column's
+      life. Basic and metal-chelating compounds are affected first.
+    checks:
+      - Plot the symmetry factor from earlier runs in the column log; a steady upward trend points to an aging column.
+      - Run the system suitability solution on a new or known-good column of the specified type.
+    fixes:
+      - Clean the column following the manufacturer's instructions and repeat the system suitability test.
+      - Replace the column with a new one of the specified type if the symmetry factor does not recover.
+    prevention:
+      - Trend system suitability results for each column so that replacement can be planned before failures occur.
+    procedures: [column-cleaning-and-storage, systematic-approach]
+  - id: mobile-phase-ph
+    cause: Mobile phase pH or buffer concentration prepared incorrectly
+    likelihood: high
+    explanation: >-
+      For ionizable analytes, a small error in pH or buffer concentration changes how
+      strongly the analyte interacts with residual silanols, and a pH close to the
+      analyte pKa gives broad, tailing peaks. A new mobile phase batch that coincides
+      with the failure is a strong clue.
+    checks:
+      - Check whether the failure started with a new mobile phase batch, and review its preparation record for salt, weights, pH reading and order of mixing.
+      - Re-measure the pH of the aqueous component with a freshly calibrated pH meter.
+    fixes:
+      - Prepare a fresh mobile phase exactly as written, adjusting the pH of the aqueous portion before adding organic solvent unless the method states otherwise.
+      - Equilibrate the column with the new mobile phase before repeating the system suitability test.
+    procedures: [mobile-phase-preparation]
+  - id: calculation-method
+    cause: Data system calculates a different parameter than the method prescribes
+    likelihood: medium
+    explanation: >-
+      USP <621> and Ph. Eur. 2.2.46 define the symmetry (tailing) factor from the peak
+      width at 5% of peak height. Data systems can also report an asymmetry factor at
+      10% height or use other conventions, and these give different numbers for the same
+      peak. A processing method copied from another product, a changed report template
+      or a software update can switch the parameter without anyone noticing.
+    checks:
+      - Open the processing method and report template and confirm which parameter, height and peak are used.
+      - Recalculate the symmetry factor from the width at 5% height and the front segment at that height, using the calculators, and compare with the reported value.
+    fixes:
+      - Correct the processing or report method through change control, then reprocess the run with the reason documented.
+    gmp_note: >-
+      Reprocessing to correct a demonstrably wrong calculation must be justified,
+      documented, reviewed and visible in the audit trail; reprocessing only to obtain a
+      passing value is not acceptable.
+    procedures: [lab-investigation-checklist]
+  - id: blocked-inlet-frit
+    cause: Partially blocked inlet frit, guard column or in-line filter
+    likelihood: medium
+    explanation: >-
+      Particles from samples, pump seals or the injector collect on the inlet frit or in
+      the guard column and distort the flow entering the packed bed. All peaks tail or
+      split in a similar way, and the backpressure is usually higher than in earlier
+      runs.
+    checks:
+      - Compare the current backpressure with the column log at the same flow rate and mobile phase.
+      - Remove the guard column or in-line filter and repeat the injection; recovery of the peak shape identifies the blocked part.
+    fixes:
+      - Replace the guard cartridge or in-line filter.
+      - If the column inlet is blocked, reverse-flush the column to waste only if the manufacturer allows it; otherwise replace the column.
+    procedures: [isolate-blockage]
+  - id: column-void
+    cause: Void or settled bed at the column inlet
+    likelihood: medium
+    explanation: >-
+      A pressure shock, a dropped column or use outside the column's pH or temperature
+      limits can leave a gap at the top of the packed bed. The symmetry factor fails
+      suddenly, peaks may also broaden or split, and early peaks are affected most.
+    checks:
+      - Look for a sudden change after a pressure surge, a dropped column or operation outside the column limits.
+      - Install a new column of the same type; if the peak shape recovers, the original column is damaged.
+    fixes:
+      - Replace the column; reversing a voided column rarely gives a lasting repair.
+  - id: extra-column-volume
+    cause: Extra-column volume after maintenance (tubing or fittings)
+    likelihood: medium
+    explanation: >-
+      A fitting made with the ferrule at the wrong depth, or longer or wider connection
+      tubing fitted during maintenance, adds volume between the injector and the
+      detector. Early, narrow peaks tail most, and small-bore columns are much more
+      sensitive to this than 4.6 mm columns.
+    checks:
+      - Check the instrument log for recent work on tubing, fittings, the column oven or the detector.
+      - Inspect the fittings between injector, column and detector and re-make any that were changed.
+    fixes:
+      - Re-make the fittings so the tubing seats fully in each port, and restore the specified tubing length and internal diameter.
+    procedures: [fittings-and-tubing]
+  - id: mass-overload
+    cause: System suitability solution more concentrated than intended
+    likelihood: medium
+    explanation: >-
+      A weighing or dilution error, or evaporation of the solvent from the vial, puts
+      more analyte on the column than the method intends. The peak becomes triangular,
+      with a steep front and a long tail, and its retention time moves slightly earlier.
+    checks:
+      - Compare the peak area or height with previous runs; a clearly larger response supports overload.
+      - Review the preparation record and inject a freshly prepared solution.
+    fixes:
+      - Prepare a fresh system suitability solution at the specified concentration and repeat the test.
+  - id: sample-solvent-too-strong
+    cause: Diluent stronger than the mobile phase, giving a symmetry factor that is too low
+    likelihood: low
+    explanation: >-
+      If the system suitability solution is prepared in a diluent with more organic
+      solvent than the mobile phase, or a larger volume than specified is injected, the
+      analyte moves too fast at the column inlet. The peak fronts or splits, and the
+      symmetry factor can fall below the lower limit.
+    checks:
+      - Confirm the diluent composition and injection volume against the method.
+      - Inject the solution diluted in mobile phase; a more symmetrical peak confirms a diluent effect.
+    fixes:
+      - Prepare the solution in the specified diluent and inject the specified volume.
+gmp_notes:
+  - A failed system suitability test means results from that run cannot be reported; investigate and document the cause according to the site SOP before repeating the analysis.
+  - Do not re-integrate, change processing parameters or re-inject only to obtain a passing value; any reprocessing must be justified, documented and visible in the audit trail.
+  - The acceptance limit comes from the monograph or validated method; the symmetry factor equation is in the project calculators.
+related: [peak-tailing, peak-fronting, split-peaks, sst-plate-count-failure, sst-resolution-failure]
+references: [usp-621, ph-eur-2-2-46, fda-data-integrity, mhra-data-integrity]

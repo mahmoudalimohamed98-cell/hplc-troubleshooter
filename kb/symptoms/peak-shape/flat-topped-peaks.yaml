@@ -1,0 +1,116 @@
+id: flat-topped-peaks
+title: Flat-topped (clipped) peaks
+category: peak-shape
+sketch: flat-top
+summary: >-
+  The top of a large peak is cut off flat or looks squared, because the detector or the
+  data system cannot record a higher signal. Area and height are then no longer
+  proportional to the amount injected, so results calculated from clipped peaks are
+  wrong.
+aliases:
+  - clipped peaks
+  - saturated peaks
+  - truncated peaks
+  - square peaks
+  - off-scale peaks
+  - detector overload
+first_checks:
+  - Read the absorbance (or signal) at the peak apex and compare it with the detector's linear range and the data system's input range.
+  - Inject a two-fold or five-fold dilution; if the apex becomes rounded and the area falls in proportion, the signal was saturated.
+  - Check whether only the largest peak is affected and whether smaller peaks look normal.
+  - Confirm that sample concentration, injection volume and detection wavelength match the method.
+triage:
+  - question: Which peaks are flat-topped?
+    answers:
+      - answer: Only the main peak in an impurity method, as on previous runs
+        points_to: [wavelength-choice, sample-too-concentrated]
+      - answer: Peaks that are normally on scale are now clipped
+        points_to: [sample-too-concentrated, signal-range-setting, high-background-absorbance]
+  - question: How high is the signal at the apex?
+    answers:
+      - answer: Above the detector's specified linear range
+        points_to: [detector-saturation, sample-too-concentrated, wavelength-choice]
+      - answer: Within the detector's range, yet the recorded peak is still flat
+        points_to: [signal-range-setting]
+causes:
+  - id: detector-saturation
+    cause: Signal above the detector's linear range
+    likelihood: high
+    explanation: >-
+      A UV detector follows the Beer–Lambert law only up to a certain absorbance; above it,
+      stray light and the falling amount of light reaching the photodiode make the response
+      bend over and finally flatten. Linearity typically ends somewhere around 1–2 AU,
+      depending on detector design and wavelength, so check the manufacturer's
+      specification.
+    checks:
+      - Read the apex absorbance and compare it with the detector's specified linear range.
+      - Inject a dilution; an area that does not fall in proportion to the dilution confirms the response was non-linear.
+    fixes:
+      - Bring the solution into the working range by preparing it exactly as the method specifies, or by a dilution the method or SOP permits.
+      - Reduce the injection volume only within the allowed adjustments of USP <621>, and confirm system suitability.
+    procedures: [detector-performance-checks]
+  - id: sample-too-concentrated
+    cause: Sample or standard more concentrated than intended
+    likelihood: high
+    explanation: >-
+      A missed dilution step, a wrong volumetric flask, a weighing error or a larger
+      injection volume than the method states can push a peak that is normally on scale into
+      saturation. Usually only the affected solution shows clipped peaks.
+    checks:
+      - Review the preparation record (weights, flasks, pipettes, dilution factors) and the injection volume in the sequence.
+      - Compare the peak area with the expected area from the standard; a large excess points to a preparation error.
+    fixes:
+      - Prepare a fresh solution exactly as the method specifies and correct the injection volume in the sequence.
+    gmp_note: >-
+      A preparation error discovered after injection is a laboratory error; document and
+      investigate it according to the site SOP before any re-preparation.
+    procedures: [lab-investigation-checklist]
+  - id: signal-range-setting
+    cause: Output or data-system range set lower than the signal
+    likelihood: medium
+    explanation: >-
+      The detector may be linear while the recorded signal is cut off by the analog output
+      range or attenuation, the input range of an analog-to-digital converter or external
+      integrator, or a maximum-signal setting in the data system. Clipping then occurs at
+      exactly the same level for every peak that reaches it.
+    checks:
+      - Check whether several clipped peaks are flat at exactly the same signal level.
+      - Review the detector output range, attenuation and data-system input settings against the method and the instrument configuration.
+    fixes:
+      - Set the output and input ranges specified for the method or by the manufacturer; use digital data acquisition where available.
+  - id: wavelength-choice
+    cause: Detection wavelength gives a very large signal for the main compound
+    likelihood: medium
+    explanation: >-
+      Methods for related substances often use a concentrated test solution and a
+      wavelength chosen for the impurities, so the main peak may be deliberately off scale
+      and is not used for calculation. A wrong wavelength entered in the method, or an assay
+      run at a wavelength near the absorbance maximum with too strong a solution, also
+      clips the main peak.
+    checks:
+      - Confirm the detection wavelength and bandwidth in the instrument method against the written method.
+      - Check whether the method expects the main peak to exceed the detector range and how it is handled in the calculations.
+    fixes:
+      - Correct the wavelength and bandwidth to the method values; do not quantify from a main peak the method treats as off scale.
+    gmp_note: >-
+      The detection wavelength is not an adjustable parameter; changing it is a method
+      change.
+  - id: high-background-absorbance
+    cause: High background absorbance or low lamp energy
+    likelihood: low
+    explanation: >-
+      A mobile phase that absorbs strongly at the detection wavelength, or a weak lamp,
+      leaves less light for measuring the analyte. The detector then becomes non-linear or
+      saturates at a lower analyte absorbance than usual, and baseline noise is usually
+      higher too.
+    checks:
+      - Check the lamp intensity or reference energy reported by the detector, and the background absorbance of the mobile phase at the detection wavelength.
+      - Compare the solvent and additive grades with those specified in the method.
+    fixes:
+      - Use solvents and additives of the grade specified and with a UV cutoff well below the detection wavelength; replace the lamp if its intensity is low.
+    procedures: [detector-performance-checks]
+gmp_notes:
+  - Results calculated from clipped or saturated peaks are invalid; re-inject or re-prepare only as the method and SOP allow, and document the reason.
+  - Detector linearity over the working range is shown in method validation and instrument qualification; do not report results from signals above the validated range.
+related: [high-response, nonlinear-calibration, broad-peaks, lamp-energy-low]
+references: [snyder-kirkland-dolan-2010, dolan-snyder-1989, dong-2019, ich-q2-r2, usp-1058]

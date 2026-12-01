@@ -1,0 +1,44 @@
+id: isolate-blockage
+title: Locate a pressure restriction
+purpose: >-
+  Find which part of the flow path causes abnormally high pressure by opening the
+  flow path one connection at a time, starting at the detector and working back
+  toward the pump. The pressure falls sharply as soon as the restricting part is
+  removed from the flow path.
+when_to_use:
+  - The system pressure is higher than the value recorded in the logbook for the same method, flow rate, mobile phase and temperature.
+  - The pump stops with an over-pressure error, or the pressure keeps rising during a sequence.
+safety:
+  - Stop the pump and wait until the pressure reads zero before opening any fitting; solvent can spray from a pressurized connection.
+  - Collect the effluent from each open connection in a beaker or on absorbent pads, and keep flammable solvents away from hot surfaces and electrical parts.
+  - Never back-flush any part into the detector; flow cells are usually rated for much lower pressure than the rest of the system and their windows can crack.
+materials:
+  - Instrument and column logbooks with normal pressure values
+  - Open-end wrenches and spare fittings
+  - Small beaker or absorbent pads for effluent
+  - Zero-dead-volume union
+  - Spare guard cartridge, in-line filter element, capillaries and purge-valve frit
+  - HPLC-grade water (warm water if buffer precipitation is suspected)
+steps:
+  - Record the current pressure, flow rate, mobile phase and column temperature, and compare the pressure with the normal value in the logbooks for the same conditions.
+  - Confirm that the method settings are correct (flow rate, composition, temperature) and that the purge valve is closed; a wrong composition or a cold column raises pressure without any blockage.
+  - If the pressure is close to the system or column limit, reduce the flow rate, for example to half; pressure is roughly proportional to flow, so compare with half of the normal value.
+  - Stop the pump, disconnect the tubing at the detector inlet so that the effluent goes to a beaker, restart the flow and read the pressure. A large drop means the restriction is in the detector flow cell, its inlet heat exchanger or the waste line.
+  - Reconnect the detector, remove the guard column or in-line filter and connect the column directly. A large drop now means the guard cartridge or filter element is blocked.
+  - Disconnect the column inlet and let the flow run into a beaker. If the pressure falls to the normal system-only value, the column, usually its inlet frit, is the restriction.
+  - If the pressure is still high without the column, open the connection at the injector outlet. A drop now places the restriction in the tubing or filter between the injector and the column.
+  - If the pressure is still high, open the connection at the injector inlet. A drop now places the restriction inside the autosampler (needle, needle seat, sample loop or rotor seal).
+  - If the pressure is still high at the pump outlet, the restriction is in the pump outlet path (purge-valve frit, outlet filter, pulse damper or mixer); follow the pump manual to inspect and replace these parts.
+  - Replace the restricting part (capillary, guard cartridge, filter element, needle seat or purge-valve frit); clean or reverse-flush a column to waste only if the manufacturer allows it, otherwise replace the column.
+  - If buffer precipitation is suspected, flush the affected part with warm HPLC-grade water at low flow before any organic solvent reaches it.
+  - Reassemble the flow path, check every opened fitting for leaks, and confirm that the pressure at method conditions is back in the normal range.
+  - Record the location of the restriction, the part replaced and the pressures measured in the instrument and column logbooks.
+acceptance:
+  - Typically, the system pressure without a column is low and stable; compare it with a reference value recorded when the system was known to be working correctly.
+  - Typically, after the restriction is removed, the pressure at method conditions returns to the normal range recorded in the logbooks.
+notes:
+  - Record a system-only pressure (column replaced by a union) at installation or after qualification; it makes this procedure much faster.
+  - Methanol–water mixtures in the middle of the composition range are considerably more viscous than either pure solvent, and low temperatures raise viscosity; both increase pressure without any blockage.
+  - A restriction that comes back soon after it is removed points to a source of particles, such as unfiltered samples, worn pump seals, a shedding rotor seal or microbial growth in aqueous mobile phases.
+related_symptoms: [high-pressure, pressure-rising-over-time, leaks, split-peaks, peak-tailing]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dong-2019]

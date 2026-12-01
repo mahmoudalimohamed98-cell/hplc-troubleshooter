@@ -1,0 +1,41 @@
+id: fittings-and-tubing
+title: Make and check fittings and connection tubing
+purpose: >-
+  Make leak-free connections that add no dead volume. A gap at the bottom of a port,
+  a crushed tubing end or tubing that is too long or too wide broadens and tails
+  peaks, while a ferrule that cannot seat leaks.
+when_to_use:
+  - Whenever a column, capillary or module is connected or replaced.
+  - When early peaks tail or broaden after a connection was changed, or when a fitting leaks.
+safety:
+  - Stop the flow and release the pressure before loosening any fitting; a leaking high-pressure fitting can spray solvent.
+  - Wear safety glasses when cutting stainless-steel tubing.
+  - Wipe up leaked solvent and buffer promptly; dried buffer crystals damage seals and hide new leaks.
+materials:
+  - Tubing cutter suitable for stainless-steel or PEEK tubing, or pre-cut capillaries
+  - Nuts and ferrules matching each port, and adjustable finger-tight fittings
+  - Open-end wrenches of the correct sizes
+  - Magnifier for inspecting tubing ends
+  - Lint-free tissues
+steps:
+  - Identify the port type at each connection (column end fitting, injection valve, detector inlet) and choose a fitting that suits it - a ferrule already swaged for that port, a new stainless-steel ferrule, or an adjustable finger-tight fitting.
+  - Cut tubing square and free of burrs with the correct cutter, or use pre-cut capillaries, and inspect the end with a magnifier; a slanted or crushed end creates dead volume and can shed particles.
+  - Slide the nut and then the ferrule onto the tubing, with the tapered end of the ferrule facing the port.
+  - Push the tubing firmly to the bottom of the port and hold it there while tightening, so that no gap is left between the tubing end and the bottom of the port.
+  - Tighten finger-tight, then tighten further with a wrench only as far as the fitting manufacturer specifies; over-tightening damages ferrules, tubing and ports.
+  - Do not move a swaged stainless-steel fitting to a port of a different design; in a deeper port a void remains, and in a shallower port the ferrule cannot seal. Use a new ferrule or an adjustable fitting instead.
+  - Use PEEK fittings and tubing only within their pressure and solvent ratings; avoid PEEK with solvents that swell or attack it, such as tetrahydrofuran, dimethyl sulfoxide, chlorinated solvents and concentrated nitric or sulfuric acid.
+  - Keep the connections between injector, column and detector as short as practical, with an internal diameter suited to the column (for example about 0.12–0.17 mm for 4.6 mm columns and narrower for 2.1 mm or UHPLC columns).
+  - Pressurize the system at the method flow and check every fitting with a dry lint-free tissue for leaks while watching that the pressure is stable.
+  - If a fitting leaks, stop the flow, release the pressure and tighten it by a small fraction of a turn; if it still leaks, remake the connection with a new ferrule or fitting instead of tightening harder.
+  - After remaking connections in the injector–column–detector path, inject a standard and compare the width and symmetry of the early peaks with a reference chromatogram.
+  - Record the tubing (internal diameter, length, material) and fittings used in the instrument configuration record.
+acceptance:
+  - Typically, no liquid appears at any fitting after several minutes at the highest operating pressure of the method, and the pressure is stable.
+  - Typically, early peaks show the same width and symmetry as in the reference chromatogram after the connections are remade.
+notes:
+  - Tubing volume equals π × (internal diameter / 2)² × length; for example, 50 cm of 0.17 mm tubing holds about 11 µL, whereas 50 cm of 0.25 mm tubing holds about 25 µL.
+  - Extra-column volume affects narrow, early peaks and small columns (2.1 mm internal diameter, UHPLC) far more than late peaks on 4.6 mm columns.
+  - Ports from different manufacturers have different depths; label swaged tubing with the port it belongs to, or use adjustable fittings on frequently changed connections such as the column.
+related_symptoms: [leaks, peak-tailing, broad-peaks, split-peaks, sst-plate-count-failure, method-transfer-retention-change]
+references: [snyder-kirkland-dolan-2010, dong-2019, dolan-lcgc]

@@ -1,0 +1,174 @@
+id: high-response
+title: Peak areas higher than expected
+category: response
+sketch: large-peaks
+summary: >-
+  Peaks are larger than usual for their concentration, or sample results are higher than
+  expected, such as an assay result above its usual level (sometimes above 100% of label
+  claim or the upper specification limit) or impurities above their usual levels. A high
+  result can be a genuine out-of-specification result, so rule out laboratory causes
+  systematically and document each check.
+aliases:
+  - high response
+  - large peaks
+  - high recovery
+  - assay above 100%
+  - peak area too high
+  - high assay result
+  - results too high
+first_checks:
+  - Decide whether the standards are low or the samples are high by comparing each with previous runs.
+  - Check vial caps, septa and fill levels for signs of evaporation, especially for solutions that stayed in the autosampler for a long time.
+  - Review the preparation records and calculations for weighing, dilution and potency errors.
+  - Check peak shape and, with a diode-array detector, peak purity for signs of a co-eluting compound.
+  - Check the integration baselines and drop lines of the high peaks.
+triage:
+  - question: Compared with previous runs, which responses are unusual?
+    answers:
+      - answer: Sample responses are high and the standards are normal
+        points_to: [solvent-evaporation, sample-preparation-error, co-elution, integration-parameters]
+      - answer: Standard responses are low, which makes the sample results high
+        points_to: [standard-too-weak]
+      - answer: Both standards and samples are higher than usual
+        points_to: [flow-rate-error, injection-volume-error, detector-settings, solvent-evaporation]
+  - question: How does the response behave over repeated injections?
+    answers:
+      - answer: Areas increase the longer the vial stays in the autosampler
+        points_to: [solvent-evaporation]
+      - answer: Only an injection that follows a concentrated solution is affected
+        points_to: [previous-injection-carryover]
+      - answer: The high value is stable from injection to injection
+        points_to: [sample-preparation-error, co-elution, integration-parameters, standard-too-weak]
+causes:
+  - id: solvent-evaporation
+    cause: Diluent evaporating from vials, concentrating the solution
+    likelihood: high
+    explanation: >-
+      Volatile diluents such as methanol or acetonitrile evaporate through pierced or
+      pre-slit septa, loose caps or uncapped vials, faster in a warm autosampler and
+      during long sequences. The solution becomes more concentrated and later injections
+      give higher areas. If samples stay in the tray longer, or are injected more often,
+      than the standards, the results are biased high.
+    checks:
+      - Compare the areas of repeated injections from the same vial over time.
+      - Check the cap and septum type, how many times each vial was pierced, and the autosampler temperature.
+    fixes:
+      - Use intact caps and the septum type specified, limit the number of injections per vial, and use the autosampler cooling the method requires.
+      - Prepare fresh solutions and use them within the validated solution-stability period.
+    prevention:
+      - Include evaporation from the vial in the solution-stability study during validation, and define the maximum time a solution may stay in the autosampler.
+  - id: sample-preparation-error
+    cause: Weighing, dilution or calculation error in the sample preparation
+    likelihood: medium
+    explanation: >-
+      Too little diluent, a skipped dilution step, the wrong pipette or volumetric flask,
+      a weight transcribed wrongly, or the wrong average unit weight in the calculation
+      raises the calculated result.
+    checks:
+      - Verify the balance printouts, glassware used and every step of the calculation against the method.
+      - Check that the correct average weight, dilution factors and units were used.
+    fixes:
+      - Correct a calculation error, or prepare the sample again once the laboratory investigation allows a re-preparation.
+    gmp_note: >-
+      A confirmed preparation or calculation error is an assignable cause; document it in
+      the laboratory investigation before invalidating the original result.
+  - id: standard-too-weak
+    cause: Standard solution weaker than intended
+    likelihood: medium
+    explanation: >-
+      If the standard solution is too dilute, because of a weighing or dilution error, a
+      degraded or expired reference standard, or a missing potency, water-content or
+      salt-form correction, its response is low and every sample result calculated
+      against it is too high by the same factor.
+    checks:
+      - Compare the standard response per unit concentration with previous runs.
+      - Prepare a second, independent standard solution and compare the two responses.
+      - Check the reference standard certificate for potency, expiry, storage and drying requirements.
+    fixes:
+      - Prepare a fresh standard from a valid reference standard lot, applying the correct potency factors.
+  - id: co-elution
+    cause: Co-eluting impurity, excipient or matrix peak
+    likelihood: medium
+    explanation: >-
+      Another compound eluting at the same time adds its area to the analyte peak. Typical
+      sources are excipients, degradation products, diluent impurities and late eluters
+      from a previous injection. Signs include a changed peak width or shape, a shoulder,
+      a small shift in retention time or a failed peak-purity check.
+    checks:
+      - Inject the diluent blank and, for products, a placebo prepared in the same way as the sample.
+      - Compare the peak width and shape of the sample peak with those of the standard, and check peak purity with a diode-array detector.
+    fixes:
+      - Identify and remove the source of the interfering compound, for example contaminated diluent or a late eluter.
+    gmp_note: >-
+      A specificity problem found in a validated method needs evaluation under change
+      control and may affect results that were already reported.
+  - id: integration-parameters
+    cause: Integration including too much area
+    likelihood: medium
+    explanation: >-
+      A baseline drawn below the true baseline, a drop line that includes part of a
+      neighboring peak or tail, or fused peaks not separated as the method specifies
+      increase the integrated area.
+    checks:
+      - Inspect the baselines and drop lines and compare them with the integration rules of the method or SOP.
+    fixes:
+      - Apply the integration events of the method consistently to standards and samples.
+    gmp_note: >-
+      Integration changes must be scientifically justified, applied consistently and
+      documented; manual integration needs review and must be visible in the audit trail.
+  - id: flow-rate-error
+    cause: Flow rate lower than specified
+    likelihood: medium
+    explanation: >-
+      With a concentration-sensitive detector such as UV, the peak area is inversely
+      proportional to the flow rate, because the analyte spends more time in the flow
+      cell. A lower flow - from a wrong method setting, a leak or a pump fault - changes
+      the areas of standards and samples alike, together with a shift in retention times.
+    checks:
+      - Check whether retention times and the void time are later than usual and the pressure lower than usual.
+      - Confirm the flow rate in the instrument method and measure the delivered flow.
+    fixes:
+      - Correct the method setting, or repair the leak or pump fault, and verify the delivered flow before repeating the run.
+    procedures: [flow-rate-verification]
+  - id: injection-volume-error
+    cause: More volume injected than set
+    likelihood: low
+    explanation: >-
+      A wrong injection volume in the method or sequence, an old method version, a larger
+      loop installed for full-loop injections, or a metering fault increases the volume
+      injected. If standards and samples are affected equally the calculated result may
+      still be correct, but if only some injections are affected the results are biased.
+    checks:
+      - Check the injection volume stored with the raw data and the audit trail for changes.
+      - Check the loop volume installed if the autosampler uses full-loop injection.
+    fixes:
+      - Correct the method or install the specified loop, then repeat the run.
+  - id: detector-settings
+    cause: Detector settings changed (wavelength, bandwidth or reference wavelength)
+    likelihood: low
+    explanation: >-
+      A different detection wavelength, a wider bandwidth, or a reference wavelength that
+      was switched off or moved changes the signal of every peak. A copied or edited
+      instrument method is the usual source.
+    checks:
+      - Compare the detector settings stored with the raw data with the method and with the last good run, and review the audit trail for method edits.
+    fixes:
+      - Restore the specified detector settings through a controlled method version and repeat the analysis.
+  - id: previous-injection-carryover
+    cause: Carryover from a previous concentrated injection
+    likelihood: low
+    explanation: >-
+      Analyte retained in the needle, needle seat, injection valve or column after a
+      concentrated injection is added to the next injection. Low-concentration samples and
+      impurity results are affected most, and the effect is largest for sticky or poorly
+      soluble analytes and when the needle wash is weak.
+    checks:
+      - Inject a blank directly after the most concentrated standard and look for the analyte peak.
+    fixes:
+      - Improve the needle wash, replace worn injector parts and order the sequence so that low-level solutions do not follow concentrated ones.
+    procedures: [injector-precision-and-carryover-test]
+gmp_notes:
+  - An unexpectedly high result may be a genuine out-of-specification result; notify the supervisor and follow the laboratory investigation procedure, and do not re-prepare or re-inject until the investigation plan allows it.
+  - Trend assay results even when they are within specification; a result above its usual range can reveal evaporation, standard or integration problems early.
+related: [low-response, carryover, poor-area-precision, ghost-peaks, response-drift-in-sequence]
+references: [fda-oos, fda-data-integrity, snyder-kirkland-dolan-2010, dolan-lcgc]

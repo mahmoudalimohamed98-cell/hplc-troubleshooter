@@ -1,0 +1,107 @@
+id: late-eluting-peaks
+title: Late-eluting peaks from previous injections
+category: contamination
+sketch: late-eluter
+summary: >-
+  A broad peak or hump appears at an unexpected position, often in a later injection or a
+  blank, because a strongly retained compound from an earlier injection is still on the
+  column. Late eluters can overlap analyte peaks, disturb the baseline and be mistaken for
+  impurities.
+aliases:
+  - late eluters
+  - wrap-around peaks
+  - peaks from previous injection
+  - broad unexpected peak
+  - strongly retained compounds
+  - rogue peaks
+first_checks:
+  - Check whether the extra peak is much broader than other peaks at a similar retention time; a peak that is too broad for its position often comes from an earlier injection.
+  - Run one injection with the run time extended well beyond normal (typically two to three times) and look for peaks after the usual end of the run.
+  - Inject a blank after a sample and see whether the broad peak appears in the blank.
+  - Change the run time or the injection interval; a peak whose apparent retention time moves with the cycle time comes from an earlier injection.
+triage:
+  - question: Is the method isocratic or gradient?
+    answers:
+      - answer: Isocratic
+        points_to: [insufficient-run-time, strongly-retained-matrix]
+      - answer: Gradient
+        points_to: [insufficient-wash-step, strongly-retained-matrix]
+  - question: When do the late peaks appear?
+    answers:
+      - answer: Only after real samples, not after standards
+        points_to: [strongly-retained-matrix]
+      - answer: After standards as well as samples
+        points_to: [insufficient-run-time, insufficient-wash-step]
+      - answer: Since a column with an unknown or different history was installed
+        points_to: [column-contamination]
+causes:
+  - id: insufficient-run-time
+    cause: Run time too short to elute every compound in an isocratic method
+    likelihood: high
+    explanation: >-
+      In isocratic methods every compound in the sample must elute before the next injection,
+      or it appears in a later chromatogram. A compound retained longer than the run time
+      shows up in the following run at an apparent retention time equal to its true
+      retention time minus the cycle time, and it is broad because it has spent so long on
+      the column.
+    checks:
+      - Run a sample with an extended run time and note where the last peak elutes.
+      - Compare the width of the extra peak with the width expected at its apparent position; a much broader peak belongs to a later true retention time.
+    fixes:
+      - Extend the run time so that the last compound elutes before the next injection, where the method allows it.
+      - Add a strong-solvent flush of the column at the end of each sample set.
+    gmp_note: >-
+      Extending the run time does not change the separation conditions, but it is still a
+      change to the documented method; check whether the method or SOP allows it and record
+      the justification.
+  - id: insufficient-wash-step
+    cause: Gradient ends before strongly retained compounds are eluted
+    likelihood: high
+    explanation: >-
+      If the gradient does not reach a strong enough composition, or does not hold it long
+      enough, very hydrophobic sample components stay on the column. They move a little
+      further with each run and finally elute in a later run, often as broad peaks or humps.
+    checks:
+      - Add a temporary high-organic hold at the end of one run and see whether extra peaks elute during it.
+      - Compare the composition and duration of the final gradient step with the retention of the most strongly retained sample components.
+    fixes:
+      - Include or lengthen a high-strength wash at the end of the gradient, followed by adequate re-equilibration.
+      - Flush the column with a strong solvent between sample sets.
+    gmp_note: >-
+      Changing the gradient program to add or extend a wash step must stay within the allowed
+      adjustments of USP <621> or go through change control.
+    procedures: [column-cleaning-and-storage]
+  - id: strongly-retained-matrix
+    cause: Strongly retained sample matrix (excipients, lipids, polymers)
+    likelihood: medium
+    explanation: >-
+      Formulation excipients such as oils, surfactants, waxes and polymers, or components of
+      biological matrices, can be far more strongly retained than the analytes. They stay
+      invisible until they elute in a later run or bleed slowly as a rising baseline, and as
+      they accumulate they can raise the pressure and change retention.
+    checks:
+      - Inject a placebo or matrix blank with an extended run time and compare it with the sample chromatograms.
+    fixes:
+      - Use exactly the sample preparation specified in the method; if matrix still accumulates, wash the column between sample sets and replace the guard column more often.
+    prevention:
+      - Use a guard column, and inject placebo and stressed samples with long run times during method development to reveal late eluters.
+    procedures: [column-cleaning-and-storage]
+  - id: column-contamination
+    cause: Contaminants left on the column from previous use
+    likelihood: low
+    explanation: >-
+      A column previously used for other methods or sample types can release strongly
+      retained material from earlier work for many injections, as broad peaks or humps
+      that are unrelated to the current samples.
+    checks:
+      - Check the column logbook for previous methods and sample types, and compare with a new or dedicated column.
+    fixes:
+      - Clean the column with the manufacturer's recommended solvent sequence, or replace it with a dedicated column.
+    prevention:
+      - Dedicate columns to a method and record every use in a column logbook.
+    procedures: [column-cleaning-and-storage]
+gmp_notes:
+  - A late-eluting peak can fall on top of an analyte or impurity peak and bias results; when one is suspected, assess the affected injections before results are reported.
+  - Specificity work during validation should include placebo and stressed samples run long enough to reveal strongly retained compounds.
+related: [ghost-peaks, carryover, broad-peaks, pressure-rising-over-time, baseline-drift]
+references: [dolan-snyder-1989, snyder-kirkland-dolan-2010, dolan-lcgc, ich-q2-r2]

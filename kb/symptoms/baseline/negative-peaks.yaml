@@ -1,0 +1,121 @@
+id: negative-peaks
+title: Negative peaks or baseline dips
+category: baseline
+sketch: negative
+summary: >-
+  Peaks point downward below the baseline, or the baseline dips briefly at one point.
+  Negative peaks are often a normal consequence of the detection principle, for example
+  at the solvent front, but unexpected ones can distort the integration of nearby peaks
+  or reveal a wrong detector setting.
+aliases:
+  - inverted peaks
+  - baseline dip
+  - peak below baseline
+  - upside-down peak
+  - vacancy peak
+  - system peak
+first_checks:
+  - Note whether the dip occurs at the solvent front, at the retention time of a known analyte, or at a time where no compound is expected.
+  - Inject the sample diluent alone; if the dip appears, it comes from the diluent rather than from the analyte.
+  - Compare the detector reference-wavelength and signal-polarity settings with the method.
+  - Check whether the mobile phase contains a UV-absorbing additive or an ion-pair reagent.
+triage:
+  - question: Where does the negative peak appear?
+    answers:
+      - answer: At or near the solvent front
+        points_to: [diluent-absorbance-difference, refractive-index-effects]
+      - answer: At the retention time of an analyte that should give a positive peak
+        points_to: [dad-reference-wavelength, detector-polarity]
+      - answer: At a fixed time, also in blank and diluent injections
+        points_to: [system-peaks, diluent-absorbance-difference]
+  - question: Does an injection of the diluent alone give the same dip?
+    answers:
+      - answer: Yes, the diluent alone gives the dip
+        points_to: [diluent-absorbance-difference, refractive-index-effects, system-peaks]
+      - answer: No, the dip appears only with the analyte
+        points_to: [dad-reference-wavelength, detector-polarity]
+causes:
+  - id: diluent-absorbance-difference
+    cause: Sample diluent absorbs less than the mobile phase
+    likelihood: high
+    explanation: >-
+      When the mobile phase absorbs at the detection wavelength, because of buffers,
+      additives or methanol at low UV, a plug of more transparent diluent passing through
+      the cell lowers the background absorbance and appears as a negative peak, usually
+      near the solvent front. Its size changes with the injection volume and the diluent
+      composition.
+    checks:
+      - Inject the diluent alone and compare its dip with the one in the sample chromatogram.
+      - Compare the UV absorbance of the diluent and the mobile phase at the detection wavelength.
+    fixes:
+      - Check that the diluent was prepared exactly as the method specifies.
+      - Make sure analyte peaks are not integrated across the dip, following the integration approach in the method.
+    prevention:
+      - During method development, use the mobile phase or a closely matched solution as the diluent.
+    gmp_note: >-
+      Changing the sample diluent of a validated method is a method change and can affect
+      accuracy, so it needs change control.
+  - id: refractive-index-effects
+    cause: Refractive-index difference between the sample plug and the mobile phase
+    likelihood: medium
+    explanation: >-
+      A sample zone with a different refractive index, for example a different organic
+      content or a high salt concentration, bends light differently in the flow cell and
+      gives positive or negative disturbances near the solvent front, even in UV
+      detection. With refractive-index detectors, compounds with a lower refractive index
+      than the mobile phase give negative peaks by principle.
+    checks:
+      - Check whether the disturbance changes when the diluent composition is changed slightly in a test injection.
+    fixes:
+      - Use the diluent specified in the method.
+      - With RI detection, handle negative peaks with the polarity setting and integration approach defined in the method.
+  - id: dad-reference-wavelength
+    cause: DAD reference wavelength set where the analyte absorbs
+    likelihood: medium
+    explanation: >-
+      The detector subtracts the signal measured in the reference band. If the analyte
+      also absorbs in that band, which is common for compounds that absorb into the
+      visible region or when a wide reference bandwidth is used, its peak becomes smaller
+      or even negative.
+    checks:
+      - Look at the analyte spectrum recorded by the DAD and check whether it absorbs within the reference band.
+      - Compare the reference wavelength and bandwidth with the method, using the audit trail if needed.
+    fixes:
+      - Use the reference wavelength and bandwidth specified in the method.
+    prevention:
+      - During method development, choose a reference band where no analyte absorbs, or use no reference.
+    gmp_note: >-
+      The reference setting is part of the detection conditions; an incorrect setting
+      biases peak areas, so assess the impact on any results already generated.
+  - id: system-peaks
+    cause: System (vacancy) peaks from mobile-phase additives
+    likelihood: medium
+    explanation: >-
+      With UV-absorbing mobile-phase components or ion-pair reagents, an injection
+      disturbs the equilibrium of these components on the column. The disturbance travels
+      through the column and appears as positive or negative system peaks at reproducible
+      times, also in blanks, and their size changes with the sample composition.
+    checks:
+      - Inject a blank and the diluent; system peaks appear at constant times in both.
+      - Check the concentration of the additive or ion-pair reagent against the method.
+    fixes:
+      - Prepare the mobile phase with the additive at exactly the specified concentration and equilibrate fully.
+      - Confirm that the analytes are separated from the system peaks as shown in the method validation.
+    prevention:
+      - During method development, adjust conditions so that system peaks do not elute close to analytes.
+  - id: detector-polarity
+    cause: Detector signal polarity or output inverted
+    likelihood: low
+    explanation: >-
+      Some detectors and data systems allow the signal polarity to be inverted, for
+      example for RI or indirect detection. If all peaks, including those of the
+      standards, point downward, an inverted polarity setting is the most likely cause.
+    checks:
+      - Compare the detector and data-system polarity settings with the method and review the audit trail for changes.
+    fixes:
+      - Restore the settings specified in the method and investigate how the change occurred.
+gmp_notes:
+  - Negative peaks next to an analyte can change its integrated area; the integration approach must follow the validated method and be applied consistently to standards and samples.
+  - Changing the sample diluent, the detector reference wavelength or the signal polarity is a method change unless the procedure already allows it.
+related: [gradient-baseline-drift, baseline-drift, ghost-peaks, split-peaks]
+references: [snyder-kirkland-dolan-2010, meyer-2010, dolan-lcgc]

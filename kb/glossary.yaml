@@ -1,0 +1,283 @@
+# Glossary of HPLC and QC terms used in the knowledge base.
+# Each item: term, definition, optional aliases, optional see (symptom or procedure ids).
+# Keep the list in alphabetical order and write definitions in your own words.
+
+- term: ALCOA+
+  definition: >-
+    Principles for trustworthy records. Data should be attributable, legible,
+    contemporaneous, original and accurate, and also complete, consistent, enduring and
+    available.
+  aliases: [ALCOA plus]
+  see: [lab-investigation-checklist]
+
+- term: Audit trail
+  definition: >-
+    A secure, computer-generated, time-stamped record of who created, changed or deleted
+    data, when, and why. In a chromatography data system it shows reprocessing,
+    integration changes and method edits.
+  see: [lab-investigation-checklist]
+
+- term: Bracketing standard
+  definition: >-
+    A reference standard injected before and after a group of samples to show that the
+    system response stayed stable while the samples were analyzed.
+  aliases: [bracketing]
+  see: [response-drift-in-sequence]
+
+- term: Carryover
+  definition: >-
+    Analyte from an earlier injection that appears in a later one, usually seen as a
+    small peak in a blank injected after a concentrated solution.
+  aliases: [carry-over]
+  see: [carryover, injector-precision-and-carryover-test]
+
+- term: Change control
+  definition: >-
+    The formal system for proposing, assessing, approving and documenting a change to a
+    validated method, instrument or process before it is put into use.
+
+- term: Check valve
+  definition: >-
+    A one-way valve in the pump head, usually a ball and seat, that lets solvent in on
+    the intake stroke and out on the delivery stroke. A dirty or sticking check valve
+    causes pressure ripple and unstable flow.
+  aliases: [inlet valve, outlet valve]
+  see: [check-valve-service, pressure-fluctuation]
+
+- term: Data integrity
+  definition: >-
+    The extent to which data are complete, consistent and accurate throughout their life
+    cycle, so that records can be trusted. In chromatography it covers acquisition,
+    processing, review and archiving.
+  see: [lab-investigation-checklist]
+
+- term: Dead time
+  definition: >-
+    The time an unretained compound takes to travel from the injector through the column
+    to the detector. It is used to calculate the retention factor.
+  aliases: [void time, hold-up time, t0, tM]
+
+- term: Degassing
+  definition: >-
+    Removing dissolved gas from the mobile phase, for example with an online vacuum
+    degasser or by helium sparging, so that bubbles do not form in the pump or detector.
+  see: [pump-purge-and-prime, baseline-noise-irregular]
+
+- term: Dwell volume
+  definition: >-
+    The volume between the point where the gradient is formed and the column inlet. It
+    delays the arrival of the gradient at the column and differs from one instrument to
+    another.
+  aliases: [gradient delay volume, delay volume]
+  see: [dwell-volume-measurement, method-transfer-retention-change]
+
+- term: End-capping
+  definition: >-
+    A reaction carried out after bonding that converts many of the remaining silanol
+    groups into less active groups, usually with a small silane, to reduce tailing of
+    basic compounds.
+  aliases: [endcapping]
+  see: [peak-tailing]
+
+- term: Equilibration
+  definition: >-
+    Flushing the column with mobile phase until retention, baseline and pressure are
+    stable. Ion-pair and HILIC methods usually need much longer equilibration than plain
+    reversed-phase methods.
+  see: [retention-time-drift]
+
+- term: Extra-column volume
+  definition: >-
+    All the volume between the injector and the detector outside the column, including
+    tubing, fittings and the flow cell. It broadens peaks, especially on small-volume
+    columns.
+  aliases: [dead volume, extra-column dispersion]
+  see: [fittings-and-tubing, broad-peaks]
+
+- term: Frit
+  definition: >-
+    A porous metal or polymer disc at each end of a column, and in in-line filters, that
+    holds the packing in place and traps particles.
+  see: [isolate-blockage, high-pressure]
+
+- term: Gradient elution
+  definition: >-
+    Elution in which the mobile phase composition changes during the run, usually by
+    increasing the proportion of the stronger solvent.
+  aliases: [gradient]
+  see: [gradient-baseline-drift]
+
+- term: Guard column
+  definition: >-
+    A short, replaceable column or cartridge placed before the analytical column to trap
+    particles and strongly retained material.
+  aliases: [guard cartridge, pre-column]
+  see: [pressure-rising-over-time]
+
+- term: Isocratic elution
+  definition: >-
+    Elution with a mobile phase whose composition stays constant throughout the run.
+  aliases: [isocratic]
+
+- term: L-category (USP)
+  definition: >-
+    A USP code for a type of column packing, for example L1 for octadecylsilane (C18)
+    packings. Columns in the same category can still differ widely in selectivity.
+  aliases: [USP L designation, L1]
+  see: [new-column-different-separation]
+
+- term: L/dp
+  definition: >-
+    The ratio of column length to particle size. USP <621> and Ph. Eur. 2.2.46 use it to
+    judge whether a change in column dimensions is an allowed adjustment.
+  aliases: [length to particle size ratio]
+
+- term: Limit of detection (LOD)
+  definition: >-
+    The lowest amount of analyte that the procedure can detect, but not necessarily
+    quantify. It is often estimated from a signal-to-noise ratio.
+  aliases: [LOD, detection limit, DL]
+
+- term: Limit of quantitation (LOQ)
+  definition: >-
+    The lowest amount of analyte that the procedure can quantify with acceptable
+    precision and accuracy.
+  aliases: [LOQ, quantitation limit, QL, limit of quantification]
+  see: [sst-sn-failure]
+
+- term: Mobile phase
+  definition: >-
+    The solvent mixture pumped through the column that carries the sample. Its
+    composition, pH and buffer strength control retention and selectivity.
+  aliases: [eluent]
+  see: [mobile-phase-preparation]
+
+- term: Needle seat
+  definition: >-
+    The part of the autosampler into which the needle presses to form a seal while the
+    sample is injected. Wear or blockage causes leaks, poor precision and carryover.
+  see: [poor-area-precision, carryover]
+
+- term: Out-of-specification (OOS) result
+  definition: >-
+    A test result that falls outside the specification or acceptance criteria. It must
+    be investigated and documented according to the site procedure.
+  aliases: [OOS]
+  see: [lab-investigation-checklist]
+
+- term: Peak-to-valley ratio
+  definition: >-
+    A measure of separation for partly resolved peaks. It is the height of the smaller
+    peak above the baseline divided by the height of the lowest point of the valley
+    between the two peaks.
+  aliases: [p/v]
+
+- term: pKa
+  definition: >-
+    The pH at which half of an ionizable compound is in its ionized form. Retention and
+    peak shape of acids and bases change most when the mobile phase pH is close to the
+    pKa.
+  see: [peak-tailing]
+
+- term: Plate number
+  definition: >-
+    A measure of column efficiency calculated from the retention time and the width of a
+    peak. Narrower peaks give a higher plate number.
+  aliases: [theoretical plates, plate count, column efficiency, N]
+  see: [sst-plate-count-failure, broad-peaks]
+
+- term: Purge valve
+  definition: >-
+    A valve at the pump outlet that sends the flow to waste, so that solvent lines can be
+    flushed and air removed quickly at low pressure.
+  aliases: [prime valve, drain valve]
+  see: [pump-purge-and-prime]
+
+- term: Qualification (IQ/OQ/PQ)
+  definition: >-
+    Documented evidence that an instrument is installed correctly (installation
+    qualification), works to specification (operational qualification) and performs
+    suitably for its intended use (performance qualification).
+  aliases: [instrument qualification, AIQ, IQ, OQ, PQ]
+  see: [detector-performance-checks, flow-rate-verification]
+
+- term: Reference wavelength
+  definition: >-
+    A second wavelength used by a diode-array detector to compensate for baseline drift.
+    If the analyte absorbs at the reference wavelength, its peak becomes smaller or even
+    negative.
+  aliases: [reference signal]
+  see: [negative-peaks]
+
+- term: Relative standard deviation (%RSD)
+  definition: >-
+    The standard deviation of a set of results divided by their mean and expressed as a
+    percentage. It is used to express injection and method precision.
+  aliases: ["%RSD", RSD, coefficient of variation, CV]
+  see: [sst-rsd-failure, poor-area-precision]
+
+- term: Resolution
+  definition: >-
+    A measure of how well two adjacent peaks are separated, based on the difference in
+    their retention times and on their peak widths.
+  aliases: [Rs]
+  see: [sst-resolution-failure, loss-of-resolution]
+
+- term: Retention factor
+  definition: >-
+    The time a compound spends in the stationary phase divided by the time it spends in
+    the mobile phase, calculated as (tR − t0)/t0. Unlike retention time, it does not
+    change with flow rate in isocratic runs.
+  aliases: [k, capacity factor, k prime]
+  see: [retention-time-shift]
+
+- term: Rotor seal
+  definition: >-
+    The polymer disc inside the injection valve whose grooves connect the valve ports.
+    Scratches or wear cause leaks, carryover and poor precision.
+  see: [carryover, poor-area-precision]
+
+- term: Separation factor
+  definition: >-
+    The ratio of the retention factors of two adjacent peaks, with the later peak in the
+    numerator. It reflects how differently the column and mobile phase retain the two
+    compounds.
+  aliases: [selectivity, selectivity factor, alpha]
+  see: [selectivity-change]
+
+- term: Signal-to-noise ratio
+  definition: >-
+    The height of a peak compared with the background noise. The pharmacopeias calculate
+    it as 2H/h, where H is the peak height and h is the peak-to-peak noise of a blank.
+  aliases: [S/N, SNR]
+  see: [sst-sn-failure]
+
+- term: Silanol
+  definition: >-
+    An Si–OH group on the surface of silica. Residual silanols left after bonding can
+    interact with basic compounds and cause peak tailing.
+  aliases: [silanol group, residual silanols]
+  see: [peak-tailing]
+
+- term: Symmetry factor
+  definition: >-
+    A measure of peak shape calculated from the peak width at 5% of peak height and the
+    distance from the peak front to the peak maximum at that height. A value of 1.0 means
+    a symmetrical peak; higher values mean tailing and lower values fronting.
+  aliases: [tailing factor, USP tailing, As, T]
+  see: [peak-tailing, sst-tailing-failure]
+
+- term: System repeatability
+  definition: >-
+    The precision of replicate injections of the same reference solution, expressed as
+    %RSD, used to show that the system performs consistently before samples are analyzed.
+  aliases: [injection repeatability, system precision]
+  see: [sst-rsd-failure]
+
+- term: System suitability test
+  definition: >-
+    Checks run with each analysis, such as resolution, symmetry factor, plate number,
+    signal-to-noise ratio and injection repeatability, that show the chromatographic
+    system is fit for the procedure on that occasion.
+  aliases: [SST, system suitability]
+  see: [lab-investigation-checklist]

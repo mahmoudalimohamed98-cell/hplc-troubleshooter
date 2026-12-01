@@ -1,0 +1,164 @@
+id: split-peaks
+title: Split, doubled or shouldered peaks
+category: peak-shape
+sketch: split
+summary: >-
+  A peak shows two maxima, a doublet or a shoulder. When every peak splits in the same
+  way the cause is usually physical, at the injector or the column inlet; when only one
+  peak splits it is more often a second compound or a chemical effect. Split peaks cannot
+  be integrated reliably and often fail system suitability.
+aliases:
+  - double peaks
+  - doublet peaks
+  - twin peaks
+  - peak shoulder
+  - shouldered peaks
+  - notched peak
+first_checks:
+  - Check whether all peaks are split in the same way (a physical cause at the injector or column inlet) or only one or a few (co-elution or a chemical cause).
+  - Compare the backpressure with the column log at the same flow rate and mobile phase.
+  - Compare the sample diluent with the mobile phase, then inject a smaller volume or the sample diluted in mobile phase.
+  - Inject a single-component reference standard; if the standard peak is not split but the sample peak is, a second compound is co-eluting.
+triage:
+  - question: Are all peaks split, or only some?
+    answers:
+      - answer: All peaks, in the same way
+        points_to: [blocked-inlet-frit, column-void, injector-fault, temperature-mismatch]
+      - answer: Mainly early-eluting peaks
+        points_to: [sample-solvent-too-strong]
+      - answer: Only one peak, or a few
+        points_to: [coeluting-compound, mobile-phase-ph, on-column-conversion]
+  - question: Is the backpressure higher than usual for this column?
+    answers:
+      - answer: Yes, clearly higher
+        points_to: [blocked-inlet-frit]
+      - answer: No, it is normal
+        points_to: [column-void, sample-solvent-too-strong, coeluting-compound, injector-fault]
+causes:
+  - id: blocked-inlet-frit
+    cause: Partially blocked column inlet frit, guard column or in-line filter
+    likelihood: high
+    explanation: >-
+      Particles from samples, pump seals or a worn rotor seal collect on the inlet frit and
+      block part of it. The sample then enters the packed bed through two or more paths and
+      every peak splits or shows a shoulder in the same way. The backpressure is usually
+      higher than normal.
+    checks:
+      - Compare the backpressure with the column log at the same flow rate and mobile phase.
+      - Remove the guard column or in-line filter and re-inject; if the split disappears, the guard or filter was the problem.
+    fixes:
+      - Replace the guard cartridge or in-line filter.
+      - If the manufacturer allows it, reverse the column and flush it to waste at low flow (never into the detector); otherwise replace the column.
+    prevention:
+      - Filter or centrifuge samples and use a guard column or in-line filter, especially for samples with excipients or particles.
+    procedures: [isolate-blockage, column-cleaning-and-storage]
+  - id: column-void
+    cause: Void or channel at the column inlet
+    likelihood: high
+    explanation: >-
+      A gap at the top of the packed bed, caused by pressure shocks, dissolution of silica at
+      high pH or long use, lets the sample spread before it enters the bed and split into two
+      zones. All peaks split or show shoulders, early peaks most, and the onset is often
+      sudden. The backpressure is normal or slightly lower.
+    checks:
+      - Look for a sudden onset after a pressure surge, a dropped column or use outside the column's pH or temperature limits.
+      - Install a new column of the same type; if the peaks recover, the old column is damaged.
+    fixes:
+      - Replace the column; reversing a voided column rarely gives a lasting repair.
+    prevention:
+      - Ramp the flow rate gradually and stay within the column's pressure, pH and temperature limits.
+  - id: sample-solvent-too-strong
+    cause: Sample solvent much stronger than, or immiscible with, the mobile phase
+    likelihood: high
+    explanation: >-
+      A strong diluent carries part of the analyte ahead of the rest until the injection
+      plug mixes with the mobile phase, giving a doublet or a shoulder, mostly for early
+      peaks and larger injection volumes. A diluent that does not mix with the mobile phase,
+      or a very viscous one, forms a separate plug and distorts peaks in the same way.
+    checks:
+      - Compare the diluent with the mobile phase composition at the time of injection.
+      - Inject half the volume, or the sample diluted in mobile phase; if the split disappears, the diluent is the cause.
+    fixes:
+      - Prepare the sample in the diluent the method specifies; where the method allows, use the mobile phase or a weaker solvent.
+      - Reduce the injection volume within the allowed adjustments of USP <621>, provided system suitability is still met.
+    gmp_note: >-
+      Changing the diluent is a change to the procedure unless the method already permits
+      it.
+  - id: coeluting-compound
+    cause: Two compounds eluting almost together
+    likelihood: medium
+    explanation: >-
+      An impurity, degradation product, excipient or isomer eluting very close to the
+      analyte produces a shoulder or a doublet on that peak only. The size ratio of the two
+      parts often differs between standard and sample, or between samples, and the UV
+      spectrum changes across the peak.
+    checks:
+      - Inject a single-component reference standard and a placebo or blank and compare the peak shape with the sample.
+      - Check peak purity across the peak with a diode-array detector, or use mass spectrometry if available.
+      - Change the column temperature slightly within the allowed adjustments; two compounds usually move apart or closer together.
+    fixes:
+      - Identify the second compound before reporting results; if the method cannot resolve it, raise it with the method owner.
+    gmp_note: >-
+      An unexpected shoulder in a sample may be a new impurity or degradation product;
+      investigate it according to the site SOP rather than integrating it away.
+  - id: injector-fault
+    cause: Injector fault such as a scratched rotor seal or partially blocked needle
+    likelihood: medium
+    explanation: >-
+      A scratched rotor seal or damaged stator lets part of the sample bypass or be released
+      late, and a partially blocked needle, needle seat or loop can load the sample in two
+      portions. Every peak can then appear doubled, often together with poor area precision,
+      carryover or a small leak at the injection valve.
+    checks:
+      - Check whether poor area precision or carryover started at the same time as the split peaks.
+      - Inject the same solution several times and look for a changing ratio between the two parts of each peak.
+      - Inspect the rotor seal, needle and needle seat according to the instrument manual.
+    fixes:
+      - Replace the rotor seal (and the stator if it is scratched), and replace or clean a blocked needle, needle seat or sample loop.
+    procedures: [injector-precision-and-carryover-test]
+  - id: mobile-phase-ph
+    cause: Mobile phase pH close to the analyte pKa, or poorly buffered
+    likelihood: low
+    explanation: >-
+      Near its pKa an analyte's retention is very sensitive to small pH changes. The
+      ionized and neutral forms exchange far faster than the separation, so they elute as
+      one band; but with a weak buffer, or a sample diluent at a different pH that
+      overwhelms the buffer, the local pH within the band shifts and the peak becomes
+      distorted or split.
+    checks:
+      - Re-measure the pH of the aqueous component with a freshly calibrated pH meter and check the buffer concentration in the preparation record.
+      - Inject the sample diluted in mobile phase; if the peak recovers, the sample diluent is overwhelming the buffer.
+    fixes:
+      - Prepare fresh buffer exactly as written; where the method permits, adjust the pH within ±0.2 units and the buffer concentration within ±10%.
+    procedures: [mobile-phase-preparation]
+  - id: on-column-conversion
+    cause: Analyte converting between forms, or degrading, during the separation
+    likelihood: low
+    explanation: >-
+      Some compounds interconvert on the time scale of the separation, such as cis and
+      trans isomers, tautomers, rotamers or sugar anomers, or degrade on the column. The
+      result is two peaks joined by a raised plateau, and the shape changes with column
+      temperature, flow rate and sample age.
+    checks:
+      - Change the flow rate or temperature slightly within the allowed adjustments; a change in the height of the plateau between the peaks points to interconversion.
+      - Inject a freshly prepared solution and an older one; growth of the second peak with time points to degradation.
+    fixes:
+      - Run at exactly the temperature and conditions in the method, which may have been chosen to control the interconversion.
+      - If the analyte degrades, prepare solutions fresh and store them as the method specifies (for example cooled and protected from light).
+  - id: temperature-mismatch
+    cause: Mobile phase entering the column much colder than the column
+    likelihood: low
+    explanation: >-
+      At elevated column temperatures, mobile phase that has not been preheated creates a
+      temperature difference between the center and the wall of the column. Analytes travel
+      at different speeds across the column, so all peaks broaden and can split, more so at
+      high flow rates.
+    checks:
+      - Confirm that the eluent preheater or heat exchanger is installed and that the column sits fully inside the column compartment.
+    fixes:
+      - Connect the column through the preheater or heat exchanger provided for the column compartment, as configured during method validation.
+gmp_notes:
+  - Do not integrate the two parts of a split peak as one, or drop a shoulder, without a documented scientific justification that is visible in the audit trail.
+  - Split peaks in the system suitability solution invalidate the run; find and correct the cause before re-running.
+related: [peak-fronting, peak-tailing, broad-peaks, loss-of-resolution, high-pressure, sst-resolution-failure]
+references: [usp-621, snyder-kirkland-dolan-2010, dolan-lcgc, dolan-snyder-1989, neue-1997]
