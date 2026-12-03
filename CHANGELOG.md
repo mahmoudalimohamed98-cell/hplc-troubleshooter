@@ -13,9 +13,6 @@ All notable changes to this project are documented here. The format follows
   where available). Links open the exact symptom or procedure being viewed.
 - Social preview card and Open Graph tags, so shared links show an image and a
   description.
-- Ask AI chat (English/Arabic): answers come only from this guide, retrieved in
-  the browser and sent to a Cloudflare Worker that calls Gemini. Answers show
-  bold, italic and bullet formatting.
 
 ## [0.1.0] - 2026-12-01
 
